@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ant Design 风格 · 货代订单管理后台 Demo</title>
+<style>
+  :root{
+    --primary:#1677FF;
+    --sidebar-bg:#001529;
+    --sidebar-text:rgba(255,255,255,.65);
+    --sidebar-hover:#1677FF;
+    --bg:#F5F5F5;
+    --surface:#FFFFFF;
+    --text-1:rgba(0,0,0,.88);
+    --text-2:rgba(0,0,0,.65);
+    --text-3:rgba(0,0,0,.45);
+    --border:#F0F0F0;
+    --radius:6px;
+    --success:#52C41A;
+    --warning:#FAAD14;
+    --danger:#FF4D4F;
+    --info:#1677FF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text-1);font-size:14px;-webkit-font-smoothing:antialiased}
+  .app{display:flex;min-height:100vh}
+
+  /* Ant 经典深色侧栏 */
+  .sidebar{width:208px;background:var(--sidebar-bg);display:flex;flex-direction:column;flex:none}
+  .logo{height:56px;display:flex;align-items:center;padding:0 20px;gap:8px;color:#fff;font-weight:600;font-size:15px}
+  .logo .dot{width:24px;height:24px;border-radius:6px;background:var(--primary);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+  .nav{padding:8px 0;display:flex;flex-direction:column}
+  .nav-item{display:flex;align-items:center;gap:10px;height:42px;padding:0 20px;color:var(--sidebar-text);cursor:pointer;font-size:14px;transition:background .15s,color .15s}
+  .nav-item:hover{color:#fff}
+  .nav-item.active{background:var(--sidebar-hover);color:#fff}
+  .nav-item .ico{width:16px;height:16px;flex:none}
+
+  .main{flex:1;display:flex;flex-direction:column;min-width:0}
+  /* 操作栏 + 面包屑 */
+  .topbar{height:56px;background:#fff;display:flex;align-items:center;padding:0 24px;gap:12px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  .crumb{font-size:14px;color:var(--text-3)}
+  .crumb b{color:var(--text-1);font-weight:500}
+  .topbar .spacer{flex:1}
+  .btn{height:32px;padding:0 15px;border-radius:var(--radius);font-size:14px;cursor:pointer;border:1px solid transparent;font-weight:400;transition:all .2s}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:#4096FF}
+  .btn-default{background:#fff;border-color:#D9D9D9;color:var(--text-1)}
+  .btn-default:hover{color:var(--primary);border-color:var(--primary)}
+  .topbar .avatar{width:30px;height:30px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+
+  .content{padding:24px;overflow:auto;flex:1}
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+  .kpi{background:var(--surface);border-radius:var(--radius);padding:20px}
+  .kpi .label{font-size:14px;color:var(--text-2);margin-bottom:4px}
+  .kpi .value{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+  .kpi .delta{font-size:12px;margin-top:8px}
+  .kpi .delta.up{color:var(--success)}
+  .kpi .delta.down{color:var(--danger)}
+
+  .card{background:#fff;border-radius:var(--radius)}
+  .card-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)}
+  .card-head h3{font-size:16px;font-weight:500}
+  .card-head .action{font-size:13px;color:var(--primary);cursor:pointer}
+
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;font-size:14px;color:var(--text-1);font-weight:500;padding:16px;background:#FAFAFA;border-bottom:1px solid var(--border)}
+  td{padding:16px;font-size:14px;border-bottom:1px solid var(--border)}
+  td.amount{font-variant-numeric:tabular-nums;text-align:right;font-weight:500}
+  tr:hover td{background:#FAFAFA}
+  .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:4px;border:1px solid}
+  .tag.ok{color:var(--success);border-color:#B7EB8F;background:#F6FFED}
+  .tag.info{color:var(--info);border-color:#91CAFF;background:#E6F4FF}
+  .tag.warn{color:#D48806;border-color:#FFE58F;background:#FFFBE6}
+  .tag.danger{color:var(--danger);border-color:#FFA39E;background:#FFF1F0}
+  .link{color:var(--primary);cursor:pointer}
+
+  @media(max-width:960px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo"><span class="dot">恒</span>恒泰进货运</div>
+    <nav class="nav">
+      <div class="nav-item active"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>概览</div>
+      <div class="nav-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>订单管理</div>
+      <div class="nav-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3 3.6-5 8-5s8 2 8 5"/></svg>客户</div>
+      <div class="nav-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l5-5 4 4 5-5 4 4"/></svg>航线</div>
+      <div class="nav-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 1 1-2-5"/></svg>设置</div>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="crumb">首页 / <b>概览</b></div>
+      <div class="spacer"></div>
+      <button class="btn btn-default">导出报表</button>
+      <button class="btn btn-primary">+ 新建运单</button>
+      <div class="avatar">Y</div>
+    </div>
+
+    <div class="content">
+      <div class="kpi-grid">
+        <div class="kpi"><div class="label">今日订单</div><div class="value">128</div><div class="delta up">▲ 12% 较昨日</div></div>
+        <div class="kpi"><div class="label">本月营收</div><div class="value">¥2,846,300</div><div class="delta up">▲ 8.4% 环比</div></div>
+        <div class="kpi"><div class="label">在途货物</div><div class="value">46 票</div><div class="delta down">▼ 3 票异常</div></div>
+        <div class="kpi"><div class="label">准时交付率</div><div class="value">97.2%</div><div class="delta up">▲ 0.6% 环比</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>最近订单</h3><span class="action">查看全部 ›</span></div>
+        <table>
+          <thead><tr><th>运单号</th><th>客户</th><th>航线</th><th>状态</th><th>操作</th><th style="text-align:right">金额</th></tr></thead>
+          <tbody>
+            <tr><td>HAWB-2609021</td><td>AAA CHINA LIMITED</td><td>深圳 → 洛杉矶</td><td><span class="tag ok">已签收</span></td><td><span class="link">详情</span> <span class="link">轨迹</span></td><td class="amount">¥48,200</td></tr>
+            <tr><td>HAWB-2609022</td><td>广州联达贸易</td><td>上海 → 汉堡</td><td><span class="tag info">运输中</span></td><td><span class="link">详情</span> <span class="link">轨迹</span></td><td class="amount">¥31,600</td></tr>
+            <tr><td>HAWB-2609023</td><td>东莞凯盛电子</td><td>深圳 → 新加坡</td><td><span class="tag warn">清关中</span></td><td><span class="link">详情</span> <span class="link">轨迹</span></td><td class="amount">¥18,900</td></tr>
+            <tr><td>HAWB-2609024</td><td>BBB CHINA LIMITED</td><td>宁波 → 鹿特丹</td><td><span class="tag danger">异常</span></td><td><span class="link">详情</span> <span class="link">处理</span></td><td class="amount">¥56,700</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  document.querySelectorAll('.nav-item').forEach(el=>{
+    el.addEventListener('click',()=>{
+      document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+      el.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

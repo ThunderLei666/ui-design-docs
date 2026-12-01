@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>腾讯云风格 · 货代订单管理后台 Demo</title>
+<style>
+  :root{
+    --primary:#006EFF;
+    --sidebar-bg:#FFFFFF;
+    --sidebar-border:#E8EAEE;
+    --bg:#F5F6F8;
+    --surface:#FFFFFF;
+    --text-1:#1F2329;
+    --text-2:#5E6673;
+    --text-3:#A0A6B0;
+    --border:#E8EAEE;
+    --radius:8px;
+    --success:#00A870;
+    --warning:#ED7B2F;
+    --danger:#E34D59;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text-1);font-size:14px;-webkit-font-smoothing:antialiased}
+  .app{display:flex;min-height:100vh}
+
+  /* 白色侧栏 + 右边界 */
+  .sidebar{width:200px;background:var(--sidebar-bg);border-right:1px solid var(--sidebar-border);display:flex;flex-direction:column;flex:none}
+  .logo{height:56px;display:flex;align-items:center;padding:0 20px;gap:8px;font-weight:600;font-size:15px;border-bottom:1px solid var(--sidebar-border)}
+  .logo .dot{width:24px;height:24px;border-radius:6px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+  .nav{padding:10px;display:flex;flex-direction:column;gap:2px}
+  .nav-item{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:6px;color:var(--text-2);cursor:pointer;font-size:14px;transition:background .15s}
+  .nav-item:hover{background:#F2F6FF}
+  .nav-item.active{background:#EAF2FF;color:var(--primary);font-weight:500}
+  .nav-item .ico{width:16px;height:16px;flex:none}
+
+  .main{flex:1;display:flex;flex-direction:column;min-width:0}
+  .topbar{height:56px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:16px}
+  .topbar .title{font-size:15px;font-weight:600}
+  .topbar .spacer{flex:1}
+  .btn{height:34px;padding:0 16px;border-radius:6px;font-size:13.5px;cursor:pointer;border:none;font-weight:500}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:#005BD4}
+  .topbar .avatar{width:30px;height:30px;border-radius:50%;background:#EAF2FF;color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+
+  .content{padding:24px;overflow:auto;flex:1}
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+  .kpi .label{font-size:13px;color:var(--text-2);margin-bottom:10px}
+  .kpi .value{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+  .kpi .delta{font-size:12px;margin-top:6px}
+  .kpi .delta.up{color:var(--success)}
+  .kpi .delta.down{color:var(--danger)}
+
+  .panel-row{display:grid;grid-template-columns:1.7fr 1fr;gap:16px}
+  .panel{background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)}
+  .panel-head h3{font-size:15px;font-weight:600}
+
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;font-size:12.5px;color:var(--text-3);font-weight:500;padding:12px 20px;background:#FAFAFB}
+  td{padding:13px 20px;font-size:13.5px;border-top:1px solid #F2F3F5}
+  td.amount{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+  .status{display:inline-block;font-size:12px;padding:2px 10px;border-radius:4px;font-weight:500}
+  .status.ok{background:#E7F7F0;color:#009262}
+  .status.info{background:#EAF2FF;color:var(--primary)}
+  .status.warn{background:#FEF3E8;color:#E87400}
+  .status.danger{background:#FDECEE;color:#D33A45}
+
+  .banner{background:linear-gradient(120deg,#006EFF,#4DA3FF);border-radius:var(--radius);color:#fff;padding:20px 24px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
+  .banner .b-title{font-size:16px;font-weight:600}
+  .banner .b-sub{font-size:12.5px;color:rgba(255,255,255,.8);margin-top:4px}
+  .banner .b-btn{background:#fff;color:var(--primary);padding:8px 18px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer}
+
+  @media(max-width:960px){
+    .kpi-grid{grid-template-columns:repeat(2,1fr)}
+    .panel-row{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo"><span class="dot">恒</span>恒泰进货运</div>
+    <nav class="nav">
+      <div class="nav-item active"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>概览</div>
+      <div class="nav-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>订单管理</div>
+      <div class="nav-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3 3.6-5 8-5s8 2 8 5"/></svg>客户</div>
+      <div class="nav-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l5-5 4 4 5-5 4 4"/></svg>航线</div>
+      <div class="nav-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/></svg>报表</div>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="title">概览</div>
+      <div class="spacer"></div>
+      <button class="btn btn-primary">+ 新建运单</button>
+      <div class="avatar">Y</div>
+    </div>
+
+    <div class="content">
+      <div class="banner">
+        <div><div class="b-title">本周预计到港 12 票，请及时安排清关</div><div class="b-sub">其中 3 票需补充报关资料</div></div>
+        <div class="b-btn">前往处理</div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="label">今日订单</div><div class="value">128</div><div class="delta up">▲ 12% 较昨日</div></div>
+        <div class="kpi"><div class="label">本月营收</div><div class="value">¥2,846,300</div><div class="delta up">▲ 8.4% 环比</div></div>
+        <div class="kpi"><div class="label">在途货物</div><div class="value">46 票</div><div class="delta down">3 票异常</div></div>
+        <div class="kpi"><div class="label">准时交付率</div><div class="value">97.2%</div><div class="delta up">▲ 0.6% 环比</div></div>
+      </div>
+
+      <div class="panel-row">
+        <div class="panel">
+          <div class="panel-head"><h3>最近订单</h3></div>
+          <table>
+            <thead><tr><th>运单号</th><th>客户</th><th>航线</th><th>状态</th><th class="amount">金额</th></tr></thead>
+            <tbody>
+              <tr><td>HAWB-2609021</td><td>AAA CHINA LIMITED</td><td>深圳 → 洛杉矶</td><td><span class="status ok">已签收</span></td><td class="amount">¥48,200</td></tr>
+              <tr><td>HAWB-2609022</td><td>广州联达贸易</td><td>上海 → 汉堡</td><td><span class="status info">运输中</span></td><td class="amount">¥31,600</td></tr>
+              <tr><td>HAWB-2609023</td><td>东莞凯盛电子</td><td>深圳 → 新加坡</td><td><span class="status warn">清关中</span></td><td class="amount">¥18,900</td></tr>
+              <tr><td>HAWB-2609024</td><td>BBB CHINA LIMITED</td><td>宁波 → 鹿特丹</td><td><span class="status danger">异常</span></td><td class="amount">¥56,700</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>航线班期</h3></div>
+          <div style="padding:16px 20px">
+            <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #F2F3F5;font-size:13.5px"><span>深圳 → 洛杉矶</span><span style="color:var(--text-3)">每日 2 班</span></div>
+            <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #F2F3F5;font-size:13.5px"><span>上海 → 汉堡</span><span style="color:var(--text-3)">每周 5 班</span></div>
+            <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #F2F3F5;font-size:13.5px"><span>深圳 → 新加坡</span><span style="color:var(--text-3)">每日 1 班</span></div>
+            <div style="display:flex;justify-content:space-between;padding:12px 0;font-size:13.5px"><span>宁波 → 鹿特丹</span><span style="color:var(--text-3)">每周 3 班</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  document.querySelectorAll('.nav-item').forEach(el=>{
+    el.addEventListener('click',()=>{
+      document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+      el.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="0E7klNYh9xjgp07fVivBtH">
+<head data-page-node-id="YB7CKoRbrWyFSIL0Gq1xjq">
+<meta charset="UTF-8" data-page-node-id="xYIfqdnv7tNaK0I3XjN4rV">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="E7DC8va45qVMlTDbF9E1jd">
+<title>企业后台 UI 风格图鉴 · 12 家示意图（含区域功能标注）</title>
+<style>
+  :root{
+    --primary:#B27BD6;
+    --bg:#F7F3F8;
+    --surface:#FFFFFF;
+    --text-1:#3E3447;
+    --text-2:#7A6E88;
+    --text-3:#A99DB4;
+    --border:#ECE6F0;
+    --radius:14px;
+    --shadow:0 1px 3px rgba(126,90,155,.06);
+    --shadow-md:0 8px 24px rgba(126,90,155,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text-1);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  .hero{background:linear-gradient(120deg,#6B559B 0%,#9A7BC8 55%,#B27BD6 100%);color:#fff;padding:48px 0 52px}
+  .hero .wrap{display:flex;flex-direction:column;gap:8px}
+  .hero .kicker{font-size:13px;color:#E8DCF5;font-weight:500;letter-spacing:.5px}
+  .hero h1{font-size:30px;font-weight:700;letter-spacing:-.5px}
+  .hero p{font-size:14.5px;color:#F3EBFA;max-width:720px}
+
+  .note{background:#F7F0FB;border:1px solid #E4D2F2;border-radius:var(--radius);padding:14px 20px;margin:22px 0;font-size:13px;color:#7A4FA0}
+  .note b{font-weight:600}
+
+  section{padding:34px 0 8px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:20px}
+  .sec-head h2{font-size:21px;font-weight:700;letter-spacing:-.3px}
+  .sec-head .en{font-size:13px;color:var(--text-3);font-weight:500}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .card-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border)}
+  .card-head .nm{font-size:15px;font-weight:600}
+  .card-head .sub{font-size:12px;color:var(--text-3)}
+  .swatch{display:flex;align-items:center;gap:6px}
+  .swatch .dot{width:16px;height:16px;border-radius:5px;border:1px solid rgba(0,0,0,.06)}
+  .swatch .hex{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--text-2)}
+
+  .shot{position:relative;height:232px;overflow:hidden;display:flex;background:#fff}
+  .shot *{box-sizing:border-box}
+
+  /* 区域功能浮签 */
+  .fn{position:absolute;top:5px;left:5px;z-index:5;font-size:10px;line-height:1;padding:3px 7px;border-radius:5px;background:rgba(62,52,71,.88);color:#fff;font-weight:600;letter-spacing:.2px;white-space:nowrap;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+  .fn.lt{background:rgba(255,255,255,.95);color:#14171C}
+  .fn.side{top:auto;bottom:5px;left:50%;transform:translateX(-50%)}
+
+  .card-foot{padding:12px 18px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-2)}
+  .card-foot b{color:var(--text-1)}
+  .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;background:#F3EDF8;color:#8B6FB0;font-weight:500;margin-right:6px}
+
+  footer{padding:36px 0 52px;text-align:center;font-size:12.5px;color:var(--text-3)}
+</style>
+</head>
+<body data-page-node-id="XEg58qbf8vvJbnzYaepnMP">
+
+<div class="hero" data-page-node-id="PZMG1Ua9OPATWuoHuT4RSn">
+  <div class="wrap" data-page-node-id="z1d2QHyRpt4HdwvIwMM26F">
+    <span class="kicker" data-page-node-id="dR0R6WiWtWfPAkCTad0LJ8">UI DESIGN · 风格图鉴</span>
+    <h1 data-page-node-id="1DmJAoHpaAPEMaYGo6onrk">企业后台 UI 风格图鉴</h1>
+    <p data-page-node-id="w2H8Xm1Md4x3SNoqa7Q5G2">12 家标杆的"风格示意 mockup"——用代码精确还原每家的真实配色、布局骨架与典型组件，并在每个区域贴上<b data-page-node-id="HxN3SxnS2RvzS4vlEMRLkR">功能标注浮签</b>，一眼看懂「哪里是导航、哪里是数据、哪里是操作区」。灰色条代表文字内容，仅示意版式，非真实截图。</p>
+  </div>
+</div>
+
+<div class="wrap" data-page-node-id="rfd7SzeqU7ypSuKGmgnQFr">
+
+  <div class="note" data-page-node-id="F54WfZrparGbd4kzGLC9fh"><b data-page-node-id="6G60dO0qFauDmjeqq0gWFa">读法</b>：图中白色/深色小标签即「区域功能标注」——标明了该区域的使用功能（如"侧边导航""KPI 指标卡""数据表格"）。多数管理后台需登录真实企业账号才能进入，且成品截图有版权归属，故以下为设计师手工还原的风格示意，配色与布局忠于原产品。</div>
+
+  <section data-page-node-id="yN3l9h1207VVDYV4U6MHEc">
+    <div class="sec-head" data-page-node-id="YBfkyEETDCSFgc38J9R1U0"><h2 data-page-node-id="pAqDxVGJPVTJq553x1TGf1">国内标杆</h2><span class="en" data-page-node-id="GkvbxuRnNmQ5rrNhoWB6rj">Domestic benchmarks</span></div>
+    <div class="grid" data-page-node-id="ZHA4IfEGnUtUT3zVBrJ90w">
+
+      <!-- 飞书 -->
+      <div class="card" data-page-node-id="qHHM0TZplMey2KWT1iY9Gj">
+        <div class="card-head" data-page-node-id="aA8aHI0JubpLDnHQzIic8q">
+          <div data-page-node-id="jUbu4WMVwcmGrYOd9DCF8S"><div class="nm" data-page-node-id="FyftlFEzgvbFYAEQSppN7H">飞书管理后台</div><div class="sub" data-page-node-id="JBDjAEOG6DTpQY1Zwr3ZkU">灰白风 · 内容聚焦 · 无分割线</div></div>
+          <div class="swatch" data-page-node-id="1oFsWvD4CSeE2fOXB9PGW0"><span class="dot" style="background:#3370FF" data-page-node-id="rAwHGrw5hIcCILLylBVeB6"></span><span class="hex" data-page-node-id="681HgHFY7a3F2IGQ31hEQ9">#3370FF</span></div>
+        </div>
+        <div class="shot" style="background:#fff" data-page-node-id="TdUiAjCbxKm0NdSPZ71NzR">
+          <div style="position:relative;width:84px;background:#F2F3F5;padding:12px 0;display:flex;flex-direction:column;gap:8px;align-items:center" data-page-node-id="QAGrAhYsWNvd3levhdryYX">
+            <span class="fn side" data-page-node-id="tCYoUa3WcEsOKvVRokwdMG">侧边导航</span>
+            <div style="width:28px;height:28px;border-radius:7px;background:#3370FF" data-page-node-id="N6ZCAk2sFDrCOlXQLezxnX"></div>
+            <div style="width:52px;height:8px;border-radius:4px;background:#3370FF;margin-top:14px" data-page-node-id="HYW7a80NmqZ1FAAjlKtGWN"></div>
+            <div style="width:52px;height:8px;border-radius:4px;background:#D8DADC" data-page-node-id="sO1Ww3oJQHZXxVZHGkigyH"></div>
+            <div style="width:52px;height:8px;border-radius:4px;background:#D8DADC" data-page-node-id="EWBYyNZElAwmA5dSh1iIk3"></div>
+            <div style="width:52px;height:8px;border-radius:4px;background:#D8DADC" data-page-node-id="RQPDCycB4uCTxHCRhMMOnM"></div>
+            <div style="width:52px;height:8px;border-radius:4px;background:#D8DADC" data-page-node-id="8P8i5S6bQ0guc7v39lnGGm"></div>
+          </div>
+          <div style="position:relative;flex:1;padding:26px 20px 18px;background:#fff" data-page-node-id="hgi7LFxiDA4TzVuBejCMih">
+            <span class="fn" data-page-node-id="l9S5nLRCgkgmv5GEqAWwT9">页面标题</span>
+            <div style="width:120px;height:13px;border-radius:4px;background:#1F2329;margin-bottom:16px" data-page-node-id="iA9KVFwGvuNy8dH9JivXEK"></div>
+            <div style="position:relative;display:flex;gap:10px;margin-bottom:12px" data-page-node-id="dMDmcKHnHStsOFnMwvQwdk">
+              <div style="position:relative;flex:1;height:54px;border-radius:8px;background:#F7F8FA;border:1px solid #EEEFF1" data-page-node-id="mFpwIwqe8JOPxxeqM8guUG"><span class="fn" data-page-node-id="bangcmGM9HcVw7Lr4VxSGY">数据概览卡</span></div>
+              <div style="position:relative;flex:1;height:54px;border-radius:8px;background:#F7F8FA;border:1px solid #EEEFF1" data-page-node-id="PBQZJ0g2qC9EAECn3XfIVY"><span class="fn" data-page-node-id="ZEI0a3NChiA0V2FnNdoTdW">数据概览卡</span></div>
+            </div>
+            <div style="position:relative;width:100%;height:76px;border-radius:8px;background:#F7F8FA;border:1px solid #EEEFF1" data-page-node-id="75YfhFfHlgX41iRqeQeugM"><span class="fn" data-page-node-id="ca4uvFpYIziz89AgRfRWVI">明细 / 图表面板</span></div>
+          </div>
+        </div>
+        <div class="card-foot" data-page-node-id="ZrYXIu5iDYyujM625R8nwA"><span class="tag" data-page-node-id="PbJfTPEEjzqHFbUrqC3nsv">灰白分区</span><b data-page-node-id="UUqlo4INMkL1WPvD62EGkE">导航灰化、内容突出</b>，用灰度而非分割线区分主次。</div>
+      </div>
+
+      <!-- 钉钉 -->
+      <div class="card" data-page-node-id="amuN4lmX42vC47mx5rfsKN">
+        <div class="card-head" data-page-node-id="gJSmbMZCFuE8HLMWdRvbp9">
+          <div data-page-node-id="IckusZmrDG9esvU93lrobQ"><div class="nm" data-page-node-id="7lsVbTbdbz7x8DeXDTerds">钉钉管理后台（宜搭）</div><div class="sub" data-page-node-id="hnclom8oXGBXHAn8sMjPYu">Bento 便当盒 · 圆角卡片化</div></div>
+          <div class="swatch" data-page-node-id="PfZFoh8LnAoi9LnZxiUjSC"><span class="dot" style="background:#0089FF" data-page-node-id="FDGVf1ZSr2XvTzKc4FJFqu"></span><span class="hex" data-page-node-id="80sDBiKKfv5S8SXI80u9FV">#0089FF</span></div>
+        </div>
+        <div class="shot" style="background:#F5F6F8" data-page-node-id="ucpNFnaFeVIpDfycSM0CgE">
+          <div style="position:relative;flex:1;padding:26px 18px 16px" data-page-node-id="9ScKGTlj8urcyle3rVrNxA">
+            <span class="fn" data-page-node-id="9Edct1y3SKWCNXH1Knkn47">页面标题</span>
+            <div style="width:110px;height:12px;border-radius:4px;background:#1F2329;margin-bottom:14px" data-page-node-id="drrpcZyy7uNJFdiicdD6XY"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px" data-page-node-id="kZO84AeYZi8Y9r3QeQFDB5">
+              <div style="position:relative;height:68px;border-radius:14px;background:#EAF4FF;border:1px solid #D2E8FF;padding:12px" data-page-node-id="IPLMNUP1YoHSkGFaF5pq7g">
+                <span class="fn" data-page-node-id="QED2PsgX2uneQowI0pTjth">功能模块卡</span>
+                <div style="width:40px;height:9px;border-radius:4px;background:#0089FF;margin-bottom:8px" data-page-node-id="ok3TYCSMK5smuwiviFQuA8"></div>
+                <div style="width:70px;height:12px;border-radius:4px;background:#0A1F33" data-page-node-id="iw1A4aMCLNdYHVsQxQQJUr"></div>
+              </div>
+              <div style="position:relative;height:68px;border-radius:14px;background:#FFF;border:1px solid #E8EAEE;padding:12px" data-page-node-id="blJlGK6dboYND8s6vRge6b">
+                <span class="fn" data-page-node-id="R7zqGDonm75udD4aZ3mCNI">功能模块卡</span>
+                <div style="width:40px;height:9px;border-radius:4px;background:#C9CDD4;margin-bottom:8px" data-page-node-id="3C10ynR9STQnLfol8QTcnf"></div>
+                <div style="width:70px;height:12px;border-radius:4px;background:#0A1F33" data-page-node-id="8MiNBdTfl1ZPnN8wNKHgZI"></div>
+              </div>
+              <div style="position:relative;height:68px;border-radius:14px;background:#FFF;border:1px solid #E8EAEE;padding:12px" data-page-node-id="Swx1eClbtZ3sqvo17HK2iw">
+                <span class="fn" data-page-node-id="zqzBt48AZpCSznv4WK3ALm">功能模块卡</span>
+                <div style="width:40px;height:9px;border-radius:4px;background:#C9CDD4;margin-bottom:8px" data-page-node-id="APBFEWGnxynqgwJAlgAtyu"></div>
+                <div style="width:70px;height:12px;border-radius:4px;background:#0A1F33" data-page-node-id="laU4lXPUztWlEROngnLz4f"></div>
+              </div>
+              <div style="position:relative;height:68px;border-radius:14px;background:#FFF;border:1px solid #E8EAEE;padding:12px" data-page-node-id="rBwQE1CZZVdwXj55LSTfrM">
+                <span class="fn" data-page-node-id="2BJUyWtSZPkZu3VOp3C3Hg">功能模块卡</span>
+                <div style="width:40px;height:9px;border-radius:4px;background:#C9CDD4;margin-bottom:8px" data-page-node-id="fyB1K7tl50AeoLg3ORd7LQ"></div>
+                <div style="width:70px;height:12px;border-radius:4px;background:#0A1F33" data-page-node-id="wag3ZTbCVc3TqB3zOQJDpu"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-foot" data-page-node-id="d9RnNJfKXDKERiuWvfkrkx"><span class="tag" data-page-node-id="Wid6iBod16pqEI9DYrdjGH">Bento 网格</span><b data-page-node-id="QT8DfC1m7DOdnNptFvA423">大圆角卡片</b>，信息按格子分块、秩序感强。</div>
+      </div>
+
+      <!-- 企业微信 -->
+      <div class="card" data-page-node-id="s0hAAiiegIcASdYELpSLKk">
+        <div class="card-head" data-page-node-id="Wpd1wr2wJqBKPaoiLKYVUC">
+          <div data-page-node-id="V7i8uzx0u7UxDKzsVGBDS8"><div class="nm" data-page-node-id="A7KebdvJ6Zskt9jB8oHdPe">企业微信后台</div><div class="sub" data-page-node-id="tvwTpR0THDG51jPqIM0C43">灰白风 · 平台嵌入 · 轻量</div></div>
+          <div class="swatch" data-page-node-id="2br2SnnywpoAm2DIhgsGlf"><span class="dot" style="background:#07C160" data-page-node-id="9EjrJ4FUU1HXMQXSrYxHVG"></span><span class="hex" data-page-node-id="1RwniSBISaR6Iqig375DOI">#07C160</span></div>
+        </div>
+        <div class="shot" style="background:#fff" data-page-node-id="Qf2TLQLjzdzqthmLrID1W7">
+          <div style="position:relative;width:84px;background:#F5F6F7;padding:12px 0;display:flex;flex-direction:column;gap:8px;align-items:center;border-right:1px solid #EEEFF0" data-page-node-id="efRsYB3qYy5KQIAedyhGfY">
+            <span class="fn side" data-page-node-id="Rrix6C69Xsuo7ieGeeBeAi">侧边导航</span>
+            <div style="width:28px;height:28px;border-radius:7px;background:#07C160" data-page-node-id="tztNL1nSbNPdlufkIUsFQA"></div>
+            <div style="width:52px;height:8px;border-radius:4px;background:#07C160;margin-top:14px" data-page-node-id="kLryIdF8qp2MCFWfadElde"></div>
+            <div style="width:52px;height:8px;border-radius:4px;background:#D5D7DA" data-page-node-id="35aw5BT5rXJHjPjbPznpZv"></div>
+            <div style="width:52px;height:8px;border-radius:4px;background:#D5D7DA" data-page-node-id="1MBJXtTA8HzmM2CJr4vEcb"></div>
+          </div>
+          <div style="position:relative;flex:1;padding:26px 18px 16px" data-page-node-id="7HwRXdQHjSlD3E7IywGT2M">
+            <span class="fn" data-page-node-id="V2HcWMuChr4VGStCPYMThj">页面标题</span>
+            <div style="width:120px;height:12px;border-radius:4px;background:#1F2329;margin-bottom:14px" data-page-node-id="IS4YwcF3U5paeD2BiL18uF"></div>
+            <div style="display:flex;flex-direction:column;gap:8px" data-page-node-id="lNlQopwkIK8H7fuU5c9vJU">
+              <div style="position:relative;height:32px;border-radius:7px;background:#F7F8FA;display:flex;align-items:center;padding:0 10px" data-page-node-id="nHx31TVy40CLboZtHoyO9F"><span class="fn" data-page-node-id="bmK8uKhCGbF6mADm5DAbFc">列表项</span><div style="width:130px;height:8px;border-radius:4px;background:#D5D7DA" data-page-node-id="HIzVPZhJ46gcxU6ZLfs02s"></div><div style="margin-left:auto;position:relative;width:26px;height:16px;border-radius:5px;background:#07C160" data-page-node-id="EPA6dJempEttaBYDuesDS6"><span class="fn lt" style="padding:2px 4px" data-page-node-id="AhYQ14jOgLDeXklUQ1936D">状态标签</span></div></div>
+              <div style="position:relative;height:32px;border-radius:7px;background:#F7F8FA;display:flex;align-items:center;padding:0 10px" data-page-node-id="FPcQI5YjOcuAf08IcoTge7"><span class="fn" data-page-node-id="TkhgbcB8A4Pe0i9VXwukxo">列表项</span><div style="width:110px;height:8px;border-radius:4px;background:#D5D7DA" data-page-node-id="X4R2nADG4sTFffoyuYK0Hn"></div></div>
+              <div style="position:relative;height:32px;border-radius:7px;background:#F7F8FA;display:flex;align-items:center;padding:0 10px" data-page-node-id="n73qTgAqD1bKLcK3Lbxucj"><span class="fn" data-page-node-id="2IbVcEDmu8onzofpkPFbIe">列表项</span><div style="width:120px;height:8px;border-radius:4px;background:#D5D7DA" data-page-node-id="sZHAgC5w09aQbdBo8CrM9D"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card-foot" data-page-node-id="ISS65OCJTvBKCi5CvGkL9h"><span class="tag" data-page-node-id="vzBUHDdm1o3oIDJ0FpkTRF">轻量克制</span><b data-page-node-id="YGlizEK0SmV385048iRpJJ">灰度分级 + 绿色点缀</b>，不堆砌功能。</div>
+      </div>
+
+      <!-- 阿里云 -->
+      <div class="card" data-page-node-id="gxWxJ7WBeN1WLs4upoyTtp">
+        <div class="card-head" data-page-node-id="wYd3lYvTQbVBRoDpRNtHAS">
+          <div data-page-node-id="FTvNLBuwR9iATVam3BpyNT"><div class="nm" data-page-node-id="v6TdocCseTpwVcOsrEXwHr">阿里云控制台</div><div class="sub" data-page-node-id="vWvaGeHuFJpW5EgZUvVaCP">主 + 辅结构 · 高信息密度</div></div>
+          <div class="swatch" data-page-node-id="x7xwa9ZE4Av7zP158rcTp6"><span class="dot" style="background:#FF6A00" data-page-node-id="L8fvxFgyl5CS189W9e0wpV"></span><span class="hex" data-page-node-id="KgkeNriwu8UI6PQXXo72cx">#FF6A00</span></div>
+        </div>
+        <div class="shot" style="background:#F5F6F8;flex-direction:column" data-page-node-id="8yvAPC1V5Z3CjZG5L5npLe">
+          <div style="position:relative;height:36px;background:#fff;border-bottom:1px solid #E8EAEE;display:flex;align-items:center;padding:0 14px;gap:10px" data-page-node-id="xMUKjWYLwaYmTNOJTWXyWx">
+            <span class="fn" data-page-node-id="xu2aBdc1PkXv0xh6h7Kpyf">顶部导航栏</span>
+            <div style="width:18px;height:18px;border-radius:5px;background:#FF6A00" data-page-node-id="w9KpIdiCfofdu4NEGvReoc"></div>
+            <div style="width:60px;height:8px;border-radius:4px;background:#1F2329" data-page-node-id="X4bckM1ysoYfHPkuiBHy5w"></div>
+            <div style="width:50px;height:8px;border-radius:4px;background:#C9CDD4;margin-left:6px" data-page-node-id="2XHJGZQiAtTFBPbv3K86nh"></div>
+            <div style="width:50px;height:8px;border-radius:4px;background:#C9CDD4" data-page-node-id="oGSsT8R29OnTskSQSpbwxA"></div>
+          </div>
+          <div style="position:relative;flex:1;padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px" data-page-node-id="HtT0B0r2cLLbaoMvJJ60hK">
+            <div style="position:relative;border-radius:8px;background:#fff;border:1px solid #E8EAEE;padding:10px" data-page-node-id="sU05FuY0FlgGlCcLmS2xJC"><span class="fn" data-page-node-id="IzF8uQMbv9IuctOqxwSVtw">资源概览卡</span><div style="width:50px;height:9px;border-radius:4px;background:#FF6A00;margin-bottom:8px" data-page-node-id="A9KqBiN9SRFTqXEMX98VyS"></div><div style="width:80px;height:11px;border-radius:4px;background:#1F2329" data-page-node-id="hp3LCjclD9R4HKwHAMj6uM"></div></div>
+            <div style="position:relative;border-radius:8px;background:#fff;border:1px solid #E8EAEE;padding:10px" data-page-node-id="FLem4gofozTSuGuCwIvyKd"><span class="fn" data-page-node-id="oWLlsMa35mQBkPK8S8FwLZ">资源概览卡</span><div style="width:50px;height:9px;border-radius:4px;background:#C9CDD4;margin-bottom:8px" data-page-node-id="15qlmD1rDd6Mvjjim3NpKh"></div><div style="width:80px;height:11px;border-radius:4px;background:#1F2329" data-page-node-id="lNcCVq2IXz5HpMBs7kOprQ"></div></div>
+            <div style="position:relative;border-radius:8px;background:#fff;border:1px solid #E8EAEE;padding:10px" data-page-node-id="KFIo9Fz2AVCBg7ChEp99Ng"><span class="fn" data-page-node-id="VQCKB5Tegep5AkwDbvHZJX">资源概览卡</span><div style="width:50px;height:9px;border-radius:4px;background:#C9CDD4;margin-bottom:8px" data-page-node-id="rM01Gvo6kVu4u5FWfDLhmT"></div><div style="width:80px;height:11px;border-radius:4px;background:#1F2329" data-page-node-id="Ad8KAw5ja8Eq1fk3f8DUDC"></div></div>
+            <div style="position:relative;border-radius:8px;background:#fff;border:1px solid #E8EAEE;padding:10px" data-page-node-id="XbrLgRjPiggfxctrEvCsUo"><span class="fn" data-page-node-id="6jmtCoBrOUpPomye7NDOIV">资源概览卡</span><div style="width:50px;height:9px;border-radius:4px;background:#C9CDD4;margin-bottom:8px" data-page-node-id="gae7lUDcE2kxXoasiW6hCK"></div><div style="width:80px;height:11px;border-radius:4px;background:#1F2329" data-page-node-id="NQcs8YcsIVcyzOuuOqZr4w"></div></div>
+          </div>
+        </div>
+        <div class="card-foot" data-page-node-id="eXjjgzFI4FPEZv4pO5z5Nh"><span class="tag" data-page-node-id="ulxbzQ9LLnaCM9mMBphuRk">顶栏 + 卡片</span><b data-page-node-id="jjgmcHHypSZUtBRf6ewhw8">橙色主色</b>，核心信息前置、高密度。</div>
+      </div>
+
+      <!-- 腾讯云 -->
+      <div class="card" data-page-node-id="wWaWXM39mbDHw0HitXUVo4">
+        <div class="card-head" data-page-node-id="WGM4w8pE5SjIHWvUmDK9SX">
+          <div data-page-node-id="NcVcfvxeqGyyBUNXgkFiJW"><div class="nm" data-page-node-id="aPnuXaubHP9D6uILRJx8xS">腾讯云控制台</div><div class="sub" data-page-node-id="dKc56ElYoplNUelnsS1jjV">企业级 · TDesign 体系</div></div>
+          <div class="swatch" data-page-node-id="cTEWdAmxv8Hr3RShjuRlPA"><span class="dot" style="background:#006EFF" data-page-node-id="6V8xC62OMbIkDJlQ4YoPZl"></span><span class="hex" data-page-node-id="1JVQZPt5Ifqi93NYlVLYVy">#006EFF</span></div>
+        </div>
+        <div class="shot" style="background:#fff" data-page-node-id="OnKoGdcr86c0ZuXXMwm7Ob">
+          <div style="position:relative;width:84px;background:#fff;border-right:1px solid #E8EAEE;padding:12px 0;display:flex;flex-direction:column;gap:8px;align-items:center" data-page-node-id="3agR1cqoVKrWHuv4Mk4I1m">
+            <span class="fn side" data-page-node-id="xIDKmQKLT5ovpyCb1MfJmM">侧边导航</span>
+            <div style="width:28px;height:28px;border-radius:7px;background:#006EFF" data-page-node-id="IO2e6ee9UkIuS67qEEbWk2"></div>
+            <div style="width:52px;height:8px;border-radius:4px;background:#006EFF;margin-top:14px" data-page-node-id="QBThSADPh2LR9OWg9QJoOo"></div>
+            <div style="width:52px;height:8px;border-radius:4px;background:#C9CDD4" data-page-node-id="SCOoAQJyve4ZFn5Sl5AjeU"></div>
+            <div style="width:52px;height:8px;border-radius:4px;background:#C9CDD4" data-page-node-id="bVrGzKSlOHohO36sTDRt57"></div>
+          </div>
+          <div style="position:relative;flex:1;padding:26px 18px 16px;background:#F7F8FA" data-page-node-id="EY7Daiwr1uFveTRzbUpvhw">
+            <span class="fn" data-page-node-id="QrFHhum5ljdJsOMi6ifnBt">页面标题</span>
+            <div style="width:120px;height:12px;border-radius:4px;background:#1F2329;margin-bottom:12px" data-page-node-id="NjhzVAEfPpFGJSGje1Zlot"></div>
+            <div style="position:relative;display:flex;gap:10px;margin-bottom:10px" data-page-node-id="DNCRC6e6zUt1qm7ARDJvwX">
+              <div style="position:relative;flex:1;height:48px;border-radius:8px;background:#fff;border:1px solid #E8EAEE" data-page-node-id="pLaAVYc6Strflva5ZImLUV"><span class="fn" data-page-node-id="CdxlAOALnbiyd5FV6VAF5R">概览卡</span></div>
+              <div style="position:relative;flex:1;height:48px;border-radius:8px;background:#fff;border:1px solid #E8EAEE" data-page-node-id="rDtdVCxeWGySFcSn7wNlF6"><span class="fn" data-page-node-id="FIm2GZFX2bHZiBA8mBfDyl">概览卡</span></div>
+            </div>
+            <div style="position:relative;width:100%;height:66px;border-radius:8px;background:#fff;border:1px solid #E8EAEE" data-page-node-id="VBAb8min5jphptMevVVtp2"><span class="fn" data-page-node-id="CouO7w0Rd0vAEvE2iRH6KC">内容面板</span></div>
+          </div>
+        </div>
+        <div class="card-foot" data-page-node-id="983HnrF9YvNeagk6vwy16F"><span class="tag" data-page-node-id="281Gx9d1w5wJvberJhsxDG">TDesign</span><b data-page-node-id="Wo1CCVgvHAwnrouhKCLJ9H">组件规范统一</b>，多产品矩阵一致性。</div>
+      </div>
+
+      <!-- Ant Design -->
+      <div class="card" data-page-node-id="cAd0UvFfAFsZvQreSfhlJ9">
+        <div class="card-head" data-page-node-id="yVzztryDozi3BjuS3iqfft">
+          <div data-page-node-id="ecjz84QXOM1cSr9CzCrD17"><div class="nm" data-page-node-id="3KXNj0RJha8ti89SyZyKPb">Ant Design（蚂蚁）</div><div class="sub" data-page-node-id="ecZJmrlachUBfH92XFyYjl">企业级设计语言 · 确定性</div></div>
+          <div class="swatch" data-page-node-id="xcvAM0U72pyl9Zi6scnXb4"><span class="dot" style="background:#1677FF" data-page-node-id="iUJJ1pAxGPVvITNBt07Odd"></span><span class="hex" data-page-node-id="fmTGk6Q5hWmIA1PyrTOFNk">#1677FF</span></div>
+        </div>
+        <div class="shot" style="background:#fff" data-page-node-id="4fKVnHpB1qQGYq0MxyUlRK">
+          <div style="position:relative;width:76px;background:#001529;padding:12px 0;display:flex;flex-direction:column;gap:8px;align-items:center" data-page-node-id="fLr2QuBhTuqIvktsg7mGG3">
+            <span class="fn lt side" data-page-node-id="oGomtDltHrg0nxo7AIMIIy">侧边导航</span>
+            <div style="width:26px;height:26px;border-radius:6px;background:#1677FF" data-page-node-id="WY0IZN3ubUZrfdA81M1GSR"></div>
+            <div style="width:46px;height:8px;border-radius:4px;background:#1677FF;margin-top:14px" data-page-node-id="cDn89DfyuoHf6QzdUGnbRr"></div>
+            <div style="width:46px;height:8px;border-radius:4px;background:#3A4A5C" data-page-node-id="gop0q9PAsWz31LKOIFoPEu"></div>
+            <div style="width:46px;height:8px;border-radius:4px;background:#3A4A5C" data-page-node-id="YpBPpn4RwZLxSE8cIVWP0m"></div>
+          </div>
+          <div style="flex:1;background:#F5F5F5" data-page-node-id="XZyOZPXd1FG7CeEaaSjuQM">
+            <div style="position:relative;height:34px;background:#fff;border-bottom:1px solid #E8E8E8;display:flex;align-items:center;padding:0 12px" data-page-node-id="pF3scWF5Puh6Izawazjx2y"><span class="fn" data-page-node-id="EtZ8wxmb0BbAGmIHBOFxwE">操作栏 / 面包屑</span><div style="width:70px;height:8px;border-radius:4px;background:#1F2329" data-page-node-id="zi4qq6k8MEvi85lyUWIpFF"></div></div>
+            <div style="padding:12px" data-page-node-id="4GA0SkMEObYbrH7Xag7t4d">
+              <div style="position:relative;background:#fff;border:1px solid #E8E8E8;border-radius:6px;overflow:hidden" data-page-node-id="BDCv5ROaGgsVM9WU9sQycc">
+                <span class="fn" style="top:6px;left:6px" data-page-node-id="OBSoTGI87ZAJR6OQ8asGRj">数据表格</span>
+                <div style="height:26px;background:#FAFAFA;border-bottom:1px solid #F0F0F0;display:flex;align-items:center;padding:0 8px;gap:14px" data-page-node-id="vYARpwVcB53dlzxWesEWpX"><div style="width:40px;height:7px;background:#C9CDD4;border-radius:3px" data-page-node-id="NkkAqXQtQIoempl8HfNFnn"></div><div style="width:40px;height:7px;background:#C9CDD4;border-radius:3px" data-page-node-id="UCD8sBQKzeudCWkx9NqFik"></div></div>
+                <div style="height:24px;border-bottom:1px solid #F5F5F5;display:flex;align-items:center;padding:0 8px;gap:14px" data-page-node-id="BdGIfg0TCD8KgzkSLk2Hwm"><div style="width:60px;height:7px;background:#E3E5E8;border-radius:3px" data-page-node-id="o3AIuWAtU3HGcJ2ddRogEA"></div><div style="margin-left:auto;position:relative;width:30px;height:14px;border-radius:4px;background:#1677FF" data-page-node-id="jtuYSoF8ObaHnIX454nm8d"><span class="fn lt" style="padding:2px 4px;top:-6px" data-page-node-id="EeElHxwrEbZmi6iokIOH0l">操作按钮</span></div></div>
+                <div style="height:24px;border-bottom:1px solid #F5F5F5;display:flex;align-items:center;padding:0 8px;gap:14px" data-page-node-id="4X4CRFuBILuNDNlzk1Ue87"><div style="width:50px;height:7px;background:#E3E5E8;border-radius:3px" data-page-node-id="Ov6TuMB6Rx166WVA1AeAI1"></div></div>
+                <div style="height:24px;display:flex;align-items:center;padding:0 8px;gap:14px" data-page-node-id="oDDT3BYazGBHzfiCufZkgh"><div style="width:55px;height:7px;background:#E3E5E8;border-radius:3px" data-page-node-id="BG6sJJib5aFWUaO4woWLYs"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-foot" data-page-node-id="6VZpyvqkHIBUqmJc0hwn73"><span class="tag" data-page-node-id="FYqZn3CSGCAnMnlZ1RK5Xf">深侧栏 + 标准表格</span><b data-page-node-id="SvIJFLJa29WHx7bw4uK7fB">确定性交互</b>，中后台事实标准。</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section data-page-node-id="U4WD5nt5Z67ea4rU0FevDj">
+    <div class="sec-head" data-page-node-id="4OTqFQSiuAnr5iEej1RQb5"><h2 data-page-node-id="9xhAyd6u9smNNHQE8Mfm3V">海外标杆</h2><span class="en" data-page-node-id="VxlhhfWGHTaPsNgNyEvCN2">Overseas benchmarks</span></div>
+    <div class="grid" data-page-node-id="a0oYD5f6nlchcpqpLMHWDQ">
+
+      <!-- Linear -->
+      <div class="card" data-page-node-id="AUAqdKNEGy3FK0SCK03yxp">
+        <div class="card-head" data-page-node-id="e2X6O5viHjsximbk54qhx8">
+          <div data-page-node-id="ONJlbP9QziXdUkOstx1J2P"><div class="nm" data-page-node-id="4ueCESgYGZB0R1S7ajoRtl">Linear</div><div class="sub" data-page-node-id="K3uPvi0dxks1WcAlBsBmly">深色优先 · 极简克制 · 键盘优先</div></div>
+          <div class="swatch" data-page-node-id="38gGzC9IyhhWA3TycuF9nr"><span class="dot" style="background:#5E6AD2" data-page-node-id="useLmJqR0CX6VtdIDUO6pT"></span><span class="hex" data-page-node-id="RWidJ1y85HGPjTLkprov7J">#5E6AD2</span></div>
+        </div>
+        <div class="shot" style="background:#08090A" data-page-node-id="MLHyofmaKpsn84U0ahpvyr">
+          <div style="position:relative;width:52px;background:#0D0E10;padding:12px 0;display:flex;flex-direction:column;gap:9px;align-items:center;border-right:1px solid #1A1B1E" data-page-node-id="k8gHs9KKkKaTAhZW4GVCQR">
+            <span class="fn lt side" data-page-node-id="JpYWQKdKl6m7EcZPtczhNF">图标导航</span>
+            <div style="width:22px;height:22px;border-radius:6px;background:#5E6AD2" data-page-node-id="hjdXb9OHrZ2zOQrMVAGLOf"></div>
+            <div style="width:30px;height:7px;border-radius:3px;background:#5E6AD2;margin-top:12px" data-page-node-id="S5pevgBByVB20z5lPUVNU4"></div>
+            <div style="width:30px;height:7px;border-radius:3px;background:#3A3B3E" data-page-node-id="ecNAcA5WnJGXMEF2BU4Ncq"></div>
+            <div style="width:30px;height:7px;border-radius:3px;background:#3A3B3E" data-page-node-id="5jWI0nDRyeBpKtdvcPEAB3"></div>
+          </div>
+          <div style="position:relative;flex:1;padding:26px 18px 16px" data-page-node-id="kspkHnWxxldhcrbH3yIlLP">
+            <span class="fn lt" data-page-node-id="RvgcOdf4IHrJIq049bkYyB">页面标题</span>
+            <div style="width:100px;height:11px;border-radius:4px;background:#E6E8EE;margin-bottom:14px" data-page-node-id="aByty6Aag4umjiddgPRDbg"></div>
+            <div style="display:flex;flex-direction:column;gap:7px" data-page-node-id="c5CdHYFmjTfFjuCOkN7zmm">
+              <div style="position:relative;height:26px;border-radius:6px;background:#121316;display:flex;align-items:center;padding:0 9px;gap:8px" data-page-node-id="iBCb0wY29w3u4JA8PCs8pS"><span class="fn lt" data-page-node-id="gU2W7D5APOpmjsfQcjIvdj">任务列表项</span><div style="width:9px;height:9px;border-radius:3px;background:#5E6AD2" data-page-node-id="k6ryWSjhHXxjySHoyCFbDP"></div><div style="width:120px;height:7px;border-radius:3px;background:#4A4B4F" data-page-node-id="OW13X9NR6ZktDuFPF5H33J"></div></div>
+              <div style="position:relative;height:26px;border-radius:6px;background:#121316;display:flex;align-items:center;padding:0 9px;gap:8px" data-page-node-id="IfoGNmev2yfa8B8m6bgPaX"><span class="fn lt" data-page-node-id="HxaT9aMqjQKGILxU4EtUWU">任务列表项</span><div style="width:9px;height:9px;border-radius:3px;background:#2E2F33" data-page-node-id="7niqnIM36m47O8KbyIQl4k"></div><div style="width:100px;height:7px;border-radius:3px;background:#3A3B3E" data-page-node-id="x51iABJiwhFjsB6sfLQy2k"></div></div>
+              <div style="position:relative;height:26px;border-radius:6px;background:#121316;display:flex;align-items:center;padding:0 9px;gap:8px" data-page-node-id="WBekQvYYTJ706jsZaVQ5j1"><span class="fn lt" data-page-node-id="Aa3YUjYIJPZkAGhSUDFVBc">任务列表项</span><div style="width:9px;height:9px;border-radius:3px;background:#2E2F33" data-page-node-id="K9G7IPBTiQWCBMDKTxdCqK"></div><div style="width:110px;height:7px;border-radius:3px;background:#3A3B3E" data-page-node-id="a3yAHDmg5Cm4YcvH1a3rTp"></div></div>
+              <div style="position:relative;height:26px;border-radius:6px;background:#121316;display:flex;align-items:center;padding:0 9px;gap:8px" data-page-node-id="NFwLNktl1WTJFGFht25kvu"><span class="fn lt" data-page-node-id="bFS19Bm782C56ElkceIxx1">任务列表项</span><div style="width:9px;height:9px;border-radius:3px;background:#2E2F33" data-page-node-id="JCBWR3p61jGtlnHEVdn93B"></div><div style="width:90px;height:7px;border-radius:3px;background:#3A3B3E" data-page-node-id="v7sd3J5E4KQxeIJpJJuAUc"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card-foot" data-page-node-id="kc90IHSKfdaVtNzABwDAKW"><span class="tag" data-page-node-id="RRrxFMiclGGSpL9ZpNO2gK">深色优先</span><b data-page-node-id="Z6rKSEDYnIRMH1azSjphiS">单一强调紫 + 激进克制</b>，键盘优先。</div>
+      </div>
+
+      <!-- Stripe -->
+      <div class="card" data-page-node-id="7PWt9n0J5EJ1mYK8E1XUxE">
+        <div class="card-head" data-page-node-id="SuWUtvdBPDOEndCpX5modQ">
+          <div data-page-node-id="03khZ0Nsbt3z8AtowkKtNC"><div class="nm" data-page-node-id="7LMHAARcqL5KRZjjCdmfJE">Stripe Dashboard</div><div class="sub" data-page-node-id="8kLEx8EhGWAFvjCyhTlIQs">表格为主 · 金融克制 · 右对齐数字</div></div>
+          <div class="swatch" data-page-node-id="WNkfSoHuxE9c9gCCQaDkt9"><span class="dot" style="background:#635BFF" data-page-node-id="l7xD8h5aRX8KnTiGXpO39X"></span><span class="hex" data-page-node-id="sqqomcVDCHSwHy3xW6RhOb">#635BFF</span></div>
+        </div>
+        <div class="shot" style="background:#F7F8F9" data-page-node-id="3zrhxh19A4adKQ5pR5ipXH">
+          <div style="position:relative;flex:1;padding:14px 16px" data-page-node-id="p1go8BOqTrWb7XeEcYyfgU">
+            <div style="display:flex;gap:10px;margin-bottom:10px" data-page-node-id="p16MU4pokbK9P8XwWBisZf">
+              <div style="position:relative;flex:1;height:48px;border-radius:8px;background:#fff;border:1px solid #E8EAEE;padding:9px 11px" data-page-node-id="VFSOFTJtq3QpR6FGU2Hjj8"><span class="fn" data-page-node-id="c7u1X1Fn4OKO0wDigXcq48">KPI 指标卡</span><div style="width:50px;height:7px;border-radius:3px;background:#C9CDD4;margin-bottom:7px" data-page-node-id="4nv8uw3w5mUn4cHOqcbPTG"></div><div style="width:70px;height:12px;border-radius:3px;background:#1F2329" data-page-node-id="iTAuGuqF8O1vSGOMG6270B"></div></div>
+              <div style="position:relative;flex:1;height:48px;border-radius:8px;background:#fff;border:1px solid #E8EAEE;padding:9px 11px" data-page-node-id="qXR9EdWv74J23nC7oDumYG"><span class="fn" data-page-node-id="Ui9AJOTnQpIbZAb26PY6XJ">KPI 指标卡</span><div style="width:50px;height:7px;border-radius:3px;background:#C9CDD4;margin-bottom:7px" data-page-node-id="3ACaUl1rdRaDdORXOPRny4"></div><div style="width:70px;height:12px;border-radius:3px;background:#1F2329" data-page-node-id="tL39QoP4Syt5bsJBT5MGBs"></div></div>
+              <div style="position:relative;flex:1;height:48px;border-radius:8px;background:#fff;border:1px solid #E8EAEE;padding:9px 11px" data-page-node-id="GkyCjmRA3Lidp5ppxhZJvT"><span class="fn" data-page-node-id="M2y6Ow9PD30DOXMTXVyIo6">KPI 指标卡</span><div style="width:50px;height:7px;border-radius:3px;background:#C9CDD4;margin-bottom:7px" data-page-node-id="RFlGT30S290PAvRZ7opxhN"></div><div style="width:70px;height:12px;border-radius:3px;background:#1F2329" data-page-node-id="eexFjhxBZEKr4QkRPDTe2v"></div></div>
+            </div>
+            <div style="position:relative;background:#fff;border:1px solid #E8EAEE;border-radius:8px;overflow:hidden" data-page-node-id="Ks5xUmWgYpAGOP0BhUzaO8">
+              <span class="fn" data-page-node-id="Rpbgtjg2XWa6QBGUYMRUSk">数据表格（数字右对齐）</span>
+              <div style="height:26px;background:#FAFAFA;border-bottom:1px solid #F0F0F0;display:flex;align-items:center;padding:0 10px;gap:10px" data-page-node-id="0vuEhndobBBk9dmRycv43W"><div style="width:50px;height:7px;background:#C9CDD4;border-radius:3px" data-page-node-id="Lpbdeym1NKxKaYsFdTqWKo"></div><div style="margin-left:auto;width:40px;height:7px;background:#C9CDD4;border-radius:3px" data-page-node-id="I9oCf7lRGAbPe75fklTVfQ"></div></div>
+              <div style="height:24px;border-bottom:1px solid #F5F5F5;display:flex;align-items:center;padding:0 10px;gap:10px" data-page-node-id="lrxU84KEPU3yIlHFyJcxMd"><div style="width:80px;height:7px;background:#E3E5E8;border-radius:3px" data-page-node-id="3lOB5P2tEPeMYyytIt10wR"></div><div style="margin-left:auto;width:46px;height:7px;background:#E3E5E8;border-radius:3px" data-page-node-id="CsrzRzIrhmPfNnl2eAPiYU"></div></div>
+              <div style="height:24px;border-bottom:1px solid #F5F5F5;display:flex;align-items:center;padding:0 10px;gap:10px" data-page-node-id="tade8tbCeEQMIyUB1CNU1v"><div style="width:70px;height:7px;background:#E3E5E8;border-radius:3px" data-page-node-id="xoOqHIQdSOk68fMPgkgiYF"></div><div style="margin-left:auto;width:52px;height:7px;background:#635BFF;border-radius:3px" data-page-node-id="YXi2lLE2Hjy1ylYqiltiRQ"></div></div>
+              <div style="height:24px;display:flex;align-items:center;padding:0 10px;gap:10px" data-page-node-id="PF4uEILbLxFTwbrDNst37E"><div style="width:85px;height:7px;background:#E3E5E8;border-radius:3px" data-page-node-id="73UYaXiFWe6Xk82uIa1MNO"></div><div style="margin-left:auto;width:40px;height:7px;background:#E3E5E8;border-radius:3px" data-page-node-id="cTxiNXWns2pQqmHkEDJPRt"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card-foot" data-page-node-id="IFjikZYzeBdRvgNxEB4NSs"><span class="tag" data-page-node-id="y2BIVtxjHkGJ8Tljx55Nul">KPI + 表格</span><b data-page-node-id="A3Ll4Fk1aGX4uzBZSP0tdI">数字右对齐</b>，图表只做摘要。</div>
+      </div>
+
+      <!-- Notion -->
+      <div class="card" data-page-node-id="hRp33Td9Bnu1vwvr7NHiXp">
+        <div class="card-head" data-page-node-id="DSEi05U3JfynoJLE1dRLUy">
+          <div data-page-node-id="HTWtptqnvxSBUnSyGMTcrj"><div class="nm" data-page-node-id="K5wDbDS9JypdZVlS2WawxA">Notion</div><div class="sub" data-page-node-id="eFOZrzUmrIiIVqjVsvPbyu">留白 · 渐进披露 · 斜杠菜单</div></div>
+          <div class="swatch" data-page-node-id="DF66KFPdRBkb5zx5z6B8A0"><span class="dot" style="background:#000000" data-page-node-id="N0ZyiEfWjPyrkk9R089OvX"></span><span class="hex" data-page-node-id="pbK9ruQjbGIy1SNskpYJoj">#000000</span></div>
+        </div>
+        <div class="shot" style="background:#fff" data-page-node-id="IKOHfBR5ZpB5rEzMutDAKR">
+          <div style="position:relative;width:34px;background:#FBFBFA;padding:10px 0;display:flex;flex-direction:column;gap:9px;align-items:center" data-page-node-id="yH7UQ0I7p50k4U0WkdpQwC">
+            <span class="fn side" style="white-space:normal;text-align:center;width:26px;padding:3px 2px" data-page-node-id="VAufLKOXihNrJbQPIc14S4">页面树</span>
+            <div style="width:12px;height:12px;border-radius:3px;background:#2F3437" data-page-node-id="ucpfon8JnLlpfSSVMWr9sh"></div>
+            <div style="width:12px;height:12px;border-radius:3px;background:#D9D9D9" data-page-node-id="Zr2xuspqMvI6tZnAccu1hD"></div>
+            <div style="width:12px;height:12px;border-radius:3px;background:#D9D9D9" data-page-node-id="JwW9wyaUjo8ISQsXY1C3Z7"></div>
+          </div>
+          <div style="position:relative;flex:1;padding:26px 22px 18px" data-page-node-id="zbO5vHD4hXDmZePidmEROG">
+            <span class="fn" data-page-node-id="8vWIcTjJ19bHkaY4bcfL2d">文档标题</span>
+            <div style="width:18px;height:18px;border-radius:4px;background:#2F3437;margin-bottom:14px" data-page-node-id="y6ETvW2DtwABYfbf4xed56"></div>
+            <div style="width:140px;height:15px;border-radius:4px;background:#2F3437;margin-bottom:16px" data-page-node-id="KNpksyUYdLm9t2LczwE3py"></div>
+            <div style="position:relative;width:100%;height:8px;border-radius:4px;background:#E3E4E3;margin-bottom:8px" data-page-node-id="VAVz3bS58dHiMDUpqRVh2A"><span class="fn" style="top:-7px" data-page-node-id="VG0vV9kWF3UHspGB24JmJ0">正文段落</span></div>
+            <div style="width:92%;height:8px;border-radius:4px;background:#E3E4E3;margin-bottom:8px" data-page-node-id="GIb4950fv8DpggP6mjoR6Y"></div>
+            <div style="width:96%;height:8px;border-radius:4px;background:#E3E4E3;margin-bottom:14px" data-page-node-id="qru0pcRV4AUxG2QYirHOPE"></div>
+            <div style="position:relative;width:38px;height:16px;border-radius:4px;background:#F1F1F0;border:1px solid #E8E8E7" data-page-node-id="YUTAyDqsU4UMFmxkWn98tY"><span class="fn" style="top:-7px" data-page-node-id="8rzF3fSJQ5118mSd9WB0VC">工具块</span></div>
+          </div>
+        </div>
+        <div class="card-foot" data-page-node-id="hc6wIFecqF2epMV9fopPYq"><span class="tag" data-page-node-id="Hvc6ttFFTrVR8ZAqEOEHIa">无框留白</span><b data-page-node-id="yPwP0r6xlAAtzky7MzFitJ">极简黑白</b>，任何时刻只暴露所需功能。</div>
+      </div>
+
+      <!-- Vercel -->
+      <div class="card" data-page-node-id="CPDhPEczTIKpuTUKVG0fp4">
+        <div class="card-head" data-page-node-id="xSylEduhN8IztNVRMa8dFt">
+          <div data-page-node-id="2bsCbh7AUiscSnZNvGARiq"><div class="nm" data-page-node-id="hCiZglGfdGjSi5ezGSV8GQ">Vercel</div><div class="sub" data-page-node-id="0SqheRqCShHvmMwpPxwYC9">单色系统 · 层次靠字重</div></div>
+          <div class="swatch" data-page-node-id="G7HXHiK1hyStdTfNJ3FZ5R"><span class="dot" style="background:#000000" data-page-node-id="GHZ5Fqx17SKpNafOHPuH8T"></span><span class="hex" data-page-node-id="f0T6bC7x0rtbL5yzNCFEO3">#000000</span></div>
+        </div>
+        <div class="shot" style="background:#FAFAFA" data-page-node-id="f7y9sAYpetWfeiDkEWv2e5">
+          <div style="position:relative;flex:1;padding:16px 18px" data-page-node-id="xwnIiJyQ1y4hI7iVVvNjL2">
+            <div style="position:relative;display:flex;align-items:center;gap:8px;margin-bottom:14px" data-page-node-id="sdfSYGjeetGRrP95foLpCf"><span class="fn" data-page-node-id="x1wAytsnURxpgos0i37hUD">品牌 / 项目名</span><div style="width:14px;height:14px;border-radius:50%;background:#000" data-page-node-id="GDpwAmx05sKXj0OaZvs5G3"></div><div style="width:90px;height:11px;border-radius:4px;background:#000" data-page-node-id="DEQXQmVILgRBPYtdyGq7Pn"></div></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px" data-page-node-id="gXzrbfVTj1jHPnI8QM4ARG">
+              <div style="position:relative;height:64px;border-radius:8px;background:#fff;border:1px solid #E5E5E5;padding:12px" data-page-node-id="88rdTtGaYeGVIHx3urwYe2"><span class="fn" data-page-node-id="KoPTbCxYiWkcextSzwlgQE">项目卡片</span><div style="width:50px;height:8px;border-radius:3px;background:#D4D4D4;margin-bottom:8px" data-page-node-id="XiDSM8SNNPwT6wZFR7km60"></div><div style="width:80px;height:13px;border-radius:3px;background:#000" data-page-node-id="OmtxQOD2ne8ootnHg0UCjz"></div></div>
+              <div style="position:relative;height:64px;border-radius:8px;background:#fff;border:1px solid #E5E5E5;padding:12px" data-page-node-id="P5SzkyB5y6IfGpT43usAa5"><span class="fn" data-page-node-id="BZmqBSz96nHIamgY7K1wA2">项目卡片</span><div style="width:50px;height:8px;border-radius:3px;background:#D4D4D4;margin-bottom:8px" data-page-node-id="IAkH7wtueE1StSg3JREdD7"></div><div style="width:80px;height:13px;border-radius:3px;background:#000" data-page-node-id="IKbbAVObFQwCp28TggjQ8r"></div></div>
+              <div style="position:relative;height:64px;border-radius:8px;background:#000;padding:12px" data-page-node-id="TWEV64N5sJGqlUK8n4H57d"><span class="fn lt" data-page-node-id="sYO0OUIO1l327ik21Gy2Cn">项目卡片（高亮）</span><div style="width:50px;height:8px;border-radius:3px;background:#3A3A3A;margin-bottom:8px" data-page-node-id="UgZCNJpnnyyyC0pmrEhNpB"></div><div style="width:80px;height:13px;border-radius:3px;background:#fff" data-page-node-id="C3OIJ6m0t1ZRxO1Guq2gXg"></div></div>
+              <div style="position:relative;height:64px;border-radius:8px;background:#fff;border:1px solid #E5E5E5;padding:12px" data-page-node-id="HnnBiLniYUe4mccNJlv1HY"><span class="fn" data-page-node-id="JCQd8IaLT9nZPguh486Yjd">项目卡片</span><div style="width:50px;height:8px;border-radius:3px;background:#D4D4D4;margin-bottom:8px" data-page-node-id="pB8yL9VK6Dwlz3kLGC5dTB"></div><div style="width:80px;height:13px;border-radius:3px;background:#000" data-page-node-id="qEvjKrFIC0iM4wDL0K9Xlr"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card-foot" data-page-node-id="Hwc9SiEJNFiXLaI2rYGZiL"><span class="tag" data-page-node-id="065hyLjAfK1IIDMwwff0yJ">黑白单色</span><b data-page-node-id="qQzf8uQCCZLFXhuUdHPLaG">颜色 = 含义</b>，层次靠字重与间距。</div>
+      </div>
+
+      <!-- Supabase -->
+      <div class="card" data-page-node-id="bHkJN2Giuo23upzAZeCIog">
+        <div class="card-head" data-page-node-id="VcVzkmz4WK4uHyG1zBCUbN">
+          <div data-page-node-id="IlJAWM7lHJof4PfAQ8Cydj"><div class="nm" data-page-node-id="FlbY79H7kkLOxa5UgjyERm">Supabase</div><div class="sub" data-page-node-id="66I0g4zAFnr2m7wxlMImwJ">开发者控制台 · 深色 · 清晰寻路</div></div>
+          <div class="swatch" data-page-node-id="VtqZCRY6lLB9lzgVLa9yCC"><span class="dot" style="background:#3ECF8E" data-page-node-id="6Mf7DCJYAzAEY4vrxr3JV0"></span><span class="hex" data-page-node-id="9YeTkmWS4dKKNk58O2Z93B">#3ECF8E</span></div>
+        </div>
+        <div class="shot" style="background:#1C1C1C" data-page-node-id="pWvmJMOr6EJa9aFDNEkZzk">
+          <div style="position:relative;width:64px;background:#181818;padding:12px 0;display:flex;flex-direction:column;gap:8px;align-items:center;border-right:1px solid #2A2A2A" data-page-node-id="HAQguKqhHKUiK7L9ywNXZZ">
+            <span class="fn lt side" data-page-node-id="hQVS4UOjFnY4eTEDqHPK40">侧边导航</span>
+            <div style="width:24px;height:24px;border-radius:6px;background:#3ECF8E" data-page-node-id="FScqyl2CWNfahBvX429yEL"></div>
+            <div style="width:40px;height:7px;border-radius:3px;background:#3ECF8E;margin-top:12px" data-page-node-id="Lsd0BJJ3CcphjianU77NrF"></div>
+            <div style="width:40px;height:7px;border-radius:3px;background:#3A3A3A" data-page-node-id="FNJgAdiYGT5LGLcTyu0B2u"></div>
+            <div style="width:40px;height:7px;border-radius:3px;background:#3A3A3A" data-page-node-id="gDpLPsW7bZIhsPQIx2mrKy"></div>
+          </div>
+          <div style="position:relative;flex:1;padding:16px 18px" data-page-node-id="e92ZQFvHYcUaWfOgYsRYLi">
+            <div style="width:110px;height:11px;border-radius:4px;background:#EDEDED;margin-bottom:14px" data-page-node-id="jkZsUGIhMACYAN91nX5fTp"></div>
+            <div style="position:relative;background:#202020;border:1px solid #2C2C2C;border-radius:8px;padding:12px;margin-bottom:10px" data-page-node-id="yMZkNDfImrmvkAaVIGnKn2">
+              <span class="fn lt" data-page-node-id="VbBWFrqeyi3aAgUMigtJWC">关键指标</span>
+              <div style="width:60px;height:7px;border-radius:3px;background:#4A4A4A;margin-bottom:9px" data-page-node-id="sWYrdzOejsGFophlECtgws"></div>
+              <div style="width:120px;height:13px;border-radius:3px;background:#3ECF8E" data-page-node-id="HwCh1Y4Xj6IWYU38BfvZHg"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px" data-page-node-id="nH81SudbDI2InehFsFhYBs">
+              <div style="position:relative;height:24px;border-radius:6px;background:#202020;border:1px solid #2C2C2C" data-page-node-id="ttJDQbtaBN0OvEgdxGQ2nc"><span class="fn lt" data-page-node-id="B0gPfm2mzbe4LZdDuEzINR">功能列表</span></div>
+              <div style="position:relative;height:24px;border-radius:6px;background:#202020;border:1px solid #2C2C2C" data-page-node-id="WAuGqSm9NsDEyD9sW7QMCp"><span class="fn lt" data-page-node-id="aEdUZHZfEc2ccjSwX9eKDw">功能列表</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="card-foot" data-page-node-id="wMNrxlibZ4sr0OgfPCtTNr"><span class="tag" data-page-node-id="wZy1K7aNATCsg83KHeQI8E">深色控制台</span><b data-page-node-id="HOMmdThYu8CkpYERTTSMFW">绿强调 + 清晰寻路</b>，复杂工具不乱。</div>
+      </div>
+
+      <!-- Figma -->
+      <div class="card" data-page-node-id="unR2t6CmdCIyNCeT2USR0O">
+        <div class="card-head" data-page-node-id="Vv9kt3D8qgalGutYGEvbUJ">
+          <div data-page-node-id="77PYMO3Fd4oMYmSpA0VnKQ"><div class="nm" data-page-node-id="2GC42Gpl62p0OWLNm3H9kH">Figma</div><div class="sub" data-page-node-id="UDCHWs2HCdvzrm5KWBIYbr">协作画布 · 面板组织</div></div>
+          <div class="swatch" data-page-node-id="rgv7aofRps4U7cGVwdF7Tp"><span class="dot" style="background:#A259FF" data-page-node-id="ua1uj1IOAFgX2jbElsD8fw"></span><span class="hex" data-page-node-id="HjkKOC9b3yT6x7y1QnU2dW">#A259FF</span></div>
+        </div>
+        <div class="shot" style="background:#1E1E1E" data-page-node-id="nMJ4mJFlElj97kxtveLF32">
+          <div style="position:relative;width:44px;background:#2C2C2C;padding:11px 0;display:flex;flex-direction:column;gap:8px;align-items:center" data-page-node-id="EWqQbgzuBbDPyq89L0eD4f">
+            <span class="fn lt side" style="white-space:normal;text-align:center;width:32px;padding:3px 2px" data-page-node-id="hfreEoJx5F7SFjSYWaBRfs">工具栏</span>
+            <div style="width:20px;height:20px;border-radius:5px;background:#A259FF" data-page-node-id="Bo9d0uDDDI8n88ioTn02LD"></div>
+            <div style="width:26px;height:7px;border-radius:3px;background:#555;margin-top:8px" data-page-node-id="gm4PzEn9Dnyot2b5cLelxf"></div>
+            <div style="width:26px;height:7px;border-radius:3px;background:#555" data-page-node-id="8YZ6Q3rJd86fzEv87cqsGs"></div>
+            <div style="width:26px;height:7px;border-radius:3px;background:#555" data-page-node-id="L1qBqGpaQ5PUBaeJx4buMi"></div>
+          </div>
+          <div style="position:relative;flex:1;background:#2C2C2C" data-page-node-id="dPHFaVWKyb3AFojuqzKJLc">
+            <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:120px;height:82px;background:#fff;border-radius:4px" data-page-node-id="oUPLjYWagANW40MyDiSBPZ"></div>
+            <span class="fn lt" style="left:50%;top:50%;transform:translate(-50%,-50%)" data-page-node-id="snzdQDD7oQJsHIy2j2Qmk5">画布</span>
+            <div style="position:absolute;right:0;top:0;bottom:0;width:64px;background:#2C2C2C;border-left:1px solid #3C3C3C;padding:12px 9px;display:flex;flex-direction:column;gap:8px" data-page-node-id="LRqRzq89Gwqkw3OceckBEP">
+              <span class="fn lt" style="position:static;margin-bottom:2px" data-page-node-id="NFfrOQyGlTr71fhGZ44jNF">属性面板</span>
+              <div style="width:46px;height:7px;border-radius:3px;background:#555" data-page-node-id="7kl4O1yAeQwRONYrdTJMUG"></div>
+              <div style="width:46px;height:7px;border-radius:3px;background:#555" data-page-node-id="815DOSlkysmPjDeScfrvp8"></div>
+              <div style="width:46px;height:7px;border-radius:3px;background:#A259FF" data-page-node-id="dLIm2hfuDjHgHcYU8lqY9p"></div>
+            </div>
+          </div>
+        </div>
+        <div class="card-foot" data-page-node-id="elKoUjmYbV5woMHtaw1z7R"><span class="tag" data-page-node-id="uUIxIhfQ4oxYJBKbmbETOC">深色画布 + 面板</span><b data-page-node-id="aABoA53OATY57hEGHYccb2">紫强调</b>，多人协作工具的高密度组织。</div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer data-page-node-id="0wJRGsEzLwRyLoBBIjJHLW">
+    UI Designer · 企业后台 UI 风格图鉴 · 12 家示意图（各区域已标注使用功能，配色与布局忠于原产品，灰条仅示意文字内容）
+  </footer>
+</div>
+
+</body>
+</html>

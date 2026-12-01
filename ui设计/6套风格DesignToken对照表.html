@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="oBaWv0EpPRqECdG9D6DSsT">
+<head data-page-node-id="DZuWcwhmHa6EUo1hnTSQFE">
+<meta charset="UTF-8" data-page-node-id="Bnnj0x9VqHNB64pKKBYSIg">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="VJQOOEOAOCrXT8hvXaw0wf">
+<title>6 套风格 Design Token 对照表 · 恒泰进货代管理后台</title>
+<style>
+  :root{
+    --bg:#F5F6F8; --surface:#FFFFFF; --text-1:#1F2329; --text-2:#5E6673; --text-3:#A0A6B0;
+    --border:#E8EAEE; --accent:#5A4B78;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text-1);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:40px 24px 64px}
+  header{margin-bottom:28px}
+  header .kicker{font-size:12.5px;color:var(--accent);font-weight:600;letter-spacing:1px}
+  header h1{font-size:26px;font-weight:700;margin-top:4px;letter-spacing:-.5px}
+  header p{font-size:14px;color:var(--text-2);margin-top:8px;max-width:760px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;margin-bottom:22px}
+  .card h2{font-size:17px;font-weight:700;margin-bottom:4px}
+  .card .sub{font-size:12.5px;color:var(--text-3);margin-bottom:16px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:11px 12px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--border)}
+  th{background:#FAFAFB;font-weight:600;color:var(--text-2);font-size:12.5px;white-space:nowrap}
+  td{color:var(--text-1)}
+  tr:last-child th,tr:last-child td{border-bottom:none}
+  .swatch{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+  .chip{width:16px;height:16px;border-radius:4px;display:inline-block;flex:none;border:1px solid rgba(0,0,0,.08)}
+  .mono{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+  .name{font-weight:600;white-space:nowrap}
+  .brand{display:inline-flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap}
+  .brand .dot{width:14px;height:14px;border-radius:4px;flex:none}
+  .tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:5px;background:#F2F3F5;color:var(--text-2);white-space:nowrap}
+  .muted{color:var(--text-3)}
+  .scroll{overflow-x:auto}
+  .scroll table{min-width:960px}
+  /* 详细 token 卡 */
+  .tokens{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .token-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+  .token-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;color:#fff}
+  .token-head .n{font-weight:700;font-size:15px}
+  .token-head .s{font-size:12px;opacity:.85}
+  .token-body{padding:6px 18px 14px}
+  .trow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--border);font-size:12.5px}
+  .trow:last-child{border-bottom:none}
+  .trow .k{color:var(--text-2)}
+  .trow .v{display:flex;align-items:center;gap:7px}
+  @media(max-width:820px){.tokens{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page-node-id="1zHqpZAYMICZW8QDwLFV5B">
+<div class="wrap" data-page-node-id="OFMSeHJnjLAy6xdPgOA0N6">
+
+  <header data-page-node-id="E2275QLPv0QnVrAZjpSBx2">
+    <div class="kicker" data-page-node-id="PjTIG8yaSiHSA369DkcaP2">DESIGN TOKEN COMPARISON</div>
+    <h1 data-page-node-id="LOdlFhPNDxB3VR4SKEUGxC">6 套风格 Design Token 对照表</h1>
+    <p data-page-node-id="f0BBdZsdJDVEX3l2hntFDV">恒泰进国际货运 · 货代管理后台。6 套正式版共用同一业务数据与 6 视图结构，唯一变量是视觉语言。下表汇总各家核心设计令牌，供定稿与前端落地对照。所有色值均从对应 HTML 源文件 <span class="mono" data-page-node-id="88zaBwb8dIcf7g17G9hdsw">:root</span> 中提取。</p>
+  </header>
+
+  <!-- 总览对比 -->
+  <div class="card" data-page-node-id="0Rthg5JU4AnOpdVZi7Ber7">
+    <h2 data-page-node-id="JEXRF1AWj6FmfSwUekHqay">总览 · 核心令牌</h2>
+    <div class="sub" data-page-node-id="Kg3OFr0DPO2rXZUmGDJul7">主色 / 气质 / 导航结构 / 激活态 / 圆角 / 背景，横向扫一眼即可判断定位</div>
+    <div class="scroll" data-page-node-id="EPr1kS8tC4yldcjeJQEACP">
+      <table data-page-node-id="hdxArlVvCBKDGMOvO5v3b6">
+        <thead data-page-node-id="rdyLmE8eJ7tXUf0h2OifSc">
+          <tr data-page-node-id="61VESL1Q3sImw3r4xvzsas">
+            <th data-page-node-id="mn9SitELOC4JQxOT3VC6b6">维度</th>
+            <th data-page-node-id="6eDGLiXJWZK1DkNN4RDPYD">飞书</th><th data-page-node-id="CseqVyCfqXCaWEL8MFbBw5">Linear</th><th data-page-node-id="U9FYAIM2qnCIQ4tnt5CSau">钉钉</th><th data-page-node-id="XOT666Mnk2xgDGGVzawLDn">企业微信</th><th data-page-node-id="Ds8Q6fpA81kApvXeUwNIb9">阿里云</th><th data-page-node-id="Su4rt67TT2PwgFNOD2a8hZ">腾讯云</th>
+          </tr>
+        </thead>
+        <tbody data-page-node-id="lWFs8LODK35ApHNsfomX9Q">
+          <tr data-page-node-id="b8tgirn4O5KG9ickojF9tE">
+            <th data-page-node-id="ACC0mL6il32zSUfEVjCR3s">主色 Primary</th>
+            <td data-page-node-id="KphO1ScgzX3xF526NtKYwc"><span class="swatch" data-page-node-id="sgZ7I2VjDCPXBrxL9m0rk2"><span class="chip" style="background:#3370FF" data-page-node-id="oQYHI3zNfKHXkOjwYFWSl9"></span><span class="mono" data-page-node-id="kUdgKAoJKYR7MqDE1TyOef">#3370FF</span></span></td>
+            <td data-page-node-id="dXFc2ZQhAMKiQTvUPBL6tu"><span class="swatch" data-page-node-id="M9iqEHxrVTT1YnXbSAh7RE"><span class="chip" style="background:#5E6AD2" data-page-node-id="TRFN8RC8Y2zHr67StxFVGR"></span><span class="mono" data-page-node-id="HYhR7zyDb8GevAHQgYXAre">#5E6AD2</span></span></td>
+            <td data-page-node-id="b361IOWJLgVTOHSGttV41K"><span class="swatch" data-page-node-id="mMxUCTiWFRbBDMrRcVzowi"><span class="chip" style="background:#0089FF" data-page-node-id="mW9EatXFv1BtQTrj93wssT"></span><span class="mono" data-page-node-id="cGfedbt4Wl8BEGMUuI4OpW">#0089FF</span></span></td>
+            <td data-page-node-id="zaQqmDG7ficEY7i3FkAHET"><span class="swatch" data-page-node-id="5EHSzbuyq95XRm7zqmSnPF"><span class="chip" style="background:#07C160" data-page-node-id="zfY5G40rgsCAduG7fkusct"></span><span class="mono" data-page-node-id="I6fN4BDUAShHNlel0UJdUH">#07C160</span></span></td>
+            <td data-page-node-id="7RkzasZYCwsQApw3DvxraJ"><span class="swatch" data-page-node-id="EQJ7ceD3kBUemxZgCnQlT3"><span class="chip" style="background:#FF6A00" data-page-node-id="cqm7RCOL0D74O741xfgg6g"></span><span class="mono" data-page-node-id="sE7tAbUNtSAed7xSSjLBan">#FF6A00</span></span></td>
+            <td data-page-node-id="fYuOPoS2nrgoGzOLVBGAvR"><span class="swatch" data-page-node-id="jujCWZsd8KCbNmoWiuMh9W"><span class="chip" style="background:#006EFF" data-page-node-id="xDAIeZsUE6AGBktYHeeyAi"></span><span class="mono" data-page-node-id="zBsjknSH0CjK7DoI8e3igS">#006EFF</span></span></td>
+          </tr>
+          <tr data-page-node-id="KvRdgFw1JPYCqbNmoJwvKi">
+            <th data-page-node-id="kSN8NJJPhR9iZZpOX8wZyG">气质</th>
+            <td class="tag" style="background:#F2F3F5" data-page-node-id="xjBRHKy8VzdrMkvJwtQzYE">灰白风</td>
+            <td class="tag" style="background:#121316;color:#8A8F98" data-page-node-id="chkMh5l8emj5jRqyBtuvYZ">深色极简</td>
+            <td class="tag" style="background:#EAF4FF;color:#0078E8" data-page-node-id="hJD0KkXPSLLJpeuMOwoDdo">Bento 圆角</td>
+            <td class="tag" style="background:#E8F7EF;color:#06AD57" data-page-node-id="U41E6t2Drw97GWYRppkI9s">轻量克制</td>
+            <td class="tag" style="background:#FFF3E8;color:#E85E00" data-page-node-id="LClWyvyE74xR7oN3MDj4V8">高密度</td>
+            <td class="tag" style="background:#EAF2FF;color:#005BD4" data-page-node-id="VAEK4dWOTFCQfnpfJS3GEb">工作台</td>
+          </tr>
+          <tr data-page-node-id="FzFwLoDc2DfjfGQgTAUvKQ">
+            <th data-page-node-id="fbzrmsDmY4C2C6tMwPwSxI">导航结构</th>
+            <td data-page-node-id="Lf4qnSGEG9Kdl0fPw2M2qb">侧栏</td>
+            <td data-page-node-id="4fMp7YqL1ekSeEdoAyBe9d">极窄图标侧栏（hover 展开）</td>
+            <td data-page-node-id="2lu5BnWq8hVzKB6udQI8ZI">顶部 Tab</td>
+            <td data-page-node-id="Ab8xZ9gHDYVHIeDm7F1K7G">侧栏</td>
+            <td data-page-node-id="Pi7G84uorMJDQ7Wc8LZQkV">顶部菜单</td>
+            <td data-page-node-id="nNW1PjPabE6jOaDHBBqWJD">侧栏</td>
+          </tr>
+          <tr data-page-node-id="fHPmPAYpTHeIA8WuH05AA3">
+            <th data-page-node-id="G7FKr6X7pKdvL7hANrbEXy">激活态</th>
+            <td data-page-node-id="wVaKSV7VWeKL3UZME0fBJD">白底 + 蓝字</td>
+            <td data-page-node-id="EUp4oApAqLYEf5Dsngt39Q">紫字 + 浅紫底</td>
+            <td data-page-node-id="d2pfryZNOuVf3VtQ0yauKP">蓝字 + 蓝下划线</td>
+            <td data-page-node-id="HcuojFFqH9PP4zcrLE2DD0">绿实心底 + 白字</td>
+            <td data-page-node-id="h2fCdy9eDIG6ACqAMiS8uA">橙字 + 橙下划线</td>
+            <td data-page-node-id="IFp9dMJAewWBmUQw7Bx5lW">淡蓝底 + 蓝字</td>
+          </tr>
+          <tr data-page-node-id="CFXtEa4zcajjbzhNl2VkBP">
+            <th data-page-node-id="XZQygi7ZgQFjHRo6FsBmyu">圆角 Radius</th>
+            <td class="mono" data-page-node-id="NmKSS8aBD0t53u7XrCfhZM">8px / 12px</td>
+            <td class="mono" data-page-node-id="mT7TBEp9A1PsOYgy9EQLNq">8px / 6px</td>
+            <td class="mono" data-page-node-id="VpXMgJQBXCNpZ7fbweHiEC">16px / 10px</td>
+            <td class="mono" data-page-node-id="KNMxx5ZoWCpRybnYZcm7XO">8px</td>
+            <td class="mono" data-page-node-id="Co9UjGGTieXfCaSvsRLHzX">8px</td>
+            <td class="mono" data-page-node-id="NaGpdeDt1lsBA4GR899oTN">8px</td>
+          </tr>
+          <tr data-page-node-id="kIobmwY0DzrLIFx6BkC8Ep">
+            <th data-page-node-id="skrqOrLAJD4lrI1cVrUReA">页面背景</th>
+            <td class="mono" data-page-node-id="KPQ4BqIIspgu7ofYsWetT8">#F2F3F5</td>
+            <td class="mono" data-page-node-id="9aySSVGS4GwUpGoOe9Kazr">#08090A</td>
+            <td class="mono" data-page-node-id="FbDRwRjO3HyD9p5ksaHbBp">#F5F6F8</td>
+            <td class="mono" data-page-node-id="iBYnoOUkPmdGDRN1VCMHda">#F7F7F8</td>
+            <td class="mono" data-page-node-id="Dq0PMI4gj1zTXI2kPtFkVa">#F5F6F8</td>
+            <td class="mono" data-page-node-id="xKCzUbMMc5pQaxOEbcABnt">#F5F6F8</td>
+          </tr>
+          <tr data-page-node-id="yCrPWsBw2kD3BtERvbK2lx">
+            <th data-page-node-id="Aw69ZmOEiCi48AarwpsuZq">文本主色</th>
+            <td class="mono" data-page-node-id="6BNxBhmrNfvGOjcCcqucAQ">#1F2329</td>
+            <td class="mono" data-page-node-id="X6q3bMGRUh9yUZiFrOb0v1">#E6E8EE</td>
+            <td class="mono" data-page-node-id="WIJBKTAM9cXWJVP587OtLb">#0A1F33</td>
+            <td class="mono" data-page-node-id="fU5BpnQoMU8mUXFlM2doGd">#1F2329</td>
+            <td class="mono" data-page-node-id="7kADujPTmmLPPdjhBt3XGZ">#1F2329</td>
+            <td class="mono" data-page-node-id="y3lJvoqlRaui8SBT09OmgY">#1F2329</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 状态色对照 -->
+  <div class="card" data-page-node-id="5VOAKdx7UiD8GQP0if9Btd">
+    <h2 data-page-node-id="1DP9RbCBQKdTTvMTIC5WY5">状态色 · 语义信号</h2>
+    <div class="sub" data-page-node-id="rRvSNF7XhazEZHtKUtAOxV">成功 / 警告 / 危险 / 信息 四类状态色，注意各家色相略有差异（尤其 Linear 采用低饱和深色系语义色）</div>
+    <div class="scroll" data-page-node-id="326vJdkD5R6ZDog8QeMp9A">
+      <table data-page-node-id="U4pdj2xlDv7nWllAna47tT">
+        <thead data-page-node-id="KknxeZMF18IR5ayBLVr8XF">
+          <tr data-page-node-id="iiHa7wAfGxZAMRTGLm8gPl"><th data-page-node-id="ru6fx2JoQQhVyYl9omGadV">状态</th><th data-page-node-id="34YgeTH5THuqufp1VSlKDc">飞书</th><th data-page-node-id="CqSDGJlWfiEaUHmMwXGXR9">Linear</th><th data-page-node-id="W9dBFOXoEgZwETuAZKE5jZ">钉钉</th><th data-page-node-id="is00G6ikCURH9hcpEQpIo5">企业微信</th><th data-page-node-id="lxLZweyXsBPfbLzzE2YHjM">阿里云</th><th data-page-node-id="FF3FoUKiXFVNGSlr797m8Z">腾讯云</th></tr>
+        </thead>
+        <tbody data-page-node-id="BC8rS59AB4AAFcOiNiqZS7">
+          <tr data-page-node-id="FxWXhRmOcKAODvBBUDHpHd">
+            <th data-page-node-id="yQAeGpMcSG9pDAyFdZsqFK">成功 Success</th>
+            <td data-page-node-id="qdBripGBSeusqnmKODDGoZ"><span class="swatch" data-page-node-id="cKdvy9c5Oyoow3ZBKO9PDh"><span class="chip" style="background:#34C724" data-page-node-id="dyZmtxbRB45ma22pFSH5Pa"></span><span class="mono" data-page-node-id="GQG9wwPuUU0QfbkNg0UGSL">#34C724</span></span></td>
+            <td data-page-node-id="7OoLn5GCf4iZeMfWAV5oIM"><span class="swatch" data-page-node-id="mNAPmZnmGSruyhb2wTciZt"><span class="chip" style="background:#4CB782" data-page-node-id="7EwmZjf97aJpqyY0buul5u"></span><span class="mono" data-page-node-id="UFSEijDF2JnDFrDuZhp65P">#4CB782</span></span></td>
+            <td data-page-node-id="pyRls5zIFbRZceUG147tP2"><span class="swatch" data-page-node-id="SXmV3PD8JMxQ87tFRwZ9Vc"><span class="chip" style="background:#00B42A" data-page-node-id="F8Yog9xQQIoTBs7OvzYJJZ"></span><span class="mono" data-page-node-id="euaojaoGS0qNesED76BBp7">#00B42A</span></span></td>
+            <td data-page-node-id="9WeqtthqmoUa1WXGNti5Xa"><span class="swatch" data-page-node-id="PslZKBw7pasmDlbAq8uICS"><span class="chip" style="background:#07C160" data-page-node-id="0YAp4JDJdYZDviv64nMjJe"></span><span class="mono" data-page-node-id="wimCVOkGOLKjzLW81asdhr">=主色</span></span></td>
+            <td data-page-node-id="EHm74zSMn51eK2wVcHlz5H"><span class="swatch" data-page-node-id="WH3ADfM1JOECIm87mtLfgp"><span class="chip" style="background:#00B42A" data-page-node-id="nLDnXYBUS5bp9YhVnG1pAF"></span><span class="mono" data-page-node-id="HQmSC6pCzN9QIzZuu07QHq">#00B42A</span></span></td>
+            <td data-page-node-id="B66q0Bco8qAkWVOGa8SYaH"><span class="swatch" data-page-node-id="CemqQvBhSHeOFtaRIGWFMx"><span class="chip" style="background:#00A870" data-page-node-id="ZJCfvRCqRUQ2NTCV3VIZ5N"></span><span class="mono" data-page-node-id="RrNCrvrxnqGEWM6aGehqP2">#00A870</span></span></td>
+          </tr>
+          <tr data-page-node-id="qwszlFut2i8tofcxdsDORQ">
+            <th data-page-node-id="bD09nw8JUaPCFwcgdj9dbc">警告 Warning</th>
+            <td data-page-node-id="BBJmSETS11AdWXnV1qTC2o"><span class="swatch" data-page-node-id="kTI1UynYYBri7fAbJ20nzW"><span class="chip" style="background:#FF8800" data-page-node-id="eB2gwFmAqOBhzuoIYkoBmY"></span><span class="mono" data-page-node-id="ty7BDil9eDK6EWxwOJ05mB">#FF8800</span></span></td>
+            <td data-page-node-id="aZyvFcqYlNnVmAA3CF949I"><span class="swatch" data-page-node-id="IpwBIRWMKB4vpdUpF0FvJU"><span class="chip" style="background:#F2C94C" data-page-node-id="CJQ6up3aVbuxDkMIJxok28"></span><span class="mono" data-page-node-id="aVhOZa2CzIhQ1CjTp2N4Ff">#F2C94C</span></span></td>
+            <td data-page-node-id="lgSkObtbeYEFdze9HDYCaH"><span class="swatch" data-page-node-id="TnhPVrI5CQf821HH0uSu4r"><span class="chip" style="background:#FF7D00" data-page-node-id="Kl6NXk6ypFDorN7oufPSzZ"></span><span class="mono" data-page-node-id="3wOdDEiNr2omEyyTGBtHY4">#FF7D00</span></span></td>
+            <td data-page-node-id="CIr8d4X2KF0GHYhegwWY00"><span class="swatch" data-page-node-id="8MbORwRSr2cpDqBbh9dLRf"><span class="chip" style="background:#FF9F2D" data-page-node-id="cQGPIFqsoWwQJuU70dUsIu"></span><span class="mono" data-page-node-id="oZy4W8eQqMUpP0nK2gxUXV">#FF9F2D</span></span></td>
+            <td data-page-node-id="FMq9SPzpXLeuR6G1NF14n5"><span class="swatch" data-page-node-id="sW08Pg5RJbPD9ZKkQ7Bbh9"><span class="chip" style="background:#FF7D00" data-page-node-id="wACFPXicYERhsrtLNfllhZ"></span><span class="mono" data-page-node-id="ry9mnxQKLtykyCP69aYlTh">#FF7D00</span></span></td>
+            <td data-page-node-id="P55AdJEwiN4t2gDxMBiTZR"><span class="swatch" data-page-node-id="YksVCluCzQeJkA1dAb8lp3"><span class="chip" style="background:#ED7B2F" data-page-node-id="g4xyxhQCL0dC3TZ3gFnwhm"></span><span class="mono" data-page-node-id="Ih8kzV9ZoZodRQqj5nsQAN">#ED7B2F</span></span></td>
+          </tr>
+          <tr data-page-node-id="kuE7dENWqY5DuMFwmFfDsn">
+            <th data-page-node-id="fjcxPJMb8MKZjhGH5nB5eF">危险 Danger</th>
+            <td data-page-node-id="BZDYhSzW318PJMcxHiHFcG"><span class="swatch" data-page-node-id="wKKGHWYJEnGszFuEjYHKiY"><span class="chip" style="background:#F54A45" data-page-node-id="SABr4EKmJojBpMtiJRCUFB"></span><span class="mono" data-page-node-id="3lRFjprmdO7P9e3RWQXAEw">#F54A45</span></span></td>
+            <td data-page-node-id="a2NhURkB5dIra7v4UXBEIJ"><span class="swatch" data-page-node-id="itCbaFrs4jTtdOCZGaM8HX"><span class="chip" style="background:#EB5757" data-page-node-id="RoXHsMKYPB3HvOFnwCXFjH"></span><span class="mono" data-page-node-id="2f0Ts537ljVe9qPRKXNUoa">#EB5757</span></span></td>
+            <td data-page-node-id="8pr3y9VkLm5sW3n1CDOW4r"><span class="swatch" data-page-node-id="Pr9Hw520eq5Cvl9LV0fYpK"><span class="chip" style="background:#F53F3F" data-page-node-id="beL0x6VkgywEYLCc3sBRjS"></span><span class="mono" data-page-node-id="1r8jz55TpbPZ4woZTMjIf6">#F53F3F</span></span></td>
+            <td data-page-node-id="iiwTqi1CTewQedpz4yecrD"><span class="swatch" data-page-node-id="jelmm6ekjtPRuOwEEnf60J"><span class="chip" style="background:#FA5151" data-page-node-id="xHwCIZNAm9cbnA1cRuvihz"></span><span class="mono" data-page-node-id="vcnaKHN02jhiDv6BCzzcJm">#FA5151</span></span></td>
+            <td data-page-node-id="goCFiyr4fyUUw9rU34KB09"><span class="swatch" data-page-node-id="ZxYMJaZV7IGvbXj4vQnKaw"><span class="chip" style="background:#F53F3F" data-page-node-id="DXqOHEiPnnk1sW4OVNFBN5"></span><span class="mono" data-page-node-id="MlSdlP0cPBjQnB9upWWP5f">#F53F3F</span></span></td>
+            <td data-page-node-id="iO2oojkxfVM5BlunYlFf7i"><span class="swatch" data-page-node-id="nWEJFwBAV7FABSrfg7FtHI"><span class="chip" style="background:#E34D59" data-page-node-id="zswLRo4lxrMB3nENdbccZR"></span><span class="mono" data-page-node-id="gBjQoQlFnUQy3TVN0IHFgh">#E34D59</span></span></td>
+          </tr>
+          <tr data-page-node-id="CFUIOeOi646XKvXGfjYc1B">
+            <th data-page-node-id="JOzXoiEBMDsFOhPk22oYMY">信息 Info</th>
+            <td class="muted" data-page-node-id="anhcWKw63YjDVkVQHGVFsh">—（用主色）</td>
+            <td class="muted" data-page-node-id="RzbVELrFsPNcyz1hH5F9XO">—（用 accent）</td>
+            <td data-page-node-id="xtCfiTlpo8h145maB0MhlT"><span class="swatch" data-page-node-id="DGAHiTCVwIASYKeL83UTIN"><span class="chip" style="background:#0089FF" data-page-node-id="Efaf5xGHx5Y9oocEqgg63E"></span><span class="mono" data-page-node-id="lrIPujJzCceUwQ1RA5vGYL">=主色</span></span></td>
+            <td class="muted" data-page-node-id="icsMpK5nZzXtcmgReS2PSi">—</td>
+            <td data-page-node-id="tnwPIK37BAh2Hw45QLSdap"><span class="swatch" data-page-node-id="G2TThGF2VBQQXjOfgRXfBK"><span class="chip" style="background:#0066CC" data-page-node-id="6PHBgPnuQ9f4OOIHHkHvIy"></span><span class="mono" data-page-node-id="aKmFgYvXD9rFxWLJCxyuUm">#0066CC</span></span></td>
+            <td class="muted" data-page-node-id="H463d4RfsphyRCANOnEhKq">—（用主色）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 文本色对照 -->
+  <div class="card" data-page-node-id="kTzoDkOiK3hPBIWinhK8Xp">
+    <h2 data-page-node-id="X8wWbqHs0IFlMSoG5USHDw">文本色 · 三级灰度</h2>
+    <div class="sub" data-page-node-id="mlAFXS11e6pu0hdLcrRsMd">主文字 / 次级 / 辅助 三级文本色。Linear 为深色系（三级由浅到深），其余 5 家为浅色系（三级由深到浅）</div>
+    <div class="scroll" data-page-node-id="Fk6SUuubQ4Y8abh6u6lj1B">
+      <table data-page-node-id="4DadCPMHpHokqrGacr3orP">
+        <thead data-page-node-id="LWFDFDBF1wjmbBc5ivgCM7">
+          <tr data-page-node-id="SOmHToTyE2dYKF42LbMWvU"><th data-page-node-id="pxQuRqx3Fi27bcSyQhUO74">层级</th><th data-page-node-id="nTJHhtCUfCjFLHOEuFyJgU">飞书</th><th data-page-node-id="cUZcEQKfVFW2lshuIwLRL7">Linear</th><th data-page-node-id="2Gxse4YEaYkDmMmoCHPPHX">钉钉</th><th data-page-node-id="KljvtzVHcxZJNA5hY5AAbr">企业微信</th><th data-page-node-id="Msrg1L0TWtkk9AGpF3FOg5">阿里云</th><th data-page-node-id="FNwJzbSgDi8FycKpUXUU0A">腾讯云</th></tr>
+        </thead>
+        <tbody data-page-node-id="rg0BxnG0AiGlzGZM4ufgs2">
+          <tr data-page-node-id="nYNmKA4wrWjYsAWBoNuwWF">
+            <th data-page-node-id="EQ2YhUKUBkWcHHUY0GlKRQ">主文字 text-1</th>
+            <td class="mono" data-page-node-id="qvJHTRlEiEtjspPF3BDHR5">#1F2329</td>
+            <td class="mono" data-page-node-id="ShC9d5WqRLgmhMQ4fS6eic">#E6E8EE</td>
+            <td class="mono" data-page-node-id="v7DeSsoujj34MzErbhs0N8">#0A1F33</td>
+            <td class="mono" data-page-node-id="fPcDLCzpD2AgzKyBIhSCVv">#1F2329</td>
+            <td class="mono" data-page-node-id="RUg8pO3BRIC9Cy2hsyM2rr">#1F2329</td>
+            <td class="mono" data-page-node-id="PAqdQgyXkpZEmh1oANbo0R">#1F2329</td>
+          </tr>
+          <tr data-page-node-id="62fsq4jm6ppErD5ptRoCzz">
+            <th data-page-node-id="lQhijDQicDGGzrzU69s8Gx">次级 text-2</th>
+            <td class="mono" data-page-node-id="36oww4lAwO8W08VTclC3An">#646A73</td>
+            <td class="mono" data-page-node-id="yLp781LG9FrrBvcvpqZobq">#8A8F98</td>
+            <td class="mono" data-page-node-id="3iGil527C66gAMGWG1wWeo">#5A6672</td>
+            <td class="mono" data-page-node-id="DXMPqXTHCgdaX7EjfrhC1V">#5E6673</td>
+            <td class="mono" data-page-node-id="Ig8Gg8XeOZNfnIji5HFA0g">#5E6673</td>
+            <td class="mono" data-page-node-id="P4L4Pz6bGm1ZfDhr05T0UF">#5E6673</td>
+          </tr>
+          <tr data-page-node-id="BTtWuXWqWhcTHEZTI9nEgo">
+            <th data-page-node-id="H7H1pw6o5RRtNhvvIdS4rR">辅助 text-3</th>
+            <td class="mono" data-page-node-id="vZIRHXhntDEdtHkHfXnLwF">#8F959E</td>
+            <td class="mono" data-page-node-id="hSpzHdqoaRRNZuwbdAMjJH">#5A5F66</td>
+            <td class="mono" data-page-node-id="I3gEL5fjk9JXazpZ0IFZbV">#9AA5B1</td>
+            <td class="mono" data-page-node-id="Wde78GPxQCOvuYIkETrjDk">#A0A6B0</td>
+            <td class="mono" data-page-node-id="lR5l7p8EEeuNTZVy05vZGq">#A0A6B0</td>
+            <td class="mono" data-page-node-id="tNdzmde203dor4ocZGxTbN">#A0A6B0</td>
+          </tr>
+          <tr data-page-node-id="1dH2CvaGL55hjIDyimKIuz">
+            <th data-page-node-id="UZb7qR3OXBuiuUM7S33jBZ">边框 Border</th>
+            <td class="mono" data-page-node-id="rPIqeLIK9gLIOlFu2U2PeJ">#EEEFF1</td>
+            <td class="mono" data-page-node-id="1nZNB8vz0XLFHbHB0ddI4P">#1A1B1E</td>
+            <td class="mono" data-page-node-id="xsXpuXGg02X2AlArE8KgNR">#E8EAEE</td>
+            <td class="mono" data-page-node-id="sLfa5ui6Ir2fBXtyoUjkOG">#EEEFF0</td>
+            <td class="mono" data-page-node-id="qAsE6PVl9GGGRc28QHy3DA">#E8EAEE</td>
+            <td class="mono" data-page-node-id="kx8UPWP0XJ6us3vGk4helN">#E8EAEE</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 各家详细令牌 -->
+  <div style="margin:26px 0 14px" data-page-node-id="Wt8ZKbLQx8mIfdaqIJvI59">
+    <div class="card" style="margin-bottom:14px;background:none;border:none;padding:0" data-page-node-id="DPxGinvgKJqzAATbYn6Cbc">
+      <h2 style="font-size:17px" data-page-node-id="dUF3bxxqcdAWx9acPA3njp">各家完整令牌</h2>
+      <div class="sub" style="font-size:12.5px;color:var(--text-3)" data-page-node-id="Hm5HucP60p8SGyYxKbBpoP">以下色值可直接作为 CSS 变量交付给前端（省略了 hover/soft 变体，完整见源文件 :root）</div>
+    </div>
+  </div>
+  <div class="tokens" data-page-node-id="fco4xt5qgLqs8ZQqbPiFId">
+
+    <div class="token-card" data-page-node-id="qR1piMTpsQk0dYAScRwRnp">
+      <div class="token-head" style="background:#3370FF" data-page-node-id="rzWRTzjaC0urWtCEHmffAc"><span class="n" data-page-node-id="bVFskQtcySO7DcY2EBWvm4">飞书</span><span class="s" data-page-node-id="NrmvvqJjcszhWIE9CzRgIw">灰白风 · 侧栏</span></div>
+      <div class="token-body" data-page-node-id="RcZYErq22op3RQjQ0Njv7Q">
+        <div class="trow" data-page-node-id="mtKeyghL37BwyBsrekH8ct"><span class="k" data-page-node-id="BtWmaFYIePWEEDVCtuRexx">主色</span><span class="v" data-page-node-id="1wkeUPsyqSXsaXxAFMZxyl"><span class="chip" style="background:#3370FF" data-page-node-id="6TnlieOTj3SwRAyLnFYoBK"></span><span class="mono" data-page-node-id="XmlSkNxKWsksPI9hD62hPZ">#3370FF</span></span></div>
+        <div class="trow" data-page-node-id="fvjmnhnhnM131b0htQ8Aas"><span class="k" data-page-node-id="rGUGRKV2bnlp3PealG1PjY">侧栏底 / 激活底</span><span class="v" data-page-node-id="HNFLZq5vlNsbS1MyeDC4M0"><span class="mono" data-page-node-id="ua0pXRotTTKHIUi4tfASxV">#F2F3F5 / #FFFFFF</span></span></div>
+        <div class="trow" data-page-node-id="Vjgxs5GeMuAic6G2DRjCj0"><span class="k" data-page-node-id="FuDwHtUSFcIhR6zHohWvQC">卡片底 / 边框</span><span class="v" data-page-node-id="Kiz36AH2mQN61D5gpy38Gl"><span class="mono" data-page-node-id="fVKPAFeYxIXReZCQY2lwX8">#F7F8FA / #EEEFF1</span></span></div>
+        <div class="trow" data-page-node-id="CEAyO6vBE34X4U4rOydIVE"><span class="k" data-page-node-id="Wr7ClRKYBmKbzpFEGKjglW">文本</span><span class="v" data-page-node-id="WM672a6Q1DUDBB2iIVxEu5"><span class="mono" data-page-node-id="IDdYMYC1E5EX53p4ZtWIEA">#1F2329 · #646A73 · #8F959E</span></span></div>
+        <div class="trow" data-page-node-id="RXjuMj6vXxfpdtypSIJuFF"><span class="k" data-page-node-id="PjqUBCp8ekc5n9dIhAQJcV">状态</span><span class="v" data-page-node-id="Q76pKrA4ZMDdH6odZb9FkA"><span class="mono" data-page-node-id="PvDBeeUBNUT7EFiTPK2WwR">#34C724 · #FF8800 · #F54A45</span></span></div>
+        <div class="trow" data-page-node-id="vy55beOQ1WqOfGW7yC2H4s"><span class="k" data-page-node-id="U03Jgk6c1saKcVOGuyU9RS">圆角</span><span class="v" data-page-node-id="UTOkN95ncGdxEa8wJRcYIA"><span class="mono" data-page-node-id="MGS9R0HaD1pLeHYaYATWOk">8px / 12px</span></span></div>
+      </div>
+    </div>
+
+    <div class="token-card" data-page-node-id="Qv2nJ96QAwFlgDzxzjiDv2">
+      <div class="token-head" style="background:#08090A;border-bottom:1px solid #1A1B1E" data-page-node-id="NSeIcMqXooIm40SzDYPAXF"><span class="n" data-page-node-id="TVl8S1BCdB4iiJaHP4p03p">Linear</span><span class="s" data-page-node-id="u49bZOi26YIbCimXfC0oEK">深色极简 · 极窄侧栏</span></div>
+      <div class="token-body" data-page-node-id="mMpZKmQAoF842ICOq7AFBo">
+        <div class="trow" data-page-node-id="HUtNrsFlNTdMybG8ZYHOru"><span class="k" data-page-node-id="zxjd7Ze2RnMVl9CHLiogAI">强调色</span><span class="v" data-page-node-id="2bdkydrLW9pq343i7IQtQy"><span class="chip" style="background:#5E6AD2" data-page-node-id="Mj89c0HcREyqKnaL577xVj"></span><span class="mono" data-page-node-id="SPCEcfcKopfQO9rqIT8j5O">#5E6AD2</span></span></div>
+        <div class="trow" data-page-node-id="mpv6erFLFvEyA8RoYacpB9"><span class="k" data-page-node-id="pRLrEqjrcnKgE5X5oSvBVm">背景 / 表面</span><span class="v" data-page-node-id="RGbP5Q9mDsPkIgad67Z6tb"><span class="mono" data-page-node-id="LzABhqTMNtoFXaHMhwRGGN">#08090A / #121316</span></span></div>
+        <div class="trow" data-page-node-id="tGGkJdUPJQk98H4a0mQ5Et"><span class="k" data-page-node-id="rWGoletVgC50d4Eg8xfwW6">边框</span><span class="v" data-page-node-id="WpJorrhfJcmLrhD0CNp3lI"><span class="mono" data-page-node-id="hvnBoyQZqWbyZYN6EUREZl">#1A1B1E</span></span></div>
+        <div class="trow" data-page-node-id="Y26KD6USWHke9cxw60YL0D"><span class="k" data-page-node-id="koMemI0xogrVe3IAKqBHkp">文本</span><span class="v" data-page-node-id="kQocCTOcDqI5denaTrv6mu"><span class="mono" data-page-node-id="CCJ3PUuAY6Zm9OBdT9l7Km">#E6E8EE · #8A8F98 · #5A5F66</span></span></div>
+        <div class="trow" data-page-node-id="fDe8iCLb6OeX1DEcQ7im86"><span class="k" data-page-node-id="wFRrXmnS6Fe5OTk7fcqCmn">状态</span><span class="v" data-page-node-id="XO0IYIXPMD7Ozwajhvn8Xz"><span class="mono" data-page-node-id="dJqatSEVYPq1tWf5sCbpIr">#4CB782 · #F2C94C · #EB5757</span></span></div>
+        <div class="trow" data-page-node-id="YWzW1Trc20kGnXuEcIAOFG"><span class="k" data-page-node-id="GJONPScFpkdsTXkGGX4klr">侧栏 / 圆角</span><span class="v" data-page-node-id="moioWvzlKuRAFFeAi6dCtk"><span class="mono" data-page-node-id="ennupoNGER7GMSalQEsV94">52px→200px · 8px</span></span></div>
+      </div>
+    </div>
+
+    <div class="token-card" data-page-node-id="6miDPRHOguhQWGlYYHhbTF">
+      <div class="token-head" style="background:#0089FF" data-page-node-id="SAAXGruNVJKq8L3PQk7h89"><span class="n" data-page-node-id="dPRnlUwgalS8icjYsV8DkC">钉钉</span><span class="s" data-page-node-id="q4y7RJNtwFfzJQjSBjzwxD">Bento · 顶部 Tab</span></div>
+      <div class="token-body" data-page-node-id="O2Z8GPguw6OIRQ6pmNPoqT">
+        <div class="trow" data-page-node-id="cwvmKGErqSHEfEeHsT50v4"><span class="k" data-page-node-id="qUxzwryZcWYnFVUe4DqtwQ">主色</span><span class="v" data-page-node-id="7Hdl6Ff1rsqoVrF4Tkr568"><span class="chip" style="background:#0089FF" data-page-node-id="PZUXlZepTPJCh2PHDAHWmq"></span><span class="mono" data-page-node-id="lEYW8DNlfHpoXazoGPhsZP">#0089FF</span></span></div>
+        <div class="trow" data-page-node-id="y6mCPyLVb4C4r3VzCnUAi5"><span class="k" data-page-node-id="p1BfwubA0X4gH1LFtv4n5R">背景 / 表面</span><span class="v" data-page-node-id="5SRELkcW2QllOG3AGoRJun"><span class="mono" data-page-node-id="4SH4ajpDvXrHO4ddpj8man">#F5F6F8 / #FFFFFF</span></span></div>
+        <div class="trow" data-page-node-id="6yXfYnHeBFCOiFGnvJJyzc"><span class="k" data-page-node-id="2lCONaN6lodXAeBpR7ANYb">边框</span><span class="v" data-page-node-id="Z2kkXOInGHMgFGwgUEk4F9"><span class="mono" data-page-node-id="J7azaxHVyDcFFBreGB86aI">#E8EAEE</span></span></div>
+        <div class="trow" data-page-node-id="hu9QEVzj7JNP5Oj01Zny0J"><span class="k" data-page-node-id="QzXdmXspQvbCtwuMcDm8hN">文本</span><span class="v" data-page-node-id="CdDurzlN5VxGuZTftMLC3a"><span class="mono" data-page-node-id="bRg6u8bDqbqDjUGUAdas7m">#0A1F33 · #5A6672 · #9AA5B1</span></span></div>
+        <div class="trow" data-page-node-id="t2umyRB4O2c2eAiZoeVXzc"><span class="k" data-page-node-id="pEvuzS7tuwu1yKW6CefYaQ">状态</span><span class="v" data-page-node-id="XsmcsKl9OWICN2BhNvaIih"><span class="mono" data-page-node-id="4NyBLYT2cA2oUl3ElmxWEh">#00B42A · #FF7D00 · #F53F3F</span></span></div>
+        <div class="trow" data-page-node-id="aoXvK3ak6iwzw9tjh5lKwK"><span class="k" data-page-node-id="4DZaSyvHwdqJt83FMdMZfO">圆角</span><span class="v" data-page-node-id="mZCUY3QqpTUmEXMEUKf2iC"><span class="mono" data-page-node-id="geB2kKp44OQuL3xobs0iit">16px / 10px</span></span></div>
+      </div>
+    </div>
+
+    <div class="token-card" data-page-node-id="5C2ptO453gxiG4iI0HoMqI">
+      <div class="token-head" style="background:#07C160" data-page-node-id="WZORg3o0UkHeMsH1kB3Udr"><span class="n" data-page-node-id="FrUSf7yEmLH8cnCMCQgdGj">企业微信</span><span class="s" data-page-node-id="L00f5K7awAaA3AVaH6YEyV">轻量克制 · 侧栏</span></div>
+      <div class="token-body" data-page-node-id="i8e47zBFKqXvt7bPp7KTBX">
+        <div class="trow" data-page-node-id="GuB6NFoOsAwt1kLbsvP0Bn"><span class="k" data-page-node-id="g7KpQbqvd4dhaPtUPu26p9">主色</span><span class="v" data-page-node-id="3wtrBgE3UNdIDDDMhf6MIz"><span class="chip" style="background:#07C160" data-page-node-id="NGneLCyrNkKYUsjbp2Szdc"></span><span class="mono" data-page-node-id="GiUBAIJlN21h9XJS7EdV1F">#07C160</span></span></div>
+        <div class="trow" data-page-node-id="tAkCKADF4cjOdVNelrhqb3"><span class="k" data-page-node-id="hBFlN8RNsE9YhpJ42zMH90">侧栏底 / 激活</span><span class="v" data-page-node-id="KDvwbnwe287k1EV7aui9XE"><span class="mono" data-page-node-id="tg3kN08VRhQztuacarKP9n">#F5F6F7 / 绿实心</span></span></div>
+        <div class="trow" data-page-node-id="jc5uueZDaQuPz53bUXQ8fN"><span class="k" data-page-node-id="cyCcbgGbeYuVWFLqkvdo1c">页面底 / 边框</span><span class="v" data-page-node-id="AVIadFD2AWpDxa1HGhXvs6"><span class="mono" data-page-node-id="U72THMSwvYNSNBRH1QCPBJ">#F7F7F8 / #EEEFF0</span></span></div>
+        <div class="trow" data-page-node-id="XYWU9u1Cjh3AGtbYXE8nYQ"><span class="k" data-page-node-id="u0W4iDYITNemrKRUAdcm7K">文本</span><span class="v" data-page-node-id="OPZBS3ntaspFrF8I4aieFZ"><span class="mono" data-page-node-id="n9u0AbKhqDUmwS5HPABnzR">#1F2329 · #5E6673 · #A0A6B0</span></span></div>
+        <div class="trow" data-page-node-id="foWFUQEhU9kA2Y6aACaOkZ"><span class="k" data-page-node-id="djVat28whtl4O0n4ywC411">状态</span><span class="v" data-page-node-id="qN0BlmCL4K2FwSstHPUxkw"><span class="mono" data-page-node-id="EGLMx9qdJJDp3A4bKwlY9Q">=主色 · #FF9F2D · #FA5151</span></span></div>
+        <div class="trow" data-page-node-id="RduTicSgdp5jOjhRsVp6Rf"><span class="k" data-page-node-id="JxKCMDAOnrX4jJL5aP7lsq">圆角</span><span class="v" data-page-node-id="Ft1DoPwyv08lgXzmdDFsRB"><span class="mono" data-page-node-id="7R9aXUzDwxZqtRCZ6RG9pk">8px</span></span></div>
+      </div>
+    </div>
+
+    <div class="token-card" data-page-node-id="Y4DaLlmQBmablqhioAvQG2">
+      <div class="token-head" style="background:#FF6A00" data-page-node-id="2idFdyS5GxksK7Mzy9vCJS"><span class="n" data-page-node-id="ucRVPIzeSaQp1EYkUCM9Kx">阿里云</span><span class="s" data-page-node-id="sfjAJy92yBRKJBAvDTWv5j">高密度 · 顶部菜单</span></div>
+      <div class="token-body" data-page-node-id="hYLRUVSM7MY57BsdoJtLhQ">
+        <div class="trow" data-page-node-id="lEtdLeJPb4qaBsWQdOMz9e"><span class="k" data-page-node-id="8a0xAKX8p0Za3CPhvOMHaD">主色</span><span class="v" data-page-node-id="2hp7uTevExX5MHsxiEBIOa"><span class="chip" style="background:#FF6A00" data-page-node-id="UCwzBdbXmeCu3IpBVKFoC5"></span><span class="mono" data-page-node-id="VHDjigiDXRG2SkgrvBeUJh">#FF6A00</span></span></div>
+        <div class="trow" data-page-node-id="3Esss2QIQnx0Wck6PW4MrA"><span class="k" data-page-node-id="7o16DBduEOIeEJiWAyeeLP">背景 / 表面</span><span class="v" data-page-node-id="a6w0shyPnfFnJv1Wa6wBVw"><span class="mono" data-page-node-id="nhzeyU6DEYDYnCpBuqbcEb">#F5F6F8 / #FFFFFF</span></span></div>
+        <div class="trow" data-page-node-id="Je5m828pPX4fzfWKZfM7JT"><span class="k" data-page-node-id="wQ58EmFfWun6Q2PnepONXS">边框</span><span class="v" data-page-node-id="NYGlB07M8c6CtQOeJ9L64d"><span class="mono" data-page-node-id="j0KB5kRJ4w5ObTRINyEPVE">#E8EAEE</span></span></div>
+        <div class="trow" data-page-node-id="PcLBWbbqbzWs0MYSgHx7z9"><span class="k" data-page-node-id="LWDMl5jYJ7MuGKnIOr3aMy">文本</span><span class="v" data-page-node-id="dLqccGHqscynwOexlLZQZ0"><span class="mono" data-page-node-id="S8j8P9BT8jm4nXLHsMQhoq">#1F2329 · #5E6673 · #A0A6B0</span></span></div>
+        <div class="trow" data-page-node-id="y4Hxre6kcGrbDdlT8sYXPE"><span class="k" data-page-node-id="5pTKuJMhFClnDSc8hFHL4Y">状态</span><span class="v" data-page-node-id="i7rdP4DKLsRht8DAGsMJ9c"><span class="mono" data-page-node-id="uC48vVvRq0yjCGaOvSBxer">#00B42A · #FF7D00 · #F53F3F</span></span></div>
+        <div class="trow" data-page-node-id="e5t8OhiYMMyzhUmHDTE7Br"><span class="k" data-page-node-id="L1j2XHKbMs4y6IWM4T0LQu">信息色 / 圆角</span><span class="v" data-page-node-id="7Z5YhmtGYFoOOBACvWOf38"><span class="mono" data-page-node-id="Qu0Styx7Wt5DDd0dP42tje">#0066CC · 8px</span></span></div>
+      </div>
+    </div>
+
+    <div class="token-card" data-page-node-id="1EOtFet68f471bsHMDWvA7">
+      <div class="token-head" style="background:#006EFF" data-page-node-id="9z9YGQtuo1fTXJ5fZPh9uZ"><span class="n" data-page-node-id="s8X58zRcEOHMTvHLMFw322">腾讯云</span><span class="s" data-page-node-id="MmM06cDJUAQQosgJ2O5CLz">TDesign · 白侧栏</span></div>
+      <div class="token-body" data-page-node-id="PsuynbHKKdSwXqhkWyUseH">
+        <div class="trow" data-page-node-id="jCTTjXyjlIQaXdnZ6eE5Oe"><span class="k" data-page-node-id="ReN3QGwd93WeCOvhHMEyXA">主色</span><span class="v" data-page-node-id="urKgd7FUB1Z7fw5kGMTRyE"><span class="chip" style="background:#006EFF" data-page-node-id="NtVQho5X8arP5zZBHtAsye"></span><span class="mono" data-page-node-id="9EATm0wVXMa3FEx6Nt4Rze">#006EFF</span></span></div>
+        <div class="trow" data-page-node-id="uSVCPuAc9GLuGxlNwyIStb"><span class="k" data-page-node-id="AmWWCLLdFyhUbztqUrWP73">侧栏底 / 激活底</span><span class="v" data-page-node-id="LTZvH6DSUDSmYMXYHp9Jkv"><span class="mono" data-page-node-id="McW6rOAYiAF1yfIGEJomGH">#FFFFFF / #EAF2FF</span></span></div>
+        <div class="trow" data-page-node-id="80kUXXjSTBMiYXwnjHbCtJ"><span class="k" data-page-node-id="VPMEuRzis8L9ABRaBSTMBg">页面底 / 边框</span><span class="v" data-page-node-id="HEGJSNUMw3NOAUofmnjzcj"><span class="mono" data-page-node-id="yuazmknq6SWBieH8hKAOtq">#F5F6F8 / #E8EAEE</span></span></div>
+        <div class="trow" data-page-node-id="rQyh4SielohUEx4AJe8x9j"><span class="k" data-page-node-id="6xtMbFR2WVYmzxJKzXK4RU">文本</span><span class="v" data-page-node-id="PaQSpW8Jy9vEbLkf3zwV89"><span class="mono" data-page-node-id="obym7YDUhDSDkQ2AeHfFjD">#1F2329 · #5E6673 · #A0A6B0</span></span></div>
+        <div class="trow" data-page-node-id="Dbf8QvKOmNmNH1i5Ph4Em9"><span class="k" data-page-node-id="NXZP97E0PMJzsSTddQvGFJ">状态</span><span class="v" data-page-node-id="DxzRC5zzR6NxkloKqPdGGc"><span class="mono" data-page-node-id="cwwbczMc36mrQ3MR8lyq1p">#00A870 · #ED7B2F · #E34D59</span></span></div>
+        <div class="trow" data-page-node-id="3t9KG4OPyjAY4kZHumHBSg"><span class="k" data-page-node-id="4rB0bQrYVnT9gYleJE8ROv">圆角</span><span class="v" data-page-node-id="Qk4QWZYUSKK7wCwetPxWWY"><span class="mono" data-page-node-id="YMeAL2OyOjCwUHzEqWFwHP">8px</span></span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="card" style="margin-top:22px;background:#F0EDF4;border-color:#E2DFE6" data-page-node-id="rOokmWdMalksMHkbAegGJM">
+    <h2 style="font-size:14px" data-page-node-id="rH2JB9AD9BUexhbtw7JNN3">定稿提示</h2>
+    <div class="sub" style="margin-bottom:0;color:#6B6078" data-page-node-id="vA0l1PjEAwNqG6Z98wt1rU">导航结构分两类：飞书 / Linear / 企业微信 / 腾讯云走<b data-page-node-id="TewtvbO0lAnJqbG7ilJaQE">侧边导航</b>，钉钉 / 阿里云走<b data-page-node-id="dFofi5Z3g8Ns5RZ4l09sGO">顶部导航</b>——这决定了信息架构，比配色更影响最终体验。若选深色系（Linear），需同步调整图表、表单、弹窗等所有组件的明暗关系；若选浅色系，5 家差异主要集中在主色与侧栏激活态。</div>
+  </div>
+
+</div>
+</body>
+</html>

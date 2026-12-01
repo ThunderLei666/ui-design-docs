@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notion 风格 · 货代订单管理后台 Demo</title>
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --sidebar-bg:#FBFBFA;
+    --text-1:#37352F;
+    --text-2:#787774;
+    --text-3:#B0AEA9;
+    --hover:rgba(0,0,0,.04);
+    --border:#E9E9E7;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text-1);font-size:15px;-webkit-font-smoothing:antialiased}
+  .app{display:flex;min-height:100vh}
+
+  /* 极窄页面树 */
+  .sidebar{width:240px;background:var(--sidebar-bg);padding:12px 8px;display:flex;flex-direction:column;gap:2px;flex:none}
+  .tree-item{display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:4px;font-size:14px;color:var(--text-1);cursor:pointer}
+  .tree-item:hover{background:var(--hover)}
+  .tree-item.active{background:var(--hover);font-weight:500}
+  .tree-item .ico{width:16px;height:16px;color:var(--text-2);flex:none}
+  .tree-item.sub{padding-left:34px;color:var(--text-2)}
+
+  .main{flex:1;display:flex;flex-direction:column;min-width:0;overflow:auto}
+  .content{max-width:760px;padding:60px 48px 80px}
+
+  .page-ico{font-size:32px;margin-bottom:12px}
+  h1{font-size:34px;font-weight:700;letter-spacing:-.5px;margin-bottom:4px}
+  .page-desc{font-size:15px;color:var(--text-2);margin-bottom:28px}
+
+  .divider{height:1px;background:var(--border);margin:24px 0}
+
+  /* 无框数据行 */
+  .stat-row{display:flex;gap:40px;flex-wrap:wrap}
+  .stat .s-label{font-size:13px;color:var(--text-2);margin-bottom:6px}
+  .stat .s-value{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+
+  h2{font-size:20px;font-weight:600;margin-bottom:16px}
+
+  .order{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);cursor:pointer}
+  .order:hover{background:var(--hover)}
+  .order .drag{color:var(--text-3);cursor:grab}
+  .order .o-info{flex:1;min-width:0}
+  .order .o-title{font-size:15px;font-weight:500}
+  .order .o-sub{font-size:13px;color:var(--text-2);margin-top:2px}
+  .order .status{font-size:13px;padding:2px 10px;border-radius:4px}
+  .status.ok{background:#E9F5E9;color:#2F7D32}
+  .status.info{background:#EAEAEA;color:#555}
+  .status.warn{background:#FBF0DB;color:#9A6B00}
+  .status.danger{background:#FBE4E4;color:#C0392B}
+  .order .amt{font-variant-numeric:tabular-nums;font-weight:500;font-size:15px}
+
+  /* 工具块 */
+  .plus-block{display:flex;align-items:center;gap:6px;color:var(--text-3);font-size:14px;padding:10px 0;cursor:pointer}
+  .plus-block:hover{color:var(--text-2)}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="tree-item active"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>概览</div>
+    <div class="tree-item sub">📦 订单管理</div>
+    <div class="tree-item sub">👥 客户</div>
+    <div class="tree-item sub">🗺️ 航线</div>
+    <div class="tree-item sub">💰 账单</div>
+    <div class="tree-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 1 1-2-5"/></svg>设置</div>
+  </aside>
+
+  <div class="main">
+    <div class="content">
+      <div class="page-ico">📊</div>
+      <h1>货代订单看板</h1>
+      <div class="page-desc">恒泰进国际货运 · 运营数据总览</div>
+
+      <div class="stat-row">
+        <div class="stat"><div class="s-label">今日订单</div><div class="s-value">128</div></div>
+        <div class="stat"><div class="s-label">本月营收</div><div class="s-value">¥2,846,300</div></div>
+        <div class="stat"><div class="s-label">在途货物</div><div class="s-value">46 票</div></div>
+        <div class="stat"><div class="s-label">准时交付率</div><div class="s-value">97.2%</div></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <h2>最近订单</h2>
+      <div class="order"><span class="drag">⠿</span><div class="o-info"><div class="o-title">AAA CHINA LIMITED</div><div class="o-sub">HAWB-2609021 · 深圳 → 洛杉矶</div></div><span class="status ok">已签收</span><span class="amt">¥48,200</span></div>
+      <div class="order"><span class="drag">⠿</span><div class="o-info"><div class="o-title">广州联达贸易</div><div class="o-sub">HAWB-2609022 · 上海 → 汉堡</div></div><span class="status info">运输中</span><span class="amt">¥31,600</span></div>
+      <div class="order"><span class="drag">⠿</span><div class="o-info"><div class="o-title">东莞凯盛电子</div><div class="o-sub">HAWB-2609023 · 深圳 → 新加坡</div></div><span class="status warn">清关中</span><span class="amt">¥18,900</span></div>
+      <div class="order"><span class="drag">⠿</span><div class="o-info"><div class="o-title">BBB CHINA LIMITED</div><div class="o-sub">HAWB-2609024 · 宁波 → 鹿特丹</div></div><span class="status danger">异常</span><span class="amt">¥56,700</span></div>
+
+      <div class="plus-block">＋ 新增订单行</div>
+    </div>
+  </div>
+</div>
+<script>
+  document.querySelectorAll('.tree-item').forEach(el=>{
+    el.addEventListener('click',()=>{
+      document.querySelectorAll('.tree-item').forEach(n=>n.classList.remove('active'));
+      el.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

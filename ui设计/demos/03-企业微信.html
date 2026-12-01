@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>企业微信风格 · 货代订单管理后台 Demo</title>
+<style>
+  :root{
+    --primary:#07C160;
+    --sidebar-bg:#F5F6F7;
+    --sidebar-border:#EEEFF0;
+    --surface:#FFFFFF;
+    --text-1:#1F2329;
+    --text-2:#5E6673;
+    --text-3:#A0A6B0;
+    --border:#EEEFF0;
+    --radius:8px;
+    --danger:#FA5151;
+    --warning:#FF9F2D;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#fff;color:var(--text-1);font-size:14px;-webkit-font-smoothing:antialiased}
+  .app{display:flex;min-height:100vh}
+
+  /* 侧栏：灰白，右边界细线 */
+  .sidebar{width:208px;background:var(--sidebar-bg);border-right:1px solid var(--sidebar-border);display:flex;flex-direction:column;flex:none}
+  .logo{height:56px;display:flex;align-items:center;padding:0 18px;gap:8px;font-weight:600;font-size:15px}
+  .logo .dot{width:24px;height:24px;border-radius:6px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .nav{padding:6px 10px;display:flex;flex-direction:column;gap:2px}
+  .nav-item{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:6px;color:var(--text-2);cursor:pointer;font-size:14px;transition:background .15s}
+  .nav-item:hover{background:#ECECEE}
+  .nav-item.active{background:var(--primary);color:#fff;font-weight:500}
+  .nav-item .ico{width:16px;height:16px;flex:none}
+
+  .main{flex:1;display:flex;flex-direction:column;min-width:0}
+  .topbar{height:56px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:16px}
+  .topbar .title{font-size:15px;font-weight:600}
+  .topbar .spacer{flex:1}
+  .btn{height:34px;padding:0 16px;border-radius:6px;font-size:13.5px;cursor:pointer;border:none;font-weight:500}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:#06AD57}
+  .btn-ghost{background:#F5F6F7;color:var(--text-2)}
+  .topbar .avatar{width:30px;height:30px;border-radius:6px;background:#E8F7EF;color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+
+  .content{padding:24px;overflow:auto;flex:1}
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+  .kpi .label{font-size:13px;color:var(--text-2);margin-bottom:10px}
+  .kpi .value{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+  .kpi .delta{font-size:12px;margin-top:6px;color:var(--text-3)}
+  .kpi .delta.up{color:var(--primary)}
+
+  .panel{background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)}
+  .panel-head h3{font-size:15px;font-weight:600}
+
+  /* 列表：轻量，浅灰底条目 */
+  .list{padding:0 20px}
+  .list-item{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid #F5F6F7}
+  .list-item:last-child{border-bottom:none}
+  .list-item .idx{width:30px;height:30px;border-radius:6px;background:#F5F6F7;color:var(--text-2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex:none}
+  .list-item .info{flex:1;min-width:0}
+  .list-item .t{font-size:14px;font-weight:500}
+  .list-item .s{font-size:12.5px;color:var(--text-3);margin-top:2px}
+  .list-item .amt{font-variant-numeric:tabular-nums;font-weight:600}
+  .status{display:inline-block;font-size:12px;padding:2px 10px;border-radius:10px;font-weight:500}
+  .status.ok{background:#E8F7EF;color:#06AD57}
+  .status.info{background:#F0F1F2;color:#5E6673}
+  .status.warn{background:#FFF4E8;color:#E8841B}
+  .status.danger{background:#FFEDED;color:#D43B3B}
+
+  @media(max-width:960px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo"><span class="dot">恒</span>恒泰进货运</div>
+    <nav class="nav">
+      <div class="nav-item active"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>概览</div>
+      <div class="nav-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>订单管理</div>
+      <div class="nav-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3 3.6-5 8-5s8 2 8 5"/></svg>客户</div>
+      <div class="nav-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l5-5 4 4 5-5 4 4"/></svg>航线</div>
+      <div class="nav-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 1 1-2-5"/></svg>设置</div>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="title">概览</div>
+      <div class="spacer"></div>
+      <button class="btn btn-ghost">导出报表</button>
+      <button class="btn btn-primary">+ 新建运单</button>
+      <div class="avatar">Y</div>
+    </div>
+
+    <div class="content">
+      <div class="kpi-grid">
+        <div class="kpi"><div class="label">今日订单</div><div class="value">128</div><div class="delta up">▲ 12% 较昨日</div></div>
+        <div class="kpi"><div class="label">本月营收</div><div class="value">¥2,846,300</div><div class="delta up">▲ 8.4% 环比</div></div>
+        <div class="kpi"><div class="label">在途货物</div><div class="value">46 票</div><div class="delta">3 票异常</div></div>
+        <div class="kpi"><div class="label">准时交付率</div><div class="value">97.2%</div><div class="delta up">▲ 0.6% 环比</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>最近订单</h3><span style="font-size:13px;color:var(--primary);cursor:pointer">查看全部 ›</span></div>
+        <div class="list">
+          <div class="list-item"><div class="idx">01</div><div class="info"><div class="t">AAA CHINA LIMITED</div><div class="s">HAWB-2609021 · 深圳 → 洛杉矶</div></div><span class="status ok">已签收</span><span class="amt">¥48,200</span></div>
+          <div class="list-item"><div class="idx">02</div><div class="info"><div class="t">广州联达贸易</div><div class="s">HAWB-2609022 · 上海 → 汉堡</div></div><span class="status info">运输中</span><span class="amt">¥31,600</span></div>
+          <div class="list-item"><div class="idx">03</div><div class="info"><div class="t">东莞凯盛电子</div><div class="s">HAWB-2609023 · 深圳 → 新加坡</div></div><span class="status warn">清关中</span><span class="amt">¥18,900</span></div>
+          <div class="list-item"><div class="idx">04</div><div class="info"><div class="t">BBB CHINA LIMITED</div><div class="s">HAWB-2609024 · 宁波 → 鹿特丹</div></div><span class="status danger">异常</span><span class="amt">¥56,700</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  document.querySelectorAll('.nav-item').forEach(el=>{
+    el.addEventListener('click',()=>{
+      document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+      el.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

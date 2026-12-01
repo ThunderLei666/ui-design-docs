@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI 设计原则 · 消费级后台</title>
+<style>
+  :root {
+    --primary: #B27BD6;
+    --primary-deep: #8A5BB0;
+    --primary-soft: #FBF0F7;
+    --text: #4A3F57;
+    --text-sub: #7A6F87;
+    --text-mute: #A79DB3;
+    --border: #E8E2ED;
+    --bg: #FBF6F8;
+    --card: #FFFFFF;
+    --success: #5FAF93;
+    --warning: #D9A63C;
+    --error: #E0707F;
+    --info: #6E9BD3;
+    --radius: 14px;
+    --shadow: 0 4px 20px rgba(178, 123, 214, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 40px 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 900px; margin: 0 auto; }
+  .hero {
+    background: linear-gradient(135deg, #F5D8E8 0%, #E8D4F5 55%, #D8E2F5 100%);
+    border-radius: 20px;
+    padding: 40px 44px;
+    color: #5B3A72;
+    margin-bottom: 28px;
+  }
+  .hero h1 { font-size: 28px; font-weight: 600; margin-bottom: 10px; }
+  .hero p { font-size: 15px; color: #6E4E86; }
+  .hero .tag {
+    display: inline-block; font-size: 12px; padding: 4px 12px;
+    background: rgba(255,255,255,0.6); border-radius: 20px; margin-top: 14px;
+  }
+  section { margin-bottom: 34px; }
+  h2 {
+    font-size: 20px; font-weight: 600; margin-bottom: 6px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  h2 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--primary); display: inline-block; }
+  .lead { font-size: 14px; color: var(--text-sub); margin-bottom: 18px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow);
+  }
+  .grid { display: grid; gap: 16px; }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .grid-4 { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .rule {
+    background: var(--bg); border-radius: 12px; padding: 16px 18px;
+    border: 1px solid var(--border);
+  }
+  .rule .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--primary); color: #fff; font-size: 12px; font-weight: 600;
+    margin-right: 8px;
+  }
+  .rule b { font-size: 14px; }
+  .rule p { font-size: 13px; color: var(--text-sub); margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+  th { font-weight: 600; color: var(--text-sub); font-size: 12.5px; background: var(--bg); }
+  tr:last-child td { border-bottom: none; }
+  .swatch { display: inline-block; width: 18px; height: 18px; border-radius: 5px; vertical-align: -4px; margin-right: 8px; border: 1px solid rgba(0,0,0,0.06); }
+  .mono { font-family: "SF Mono", "Menlo", monospace; font-size: 12.5px; color: var(--text-mute); }
+  .pill {
+    display: inline-block; font-size: 12px; padding: 4px 12px; border-radius: 20px;
+    background: var(--primary-soft); color: var(--primary-deep); margin: 3px 4px 3px 0;
+  }
+  .callout {
+    background: var(--primary-soft); border-left: 4px solid var(--primary);
+    border-radius: 0 12px 12px 0; padding: 16px 20px; margin-top: 18px;
+  }
+  .callout b { color: var(--primary-deep); }
+  @media (max-width: 640px) {
+    .hero { padding: 28px 24px; }
+    .hero h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <h1>UI 设计原则</h1>
+    <p>面向「消费级后台」场景的像素级设计规范 —— 商务专业为骨架，消费级亲和为肌肤。</p>
+    <span class="tag">马卡龙配色 · 香芋紫主色 · 8px 网格</span>
+  </div>
+
+  <section>
+    <h2><span class="dot"></span>总纲 · 五条设计铁律</h2>
+    <p class="lead">所有具体规范，都由这五条原则推导而来。</p>
+    <div class="grid grid-2">
+      <div class="rule"><span class="num">1</span><b>一致性</b><p>同类元素用同一样式、同一位置；用户一旦学会，永远不用再学第二次。</p></div>
+      <div class="rule"><span class="num">2</span><b>层次性</b><p>用「字号 + 字重 + 颜色」三要素建立视觉层级，让用户 3 秒内找到重点。</p></div>
+      <div class="rule"><span class="num">3</span><b>可访问性</b><p>对比度 ≥ WCAG AA，触控目标 ≥ 40px，颜色不作为唯一信息通道。</p></div>
+      <div class="rule"><span class="num">4</span><b>即时反馈</b><p>每次操作都有响应：悬停、点击、加载、成功、失败，不留用户猜。</p></div>
+      <div class="rule" style="grid-column: 1 / -1;"><span class="num">5</span><b>克制</b><p>留白是设计元素而非浪费；少用分割线与边框，靠间距分组；一个界面强调色不超过一种。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>字号大小 · Typography</h2>
+    <p class="lead">五级阶梯，层级不超过三级字号；正文不小于 14px。</p>
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>层级</th><th>字号 / 行高</th><th>字重</th><th>用途</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>H1 页面主标题</b></td><td class="mono">28px / 1.3</td><td>500</td><td>每页仅一次，结论先行</td></tr>
+          <tr><td><b>H2 区块标题</b></td><td class="mono">20px / 1.35</td><td>500</td><td>分区与模块命名</td></tr>
+          <tr><td><b>H3 卡片标题</b></td><td class="mono">16px / 1.5</td><td>500</td><td>卡片、强调内容、导航</td></tr>
+          <tr><td><b>正文</b></td><td class="mono">14px / 1.6</td><td>400</td><td>正文、表格、表单默认字号</td></tr>
+          <tr><td><b>辅助</b></td><td class="mono">12px / 1.5</td><td>400</td><td>标签、说明、次要信息</td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <b>规则：</b>① 字重只用 400 / 500 两档，克制地加粗；② 数字与金额用等宽字体保证对齐；③ 系统字体栈 <span class="mono">-apple-system, "PingFang SC", "Microsoft YaHei", sans-serif</span>，零加载成本。
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>颜色分类 · Color</h2>
+    <p class="lead">语义化配色 —— 颜色表达「含义」，不是随意好看；分主色 / 中性色 / 语义色三类。</p>
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>类别</th><th>色值</th><th>用途</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>主色 Primary</b></td><td><span class="swatch" style="background:#B27BD6"></span><span class="mono">#B27BD6</span> 香芋紫</td><td>品牌识别、主按钮、激活态、链接、选中</td></tr>
+          <tr><td><b>文本主 / 标题</b></td><td><span class="swatch" style="background:#4A3F57"></span><span class="mono">#4A3F57</span></td><td>主要文字、标题</td></tr>
+          <tr><td><b>次级 / 说明</b></td><td><span class="swatch" style="background:#7A6F87"></span><span class="mono">#7A6F87</span></td><td>说明文字、次级信息</td></tr>
+          <tr><td><b>弱化 / 占位</b></td><td><span class="swatch" style="background:#A79DB3"></span><span class="mono">#A79DB3</span></td><td>占位符、禁用态</td></tr>
+          <tr><td><b>边框 / 分割线</b></td><td><span class="swatch" style="background:#E8E2ED"></span><span class="mono">#E8E2ED</span></td><td>卡片边框、分割线、背景</td></tr>
+          <tr><td><b>成功 · 薄荷绿</b></td><td><span class="swatch" style="background:#5FAF93"></span><span class="mono">#5FAF93</span></td><td>成功、已通过、正向状态</td></tr>
+          <tr><td><b>警告 · 奶油黄</b></td><td><span class="swatch" style="background:#D9A63C"></span><span class="mono">#D9A63C</span></td><td>警告、待处理、注意</td></tr>
+          <tr><td><b>错误 · 珊瑚粉</b></td><td><span class="swatch" style="background:#E0707F"></span><span class="mono">#E0707F</span></td><td>错误、失败、危险操作</td></tr>
+          <tr><td><b>信息 · 婴儿蓝</b></td><td><span class="swatch" style="background:#6E9BD3"></span><span class="mono">#6E9BD3</span></td><td>提示、链接、引导</td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <b>规则：</b>① 配色比例 <b>60-30-10</b>（60% 中性背景 · 30% 品牌色 · 10% 强调色）；② 对比度正文 <b>4.5:1</b>、大字 <b>3:1</b>（WCAG AA）；③ 颜色不作为唯一信息通道，成功/失败务必配图标或文字；④ 同一功能同一颜色，全局统一。
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>页面布局 · Layout</h2>
+    <p class="lead">8px 网格系统：所有间距、尺寸都取 8 的倍数，建立稳定视觉节奏。</p>
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>项目</th><th>规范</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>页面结构</b></td><td class="mono">侧边栏 240px + 顶栏 64px + 内容区</td><td>三段式骨架，侧边栏固定、内容区滚动</td></tr>
+          <tr><td><b>栅格</b></td><td class="mono">12 列</td><td>统计卡片 4 列 → 2 列 → 1 列响应式</td></tr>
+          <tr><td><b>间距刻度</b></td><td class="mono">8 · 16 · 24 · 32 · 48 · 64</td><td>卡片间距 24、内边距 24、分区间距 32</td></tr>
+          <tr><td><b>触控目标</b></td><td class="mono">≥ 40px</td><td>所有可点击元素最小 40×40px</td></tr>
+          <tr><td><b>断点</b></td><td class="mono">640 / 1024</td><td>移动（抽屉导航）· 平板 · 桌面</td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <b>规则：</b>① 视觉动线 <b>F 型</b>，最重要信息放左上角；② 分组靠<b>留白</b>而非分割线；③ 同一功能固定在<b>同一位置</b>，位置即用户预期；④ 移动端优先设计，再逐步增强到大屏。
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>交互与状态</h2>
+    <p class="lead">好的界面要覆盖「所有状态」，而不只是理想状态。</p>
+    <div class="card">
+      <p style="margin-bottom:12px;">
+        <span class="pill">默认</span><span class="pill">悬停</span><span class="pill">点击</span><span class="pill">聚焦</span><span class="pill">禁用</span><span class="pill">加载中</span><span class="pill">空状态</span><span class="pill">错误</span>
+      </p>
+      <p style="font-size:13.5px; color:var(--text-sub);">每个交互组件都需定义完整状态；空状态要给出「下一步动作」引导，而非只显示「暂无数据」。</p>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

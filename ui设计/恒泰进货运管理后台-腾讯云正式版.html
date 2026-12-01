@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="gotsL9R3F97Uyi2fvGs1zu">
+<head data-page-node-id="IiVRAfZlEHCiK2Zbxt5qlP">
+<meta charset="UTF-8" data-page-node-id="ww9OzwNHheU2MwlzGCjQH9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="JtqMBjcDopqTvkyOjhcN3m">
+<title>恒泰进国际货运 · 货代管理后台（腾讯云风格）</title>
+<style>
+  /* ============ 设计令牌（腾讯云 · TDesign 工作台） ============ */
+  :root{
+    --primary:#006EFF;
+    --primary-hover:#005BD4;
+    --primary-soft:#EAF2FF;
+    --sidebar-bg:#FFFFFF;
+    --sidebar-border:#E8EAEE;
+    --page-bg:#F5F6F8;
+    --surface:#FFFFFF;
+    --text-1:#1F2329;
+    --text-2:#5E6673;
+    --text-3:#A0A6B0;
+    --border:#E8EAEE;
+    --radius:8px;
+    --success:#00A870;
+    --success-soft:#E7F7F0;
+    --warning:#ED7B2F;
+    --warning-soft:#FEF3E8;
+    --danger:#E34D59;
+    --danger-soft:#FDECEE;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.04);
+    --sidebar-w:200px;
+    /* 新增语义变量（浅色） */
+    --border-strong:#D6DAE0;
+    --divider:#F2F3F5;
+    --row-hover:#FAFAFB;
+    --nav-hover:#F2F6FF;
+    --ok-fg:#009262;
+    --warn-fg:#E87400;
+    --danger-fg:#D33A45;
+    --pending-bg:#F2F3F5;
+    --pending-fg:#8A9099;
+    --booked-bg:#E6F6F4;
+    --booked-fg:#0E9E8E;
+    --chart-grid:#F2F3F5;
+    --chart-label:#A0A6B0;
+  }
+  /* ============ 深色模式（腾讯云暗夜） ============ */
+  [data-theme="dark"]{
+    --primary:#2E7DFF;
+    --primary-hover:#5B96FF;
+    --primary-soft:#16324E;
+    --sidebar-bg:#181A1D;
+    --sidebar-border:#2A2D32;
+    --page-bg:#1E2023;
+    --surface:#24262B;
+    --text-1:#E8EAED;
+    --text-2:#A0A6B0;
+    --text-3:#666D77;
+    --border:#2A2D32;
+    --border-strong:#3A3D43;
+    --divider:#2A2D32;
+    --row-hover:#2A2C31;
+    --nav-hover:#1E2B3D;
+    --success:#34C05A;
+    --success-soft:#12311E;
+    --warning:#FF9A2E;
+    --warning-soft:#3A2B11;
+    --danger:#FF6B66;
+    --danger-soft:#3A1C1C;
+    --ok-fg:#4ADE80;
+    --warn-fg:#FBBF24;
+    --danger-fg:#F87171;
+    --pending-bg:#2A2D32;
+    --pending-fg:#7A828C;
+    --booked-bg:#12332E;
+    --booked-fg:#2DD4BF;
+    --chart-grid:#2A2D32;
+    --chart-label:#666D77;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.3);
+  }
+  /* 深色下 SVG 图表配色覆盖 */
+  [data-theme="dark"] .chart-box g[stroke="#F2F3F5"]{stroke:var(--chart-grid)}
+  [data-theme="dark"] .chart-box text{fill:var(--chart-label)}
+  [data-theme="dark"] .chart-box path[stroke="#006EFF"]{stroke:var(--primary)}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--page-bg);color:var(--text-1);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  button{font-family:inherit;cursor:pointer}
+  .app{display:flex;min-height:100vh}
+
+  /* ============ 侧栏 ============ */
+  .sidebar{width:var(--sidebar-w);background:var(--sidebar-bg);border-right:1px solid var(--sidebar-border);display:flex;flex-direction:column;flex:none;position:sticky;top:0;height:100vh}
+  .logo{height:56px;display:flex;align-items:center;padding:0 20px;gap:8px;font-weight:600;font-size:15px;border-bottom:1px solid var(--sidebar-border)}
+  .logo .dot{width:26px;height:26px;border-radius:6px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none}
+  .nav-scroll{flex:1;overflow-y:auto;padding-bottom:16px}
+  .nav-group{padding:16px 20px 6px;font-size:12px;color:var(--text-3)}
+  .nav{padding:0 10px;display:flex;flex-direction:column;gap:2px}
+  .nav-item{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:6px;color:var(--text-2);cursor:pointer;font-size:14px;transition:background .15s;user-select:none}
+  .nav-item:hover{background:var(--nav-hover)}
+  .nav-item.active{background:var(--primary-soft);color:var(--primary);font-weight:500}
+  .nav-item .ico{width:16px;height:16px;flex:none}
+  .nav-item .badge{margin-left:auto;background:var(--danger);color:#fff;font-size:11px;font-weight:600;min-width:18px;height:18px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+  .sidebar-foot{border-top:1px solid var(--sidebar-border);padding:12px 16px;display:flex;align-items:center;gap:10px}
+  .sidebar-foot .avatar{width:32px;height:32px;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex:none}
+  .sidebar-foot .name{font-size:13.5px;font-weight:500}
+  .sidebar-foot .role{font-size:12px;color:var(--text-3)}
+
+  /* ============ 主区域 ============ */
+  .main{flex:1;display:flex;flex-direction:column;min-width:0}
+  .topbar{height:56px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:14px;position:sticky;top:0;z-index:20}
+  .hamburger{display:none;background:none;border:none;width:32px;height:32px;border-radius:6px;align-items:center;justify-content:center;color:var(--text-2)}
+  .crumb{font-size:14px;color:var(--text-2);white-space:nowrap}
+  .crumb b{color:var(--text-1);font-weight:500}
+  .spacer{flex:1}
+  .topbar .avatar{width:30px;height:30px;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex:none}
+  .ico-btn{width:32px;height:32px;border-radius:6px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text-2);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;flex:none}
+  .ico-btn:hover{color:var(--text-1);border-color:var(--primary)}
+
+  .content{padding:24px;overflow:auto;flex:1}
+  .view{display:none;max-width:1280px;margin:0 auto}
+  .view.active{display:block}
+  .page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+  .page-title{font-size:20px;font-weight:600}
+  .page-sub{font-size:13px;color:var(--text-3);margin-top:4px}
+
+  /* 按钮 */
+  .btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 16px;border-radius:6px;font-size:13.5px;font-weight:500;border:none;transition:all .15s;white-space:nowrap}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:var(--primary-hover)}
+  .btn-ghost{background:var(--surface);color:var(--text-1);border:1px solid var(--border-strong)}
+  .btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
+  .btn-text{background:none;border:none;color:var(--primary);font-size:13px;padding:0 4px;height:auto}
+
+  /* 渐变横幅 */
+  .banner{background:linear-gradient(120deg,#006EFF,#4DA3FF);border-radius:var(--radius);color:#fff;padding:20px 24px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .banner .b-title{font-size:16px;font-weight:600}
+  .banner .b-sub{font-size:12.5px;color:rgba(255,255,255,.82);margin-top:4px}
+  .banner .b-btn{background:#fff;color:var(--primary);padding:8px 18px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;border:none;flex:none}
+
+  /* KPI */
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+  .kpi .label{font-size:13px;color:var(--text-2);margin-bottom:10px}
+  .kpi .value{font-size:26px;font-weight:600;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+  .kpi .delta{font-size:12px;margin-top:6px;display:inline-flex;align-items:center;gap:3px}
+  .kpi .delta.up{color:var(--success)}
+  .kpi .delta.down{color:var(--danger)}
+  .kpi .delta.flat{color:var(--text-3)}
+
+  /* 面板 */
+  .panel-row{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;margin-bottom:16px}
+  .panel-row.two{grid-template-columns:1fr 1fr}
+  .panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)}
+  .panel-head h3{font-size:15px;font-weight:600}
+  .panel-head .more{font-size:13px;color:var(--primary);cursor:pointer}
+  .panel-body{padding:0 20px}
+
+  /* 表格 */
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;font-size:12.5px;color:var(--text-3);font-weight:500;padding:12px 20px;background:var(--row-hover);white-space:nowrap}
+  th.right,td.right{text-align:right}
+  td{padding:13px 20px;font-size:13.5px;border-top:1px solid var(--divider);white-space:nowrap}
+  td.num{font-variant-numeric:tabular-nums;text-align:right}
+  td .cell-sub{font-size:12px;color:var(--text-3);margin-top:1px}
+  tr:hover td{background:var(--row-hover)}
+  .status{display:inline-block;font-size:12px;padding:2px 10px;border-radius:4px;font-weight:500;line-height:1.5}
+  .status.ok{background:var(--success-soft);color:var(--ok-fg)}
+  .status.info{background:var(--primary-soft);color:var(--primary)}
+  .status.warn{background:var(--warning-soft);color:var(--warn-fg)}
+  .status.danger{background:var(--danger-soft);color:var(--danger-fg)}
+  .status.pending{background:var(--pending-bg);color:var(--pending-fg)}
+  .status.booked{background:var(--booked-bg);color:var(--booked-fg)}
+
+  /* 筛选 */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .tab{height:32px;padding:0 14px;border-radius:6px;background:var(--surface);border:1px solid var(--border-strong);color:var(--text-2);font-size:13px;display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+  .tab:hover{border-color:var(--primary);color:var(--primary)}
+  .tab.active{background:var(--primary);border-color:var(--primary);color:#fff}
+  .toolbar{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+  .search{width:280px;height:34px;background:var(--surface);border:1px solid var(--border-strong);border-radius:6px;display:flex;align-items:center;padding:0 12px;gap:8px;color:var(--text-3);font-size:13px}
+  .search input{border:none;background:none;outline:none;flex:1;font-size:13px;color:var(--text-1)}
+  .toolbar .spacer{flex:1}
+  .hint{font-size:12.5px;color:var(--text-3)}
+  .pager{display:flex;align-items:center;justify-content:flex-end;gap:6px;padding:16px 20px}
+  .pager .info{font-size:12.5px;color:var(--text-3);margin-right:8px}
+  .page-btn{min-width:28px;height:28px;padding:0 8px;border-radius:6px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text-2);font-size:12.5px}
+  .page-btn:hover{border-color:var(--primary);color:var(--primary)}
+  .page-btn.active{background:var(--primary);border-color:var(--primary);color:#fff}
+  .page-btn:disabled{opacity:.4;cursor:not-allowed}
+
+  /* 图表 */
+  .chart-box{width:100%;height:240px}
+  .bar-list{display:flex;flex-direction:column;gap:14px;padding:20px}
+  .bar-item{display:grid;grid-template-columns:90px 1fr 60px;gap:12px;align-items:center;font-size:13px}
+  .bar-item .track{height:10px;background:var(--page-bg);border-radius:5px;overflow:hidden}
+  .bar-item .fill{height:100%;border-radius:5px;background:var(--primary)}
+  .bar-item .val{text-align:right;color:var(--text-2);font-variant-numeric:tabular-nums}
+
+  /* 航线列表 */
+  .route-item{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--divider);font-size:13.5px}
+  .route-item:last-child{border-bottom:none}
+  .route-item .freq{color:var(--text-3)}
+
+  /* 表单 */
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px}
+  .field{display:flex;flex-direction:column;gap:7px}
+  .field label{font-size:13px;color:var(--text-2)}
+  .field input,.field select,.field textarea{height:36px;padding:0 12px;border:1px solid var(--border-strong);border-radius:6px;font-size:13.5px;color:var(--text-1);font-family:inherit;background:var(--surface);outline:none}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 2px rgba(0,110,255,.12)}
+  .form-actions{grid-column:1/-1;display:flex;gap:12px;padding-top:8px}
+  .switch{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-top:1px solid var(--divider)}
+  .switch:first-child{border-top:none}
+  .switch .t{font-size:14px}
+  .switch .s{font-size:12.5px;color:var(--text-3);margin-top:2px}
+  .toggle{width:44px;height:24px;border-radius:12px;background:var(--border-strong);position:relative;flex:none;cursor:pointer;transition:background .2s;border:none}
+  .toggle::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s}
+  .toggle.on{background:var(--primary)}
+  .toggle.on::after{left:23px}
+
+  .empty{padding:48px 0;text-align:center;color:var(--text-3)}
+  .empty .ico{font-size:36px;margin-bottom:12px;opacity:.4}
+  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:30}
+
+  @media(max-width:1080px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:960px){.panel-row,.panel-row.two{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}}
+  @media(max-width:760px){
+    .sidebar{position:fixed;left:0;top:0;z-index:40;transform:translateX(-100%);transition:transform .25s}
+    .sidebar.open{transform:translateX(0);box-shadow:0 4px 12px rgba(0,0,0,.1)}
+    .hamburger{display:flex}
+    .overlay.show{display:block}
+    .content{padding:16px}
+    .kpi-grid{grid-template-columns:1fr 1fr;gap:10px}
+    .kpi .value{font-size:22px}
+  }
+</style>
+</head>
+<body data-page-node-id="igVS6f2G9wcA6bnH9GYy8C">
+<div class="app" data-page-node-id="6DPUOwLb0n0nxqate1wF16">
+  <aside class="sidebar" id="sidebar" data-page-node-id="WGQr7pZ9nSfoFalRQskSH5">
+    <div class="logo" data-page-node-id="1QHkEx7sw6B0YbAFGl2iOj"><span class="dot" data-page-node-id="nYFJaVOExOpUgmbf2MAGOK">恒</span>恒泰进国际货运</div>
+    <div class="nav-scroll" data-page-node-id="BGGTYcstcWTuV8gdFQLTrB">
+      <div class="nav-group" data-page-node-id="RcS6ecJwdgyMaqFq8MkkEN">工作台</div>
+      <nav class="nav" data-page-node-id="puHmsasMnP62LgJIBuMYF6">
+        <div class="nav-item active" data-view="overview" data-page-node-id="ONTGNs3L5W3WADOHPr8JB1"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-page-node-id="7Hp3X6bIZY08xMWoJIERIJ"><rect x="3" y="3" width="7" height="7" rx="1.5" data-page-node-id="NTOZWZo3FshUCL3eGo24fw"/><rect x="14" y="3" width="7" height="7" rx="1.5" data-page-node-id="1JrVv0Rq34oriejlqgBViZ"/><rect x="3" y="14" width="7" height="7" rx="1.5" data-page-node-id="YYJdBvM7LVzBsrPIBCYEfx"/><rect x="14" y="14" width="7" height="7" rx="1.5" data-page-node-id="HKmP3a8CE1DdJZvDamFwdu"/></svg>概览</div>
+        <div class="nav-item" data-view="orders" data-page-node-id="9D9s3cG4UWd8DqLY08mqnn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-page-node-id="cWchviA52Z3mg8et7SyS52"><path d="M4 6h16M4 12h16M4 18h10" data-page-node-id="D68LcMDcbHyeBHN1Eb1KDH"/></svg>订单管理</div>
+        <div class="nav-item" data-view="waybill" data-page-node-id="3AGzKDiWg3ijEnkPeFgBSL"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-page-node-id="OahCmMbiwRCmtYD9sae8ul"><path d="M3 7l4 4 4-4 4 4 4-4" data-page-node-id="SQy0LIkNIWnkesFTuD01lM"/><path d="M3 17h18" data-page-node-id="2GPBtEPaDMIBnPmuyH99n9"/></svg>运单管理<span class="badge" data-page-node-id="rNwUayBqeO73upHcw1BIav">3</span></div>
+      </nav>
+      <div class="nav-group" data-page-node-id="XCPGL5x6pANZYymlf2pR9u">业务</div>
+      <nav class="nav" data-page-node-id="Xrv5n4mHeThMMHrUnKk8sC">
+        <div class="nav-item" data-view="customers" data-page-node-id="6r0RceZm1Vqak7zPnSZmK7"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-page-node-id="i1E4hzRhMyusd24jeinlMv"><circle cx="12" cy="8" r="4" data-page-node-id="bwjCzkfT0rRAj6doWIg9DD"/><path d="M4 20c0-3 3.6-5 8-5s8 2 8 5" data-page-node-id="Pvp6dligz1xtHe0K52j7t4"/></svg>客户管理</div>
+        <div class="nav-item" data-view="finance" data-page-node-id="qPXveQVOtBvNvSMWIaxHy1"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-page-node-id="s6tV7GuPeizOT2BJxHSGTN"><path d="M3 17l5-5 4 4 5-5 4 4" data-page-node-id="moXybIwccLcf1iPIHUcy9r"/></svg>财务报表</div>
+      </nav>
+      <div class="nav-group" data-page-node-id="b7xs9WCTjCFTANzWQpuXxh">系统</div>
+      <nav class="nav" data-page-node-id="7EwNw5k4CIITHC2BH26N0N">
+        <div class="nav-item" data-view="settings" data-page-node-id="WEHbrkO4xr40dFEwulw08u"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-page-node-id="VEwiEHazkOBAGtxgzyeG5C"><circle cx="12" cy="12" r="3" data-page-node-id="pmeBiAlpx3sSTkjESRX7Bn"/><path d="M19 12a7 7 0 1 1-2-5" data-page-node-id="E2qdOASeUvG4gFjvueTAWC"/></svg>系统设置</div>
+      </nav>
+    </div>
+    <div class="sidebar-foot" data-page-node-id="YBJ3Pl1ss8BGuzwDlWB54I"><div class="avatar" data-page-node-id="FX23Bg4CbMDb2lCHh2dH6l">於</div><div data-page-node-id="1fVgv5mmAnZllA9p6KKNUl"><div class="name" data-page-node-id="2M4dysrNe8AG4v2TicvMJJ">於雷</div><div class="role" data-page-node-id="06KJ2CE2rBamCi4zyALrsy">运营负责人</div></div></div>
+  </aside>
+  <div class="overlay" id="overlay" data-page-node-id="k8I7zAnATu3Jx3r2cL7dsh"></div>
+
+  <div class="main" data-page-node-id="MdlOlH3CDahH0mk42sd7zV">
+    <div class="topbar" data-page-node-id="licBL8vUXsPSmw2NisuB3c">
+      <button class="hamburger" id="hamburger" data-page-node-id="FG3BE0GVrFRmqb1pIrEqGE"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-page-node-id="oWyrmwMjgxk604maLVfQzA"><path d="M4 6h16M4 12h16M4 18h16" data-page-node-id="Sy08n2Uxe8sDzCuDfYrvv6"/></svg></button>
+      <div class="crumb" data-page-node-id="6e2xkbKY1ef9axpFRx5nxm">恒泰进国际货运 / <b id="crumb-title" data-page-node-id="3YoqNuKRvvdA8XQjVmfWak">概览</b></div>
+      <div class="spacer" data-page-node-id="t5ZwHnN9T3byNMePt81Lux"></div>
+      <button class="ico-btn" id="theme-toggle" title="切换深浅色">
+        <svg class="ico-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+        <svg class="ico-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <div class="avatar" data-page-node-id="kZnrRnJH66OC00FawQ4HoB">於</div>
+    </div>
+
+    <div class="content" data-page-node-id="xEiCfTSIRb8nfGzcpCtz0j">
+      <!-- 概览 -->
+      <section class="view active" id="view-overview" data-page-node-id="CGF4twH8fVAhOkKOrAyJXm">
+        <div class="page-head" data-page-node-id="4SWJ79E4aZGtzBrz9XV1cu">
+          <div data-page-node-id="Td1kOam88FXnQxh93XuCC8"><div class="page-title" data-page-node-id="EJD6UHxmKxrEftvlc0sWQC">概览</div><div class="page-sub" data-page-node-id="JRrwfbLehr5sWrVLaJOqw8">货运订单实时看板 · 2026-09-03</div></div>
+          <button class="btn btn-primary" onclick="go('orders')" data-page-node-id="MZU33IAHO1d4OBpA9hKG8y">+ 新建订单</button>
+        </div>
+        <div class="banner" data-page-node-id="1et6airWDCDOvHXBVBc948">
+          <div data-page-node-id="QVzadhrEOHgvrOgvFhx2JM"><div class="b-title" data-page-node-id="zSTojw8FWJzLtcEMm36DjA">本周预计到港 12 票，请及时安排清关</div><div class="b-sub" data-page-node-id="EjH1uNqOpXHlrqYKIeBwRK">其中 3 票需补充报关资料，2 票涉及异常</div></div>
+          <button class="b-btn" onclick="go('waybill')" data-page-node-id="pIAmlUAzcBl8HcztGJagti">前往处理</button>
+        </div>
+        <div class="kpi-grid" data-page-node-id="izf5h6GGi58dF5CIUONf8n">
+          <div class="kpi" data-page-node-id="1deaQSJ9kcyjPUOz3iQwdw"><div class="label" data-page-node-id="q613ibPeBXbFGDCqDHuaMy">今日订舱</div><div class="value" data-page-node-id="Vfu220W4xm53gbtrbDGZFK">128</div><div class="delta up" data-page-node-id="vxIqJo3mlBnAmOANpu4N11">▲ 12% 较昨日</div></div>
+          <div class="kpi" data-page-node-id="dQlC3iyPD166WqffBKGHeG"><div class="label" data-page-node-id="RX3G6M8dVfohlPmsedUkiu">本月营收</div><div class="value" data-page-node-id="M9MEWkyXQ2igT1nbBjBRom">¥2,846,300</div><div class="delta up" data-page-node-id="IlxFXl98w2ltfWTYiidkvk">▲ 8.4% 较上月</div></div>
+          <div class="kpi" data-page-node-id="sUVmUAraPwoPPCATSYejxQ"><div class="label" data-page-node-id="y44OyB07QYjnM0ZX7P0njl">在途票数</div><div class="value" data-page-node-id="H6f578dLKBE2MGNSgU85wr">46 票</div><div class="delta down" data-page-node-id="fc6vqtp7tilyWmfUJL4IXL">▼ 3 票异常</div></div>
+          <div class="kpi" data-page-node-id="4fOH6NbCexVOrEBFDqJgYH"><div class="label" data-page-node-id="TPQaaR6JsqtA72vhOhFy9E">准时交付率</div><div class="value" data-page-node-id="QMhPxJUpRB7sPUaGI4C2SX">97.2%</div><div class="delta up" data-page-node-id="VMWnWhAmtMyJoc9x4hQdNi">▲ 0.6% 环比</div></div>
+        </div>
+        <div class="panel-row" data-page-node-id="PjBJ7kwvVmkDyfpvF9ADpp">
+          <div class="panel" data-page-node-id="2ecOuIh6I6KoCMxsxBSG3v">
+            <div class="panel-head" data-page-node-id="5O2ax4y5983THC1KGm2T5A"><h3 data-page-node-id="S4kvowFDI6veeYoxskx444">最近订单</h3><span class="more" onclick="go('orders')" data-page-node-id="Rn2qGrSS0XMCJtBkcSzQM2">查看全部 ›</span></div>
+            <table data-page-node-id="SAsm9YBAKzCiYtAsBbPd8D"><thead data-page-node-id="xkE6xAT2Ci6EqVj7PYAQif"><tr data-page-node-id="3GWGBuGHy009Pu1aj3iObe"><th data-page-node-id="DdF1FZSIRycWkREdzBvsjg">运单号</th><th data-page-node-id="i9RLpcIpuizGZOYfDBkVGw">发货人</th><th data-page-node-id="WAQbep696B8HsggdjEHglF">航线</th><th data-page-node-id="MdD69y1r1bCH4n7b6MCLZy">状态</th><th class="right" data-page-node-id="SxOxTeyXQXrteckBgmgC8p">金额</th></tr></thead><tbody id="recent-orders" data-page-node-id="pHfY03LK14uThB4T7s9EZl"></tbody></table>
+          </div>
+          <div class="panel" data-page-node-id="JRF76hxv6VKBHnOcjGJdi8">
+            <div class="panel-head" data-page-node-id="IMmqQEby1pvm04xzXhy3PI"><h3 data-page-node-id="AtA6pyx1EDm2MAPBu7viHO">航线班期</h3></div>
+            <div class="panel-body" data-page-node-id="rr4EJmYCzRGUPcat9Ss4ud">
+              <div class="route-item" data-page-node-id="5J6eu3zvD7ZbVWzpshjUpt"><span data-page-node-id="NUvQCew5xzIfpbprQjCrjG">深圳 → 洛杉矶</span><span class="freq" data-page-node-id="nKPp2JTXIhDC47KBeJnG1A">每日 2 班</span></div>
+              <div class="route-item" data-page-node-id="B99uD0dO5zo4XHDoyOUNbA"><span data-page-node-id="67ZU1YmM5EpQD0gpHpahjN">上海 → 汉堡</span><span class="freq" data-page-node-id="jWYhzr6REeqIGXfiDUwWLP">每周 5 班</span></div>
+              <div class="route-item" data-page-node-id="IfAzT3kI3hvRRuvLW01Cbb"><span data-page-node-id="RiX04eATr3w8JCjDrQmMyB">深圳 → 新加坡</span><span class="freq" data-page-node-id="mzgDFlAd64AlVCTbBsGRQR">每日 1 班</span></div>
+              <div class="route-item" data-page-node-id="TS3NEauoack1Ebt45Y8sik"><span data-page-node-id="z07zUEJavJJ8jAGU4Y5sV6">宁波 → 鹿特丹</span><span class="freq" data-page-node-id="SiYqEZar0spPmLteUdLiui">每周 3 班</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel-row" data-page-node-id="gD5A0Fx0x4jqEvnhtCj0oA">
+          <div class="panel" data-page-node-id="CHHUFxEjzYC96HFHjF9Udk">
+            <div class="panel-head" data-page-node-id="2ZjovHBA5D8T4btiq6duDH"><h3 data-page-node-id="zrjfnuu2tzC58a1zW6zqAa">近 12 个月营收趋势</h3><span class="more" onclick="go('finance')" data-page-node-id="HmIliwqFDwhSSJRxq5Vgoj">查看报表 ›</span></div>
+            <div class="panel-body" style="padding:20px" data-page-node-id="vtgnI2OXjgiNKh6xbarxQg">
+              <div class="chart-box" data-page-node-id="U5ETB0BD3n4XuQKCzoztOe">
+                <svg viewBox="0 0 560 220" preserveAspectRatio="none" style="width:100%;height:100%" data-page-node-id="nbS3WpqmH8rhGJnZREjpXw">
+                  <defs data-page-node-id="T1QRzGIT2yZa2T11TBkzIR"><linearGradient id="tc-area" x1="0" y1="0" x2="0" y2="1" data-page-node-id="8DSP0n8W7yAoPio8LTNwY6"><stop offset="0" stop-color="#006EFF" stop-opacity=".14" data-page-node-id="E9Kgmh9z5LokoluAKEjW09"/><stop offset="1" stop-color="#006EFF" stop-opacity="0" data-page-node-id="NzSikfXpOiR1c4N0oS2nZv"/></linearGradient></defs>
+                  <g stroke="#F2F3F5" stroke-width="1" data-page-node-id="bzOBGekfSM6eZF5E0EBFPO"><line x1="0" y1="40" x2="560" y2="40" data-page-node-id="4uusn0LGC4hSOS1ETJLojL"/><line x1="0" y1="90" x2="560" y2="90" data-page-node-id="grLJCnCYTz0Eyr7Lf3EDGc"/><line x1="0" y1="140" x2="560" y2="140" data-page-node-id="BdS8lJiL2YPZ87cMHKPJD1"/><line x1="0" y1="190" x2="560" y2="190" data-page-node-id="3BIaHX66nj6EUZaiDiRxRl"/></g>
+                  <path d="M20,175 C70,168 90,142 130,145 C170,148 190,122 230,126 C270,130 290,100 330,105 C370,110 390,78 430,82 C470,86 490,55 540,48" fill="none" stroke="#006EFF" stroke-width="2.5" stroke-linecap="round" data-page-node-id="520XJBcCrHaHH11Wa6Qn9A"/>
+                  <path d="M20,175 C70,168 90,142 130,145 C170,148 190,122 230,126 C270,130 290,100 330,105 C370,110 390,78 430,82 C470,86 490,55 540,48 L540,190 L20,190 Z" fill="url(#tc-area)" data-page-node-id="K7SOfoB0bcCPvorxcmRaHr"/>
+                  <g fill="#A0A6B0" font-size="10" data-page-node-id="cQRutlyjJy0sBGmJxpQiqC"><text x="20" y="206" data-page-node-id="6jMfNRE7NqY2wFfw020AuM">9月</text><text x="100" y="206" data-page-node-id="nAVw1DGcPOLWGhDkswATli">11月</text><text x="180" y="206" data-page-node-id="VydrXbjdUzCcBjI01qQjUX">1月</text><text x="260" y="206" data-page-node-id="4dK1VzUWxAGoLz9xVlGIZz">3月</text><text x="340" y="206" data-page-node-id="EOQ0n8qEvN3VLMG4jpd6cr">5月</text><text x="420" y="206" data-page-node-id="rttiu4J0mq8XyqBhm6F4Qa">7月</text><text x="500" y="206" data-page-node-id="9pFID1GfTTX0kQKAqSijWN">8月</text></g>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="panel" data-page-node-id="dAdYFOb4iAKCv012vhBkd8">
+            <div class="panel-head" data-page-node-id="oTWaNx6hNCKOdQv0sGCGok"><h3 data-page-node-id="5ok5ztPdJ587MtBqog1aZI">待处理事项</h3></div>
+            <div class="panel-body" data-page-node-id="uB6fbfrTMr6yYbmwZp57MJ">
+              <div class="route-item" style="flex-direction:column;align-items:flex-start;gap:2px" data-page-node-id="t9N5y00HRCNsbg21Tz1FQ7"><span data-page-node-id="HeyF8wnrPl7UbD4zzhjCyD">2 票清关异常待处理</span><span class="freq" style="font-size:12px" data-page-node-id="0JfayQUvlosqk47g9QFxsm">HAWB-2609034 · BBB CHINA LIMITED</span></div>
+              <div class="route-item" style="flex-direction:column;align-items:flex-start;gap:2px" data-page-node-id="89XXdUiiKMQmboyGRJdGYX"><span data-page-node-id="ZhUkUC1dbPXTtrGX3TBPZk">5 票航班今日截关</span><span class="freq" style="font-size:12px" data-page-node-id="dFhaeg3ZvNzBieqjCYClUg">请在 18:00 前完成订舱确认</span></div>
+              <div class="route-item" style="flex-direction:column;align-items:flex-start;gap:2px" data-page-node-id="375w4ij0ZdNNTAdREJw7HB"><span data-page-node-id="O9uXCiOed7Z1jAa4gOjP7K">3 家客户待对账</span><span class="freq" style="font-size:12px" data-page-node-id="j3IiZQrLcBoVPVCNmxELWL">本月账期即将到期</span></div>
+              <div class="route-item" style="flex-direction:column;align-items:flex-start;gap:2px" data-page-node-id="Pm2Xl5TOmTEAuHDadyc2jd"><span data-page-node-id="nUkyGvk1EtLdkoLFfpolj6">HAWB 主单待签发</span><span class="freq" style="font-size:12px" data-page-node-id="b5LHLaOsA5kUadXBuKlZJi">4 票已提货未出主单</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 订单管理 -->
+      <section class="view" id="view-orders" data-page-node-id="FB3jHLXzBqlhKap0CuGeQc">
+        <div class="page-head" data-page-node-id="iDY8Row8IqTUrIu5HBBVKJ">
+          <div data-page-node-id="30aiY7HNo2LrMBQQqcqAAt"><div class="page-title" data-page-node-id="HCYj6waUjZ1UyVWTTzeckC">订单管理</div><div class="page-sub" data-page-node-id="oDxJPgXjUpGVEY1mrXBiEp">全部货运订单 · 支持状态筛选与关键词检索</div></div>
+          <button class="btn btn-primary" data-page-node-id="yUA1vfFoLLQvvH4N7gieL7">+ 新建订单</button>
+        </div>
+        <div class="tabs" id="order-tabs" data-page-node-id="d2vrqER9NCdUjb58XsGLxc">
+          <button class="tab active" data-f="全部" data-page-node-id="ABSDPYxfqI987aeWEguXv2">全部</button>
+          <button class="tab" data-f="待订舱" data-page-node-id="myDK2uij6UnoP14THpq1rQ">待订舱</button>
+          <button class="tab" data-f="已订舱" data-page-node-id="Jx3HkG7N1q0cKhNP4FnANn">已订舱</button>
+          <button class="tab" data-f="运输中" data-page-node-id="36FdgFcecseESvYaDFgFRN">运输中</button>
+          <button class="tab" data-f="清关中" data-page-node-id="eP8Xxlo9OMD3H807w6d1ui">清关中</button>
+          <button class="tab" data-f="已签收" data-page-node-id="KtwG3zmwdFr8NHroTiHfxI">已签收</button>
+          <button class="tab" data-f="异常" data-page-node-id="dOJSLQT34aOpRy5qrq00GE">异常</button>
+        </div>
+        <div class="toolbar" data-page-node-id="tS6oSWRQzxgHnfXcodKKaB">
+          <div class="search" data-page-node-id="vrGD4ssWExziKutXosYQs1"><span data-page-node-id="0H07Bhv8fyIS60FswQT93b">🔍</span><input id="order-search" type="text" placeholder="运单号 / 发货人 / 收货人" data-page-node-id="GHW49CuSVqc7vDQNxCnCnJ"></div>
+          <div class="spacer" data-page-node-id="ZTYIeuMCmvGzJF2NrUagzE"></div>
+          <span class="hint" id="order-hint" data-page-node-id="REskGqvGFLW9GLMEelZtEk"></span>
+        </div>
+        <div class="panel" data-page-node-id="FJbEi7AWwfD1qf4I58JK73">
+          <table data-page-node-id="RIAOQhJu0NHqgYtf3v654G"><thead data-page-node-id="HGyqY0YOpZd2PPucslyytm"><tr data-page-node-id="HtIyDQsC5RvDJ8E5e5fncY"><th data-page-node-id="gA2BeMy8FigG3nNMRTlL24">运单号</th><th data-page-node-id="AuxHXwi1vnwWc4hHuEo05x">发货人</th><th data-page-node-id="hi8UjUf4drL8Ck20khC5c8">起运港</th><th data-page-node-id="t4njhxDXSCIarmljO6BqNA">目的港</th><th data-page-node-id="ITC3e9w48tVQNSp2sIeBKm">航班号</th><th class="right" data-page-node-id="uUXV3i12PdOTuKsHnCUT58">件数</th><th class="right" data-page-node-id="2PchFz8A2ZBRs6n7EcD8m5">毛重(kg)</th><th data-page-node-id="RkLA7srzFkdnOJoWr8jJCD">状态</th><th class="right" data-page-node-id="FprMOhrPrBRdptj565MOa9">金额</th><th data-page-node-id="NV7rNLaebFXz0wYJypSMHx"></th></tr></thead><tbody id="order-body" data-page-node-id="klrwqvGL9L2JjhRv4KAftk"></tbody></table>
+          <div class="pager" id="order-pager" data-page-node-id="177puZWSfEE6CHR2tnL3SA"></div>
+        </div>
+      </section>
+
+      <!-- 运单管理 -->
+      <section class="view" id="view-waybill" data-page-node-id="9oSzgzQKQGDFbfIywvzuYd">
+        <div class="page-head" data-page-node-id="fP164qtHPD0XNaQ4Kzuc7N">
+          <div data-page-node-id="ROLzyO5Ck142pfQU0hnAHy"><div class="page-title" data-page-node-id="hjABlXJmi55kldm6SwYwH1">运单管理（HAWB）</div><div class="page-sub" data-page-node-id="K7cJeJ7xsgPOE5Y7E0h3qq">航空分运单列表 · 主单签发与货物跟踪</div></div>
+          <button class="btn btn-primary" data-page-node-id="sR29tGqMzlEaqXkAulsFfI">+ 签发主单</button>
+        </div>
+        <div class="toolbar" data-page-node-id="ryEr9ZeIUEemRF5lCZ6FA7">
+          <div class="search" data-page-node-id="aYpEAQ7td4criZDVfDGMdQ"><span data-page-node-id="JJWxOTMTSqPkrNzOb0953Z">🔍</span><input id="waybill-search" type="text" placeholder="HAWB 号 / 主单号" data-page-node-id="2C6gzTHiJ0Sh4B20PpbmGL"></div>
+          <div class="spacer" data-page-node-id="WEAL9jxpLsoCOj9pCc7Owu"></div>
+          <span class="hint" id="waybill-hint" data-page-node-id="mF4lQIlkr2tAT7QuccSQ5l"></span>
+        </div>
+        <div class="panel" data-page-node-id="zAgC4qQIBysmp4bwU3d6rb">
+          <table data-page-node-id="CJFSKG4IV5FbhzzUhCRUt4"><thead data-page-node-id="TxaYut76OB9nNbSXDEESSK"><tr data-page-node-id="uizpGujU6piSW2WTNeXBU1"><th data-page-node-id="8zsMqQrR5Xl4NIpsHj2hki">HAWB 分单号</th><th data-page-node-id="8pCcqQztmOATWAn1CWwvl8">主单号(MAWB)</th><th data-page-node-id="nHpUzIA2O21SKuHDYywFAU">发货人</th><th data-page-node-id="aZji0HebrpZB53qyfpZuDM">航班号</th><th class="right" data-page-node-id="IUCsiW6XEbBrl6nI5iNYnj">件数</th><th class="right" data-page-node-id="Y5HCmWRgAaXKCREaiuzLcE">计费重量(kg)</th><th data-page-node-id="aykiEmgxLw3oV0BnBUE0UX">状态</th><th data-page-node-id="FXM4KVFGi8rBvzszVTN6T4"></th></tr></thead><tbody id="waybill-body" data-page-node-id="yEEvbxZ1NbFdM0eS0QtB8Q"></tbody></table>
+        </div>
+      </section>
+
+      <!-- 客户管理 -->
+      <section class="view" id="view-customers" data-page-node-id="QZlSm32CWREzAbBUL7SMVR">
+        <div class="page-head" data-page-node-id="6TvjSEQdYzyLyHczgqidCn">
+          <div data-page-node-id="6XVSp6d0wwyQBcWBZWxeVt"><div class="page-title" data-page-node-id="ygH5jh3xi0XC5WCveroGGq">客户管理</div><div class="page-sub" data-page-node-id="NIILWd9jpm0CxRhgJw74Wz">合作客户档案 · 累计 128 家</div></div>
+          <button class="btn btn-primary" data-page-node-id="Gv7mr39Y86ez61pDQ2kzfM">+ 新增客户</button>
+        </div>
+        <div class="toolbar" data-page-node-id="8oGeG8dfqsIOBdfC3Zlw5l">
+          <div class="search" data-page-node-id="pAPumGLKrKnhNJwMBRoO5G"><span data-page-node-id="qzo4iFAUmyRr4yPiDJ9PTn">🔍</span><input id="customer-search" type="text" placeholder="客户名称 / 联系人" data-page-node-id="w4RRFldAi0FIpGEBhNmygC"></div>
+          <div class="spacer" data-page-node-id="ksnARueHiJFEbFxRALqH4C"></div>
+          <span class="hint" id="customer-hint" data-page-node-id="iLmFQZ0WRlwPeIANn2sbum"></span>
+        </div>
+        <div class="panel" data-page-node-id="lelXQ1RZ5QkyMDdFdA1qjB">
+          <table data-page-node-id="NRrHva4EzQmLfWShHVVyvb"><thead data-page-node-id="jlIN6OFmHWIqO3FzPGYBjK"><tr data-page-node-id="U5KhD0pLHNi8J1jqg1UO7E"><th data-page-node-id="nZZg7g06kZtaDhG9M3shvm">客户名称</th><th data-page-node-id="stFeXDWPRICu33UrBS1Rjh">联系人</th><th data-page-node-id="hPAT2j2NIsTuVhfJaR2ZAV">电话</th><th data-page-node-id="u7uRCN8mohM4Yk2YHeirOK">主要航线</th><th class="right" data-page-node-id="tDA1OXY9hlhJ73kwLxYXSo">本月单量</th><th class="right" data-page-node-id="xQltIZLiq7yfPucCzatiD3">累计营收</th><th data-page-node-id="wXiLGDQt1E2X9ugX1znzYz">账期</th><th data-page-node-id="ju3XuJPfMnvg4LEDh5P4DZ"></th></tr></thead><tbody id="customer-body" data-page-node-id="DKhnaD0PtcaMKUI3oJy0Hs"></tbody></table>
+        </div>
+      </section>
+
+      <!-- 财务报表 -->
+      <section class="view" id="view-finance" data-page-node-id="945UsRCSqs8urTKD7vLcRo">
+        <div class="page-head" data-page-node-id="EBjyUnye4Dz8S2c1GYDAea">
+          <div data-page-node-id="BKtfxvL7gdzcKFLHg52qvB"><div class="page-title" data-page-node-id="CkQiPh7BqeAuRUYiMncBKX">财务报表</div><div class="page-sub" data-page-node-id="kWWAwy99rZl0MwSBS3I6ik">营收与利润分析 · 2026 年度</div></div>
+          <button class="btn btn-ghost" data-page-node-id="76AD8fziU5mOptoRSH6uBA">导出报表</button>
+        </div>
+        <div class="kpi-grid" data-page-node-id="gqNnDj8nBQZXS4wGxASBBe">
+          <div class="kpi" data-page-node-id="TETer7vyQqvb7Bg01GxfEN"><div class="label" data-page-node-id="AuG09tEHe6Jv0KbMllvgn4">年度营收</div><div class="value" data-page-node-id="CmubP5VI1RSomXsjQMydi3">¥24,860,000</div><div class="delta up" data-page-node-id="jjlKALRS3Sj8uJIRECF7Wg">▲ 15.2% 同比</div></div>
+          <div class="kpi" data-page-node-id="4AVOyFsB8RABvUIkXaxweU"><div class="label" data-page-node-id="VJQZnlPC1RhuId1mktxBvO">毛利</div><div class="value" data-page-node-id="6oy2dXcnlyvRK7BrsAppOG">¥4,320,000</div><div class="delta up" data-page-node-id="6kAzLRpdiZPmDxonpZE3dd">▲ 9.8% 同比</div></div>
+          <div class="kpi" data-page-node-id="etk68OBNf8KJwPApXZSt7A"><div class="label" data-page-node-id="5KcjfKFncHR7HJiKYEJsuG">应收未结</div><div class="value" data-page-node-id="BSeDTjBDXNAoxpAjG61UIL">¥1,680,000</div><div class="delta down" data-page-node-id="9Jh26eZTH52iSVy3EXfywk">▼ 需关注账期</div></div>
+          <div class="kpi" data-page-node-id="JzLiZna4H4mcfYac7xGkpk"><div class="label" data-page-node-id="85kFk7HUwXtOTbTBH0A4QO">平均单票毛利</div><div class="value" data-page-node-id="JCbxcilQAcpVWWC2ZesJY4">¥1,245</div><div class="delta flat" data-page-node-id="OKSXxWk7Uaphp5AA3RSmE0">— 基本持平</div></div>
+        </div>
+        <div class="panel-row two" data-page-node-id="WmZhLHgnXAKzOxVm3VsQmy">
+          <div class="panel" data-page-node-id="ER8Fh2twYGuFFaldAloEHL">
+            <div class="panel-head" data-page-node-id="Y43EBsfvQoYCqd3Cn77vxZ"><h3 data-page-node-id="aO9UOAEX7Vn9pu4XHhI4rc">航线营收占比</h3></div>
+            <div class="bar-list" data-page-node-id="yWIFFaYnE2CoYCYDlHf0A2">
+              <div class="bar-item" data-page-node-id="ztOEsxWrKGkl2SSdiA94G2"><span data-page-node-id="8SiIbLEqtPmzw8bw4hFxPT">美线</span><div class="track" data-page-node-id="VFnilFpGsGH9Q02eYVjFtN"><div class="fill" style="width:42%" data-page-node-id="Op1FzFhF8DAQcQwYjmROHU"></div></div><span class="val" data-page-node-id="T028WAAAh6SrY42WFMWHCq">42%</span></div>
+              <div class="bar-item" data-page-node-id="Y9cdPz1kELJGPgPSFytDA8"><span data-page-node-id="vA5uR6Lbf5z2EeNoMddw4G">欧线</span><div class="track" data-page-node-id="76tjtczOPLMxB1LtN7917o"><div class="fill" style="width:28%" data-page-node-id="LkIFaRE7pkNbG7dyd868u6"></div></div><span class="val" data-page-node-id="vcrxEi2KlrEU2k06qAdtsY">28%</span></div>
+              <div class="bar-item" data-page-node-id="oiYI2jDc2rgCDqJL5B8Wu1"><span data-page-node-id="7zXD2txoicnzz2nu4pteW3">东南亚</span><div class="track" data-page-node-id="iQ3lx46sgi7bu90mUpssH3"><div class="fill" style="width:17%" data-page-node-id="yZHggWOEIWAWGPvSfob4Lt"></div></div><span class="val" data-page-node-id="VMf2bDRnQnSWE3FUtqTXKD">17%</span></div>
+              <div class="bar-item" data-page-node-id="iIcFmvQuwxVzaB7Hd4zwOq"><span data-page-node-id="zbY6zmGRPU2hLVHgXrxUji">中东</span><div class="track" data-page-node-id="YEcDnmCty2HEU4J4rOIpq6"><div class="fill" style="width:8%" data-page-node-id="H4iPHj3TzxPrLFGkGpFBt8"></div></div><span class="val" data-page-node-id="xc8wx3978byfGvv1QiAiPD">8%</span></div>
+              <div class="bar-item" data-page-node-id="NCC7PF8Bm0SfKbYKqamK5k"><span data-page-node-id="8pooHe52HODg5l9gB0P9GB">其他</span><div class="track" data-page-node-id="fajB2Ak6DzzcyYmqkDhVr1"><div class="fill" style="width:5%" data-page-node-id="Cxy8HT9qbAgjRYvBySmWrr"></div></div><span class="val" data-page-node-id="Y9rCzb8nhwLreLHsiLDsPu">5%</span></div>
+            </div>
+          </div>
+          <div class="panel" data-page-node-id="SJJn0PnaLaFTLEMHhkwPnW">
+            <div class="panel-head" data-page-node-id="EP4R3HasWyZ7wRVquUNE88"><h3 data-page-node-id="YkA01VsXi5BOJ3YnwG2ZY8">季度营收（万元）</h3></div>
+            <div class="bar-list" data-page-node-id="il8COFELY9EUiM49am7BlV">
+              <div class="bar-item" data-page-node-id="FTfnb3VSE9tqP47itJE4pW"><span data-page-node-id="hl6h6rTEYdiyQxBjy6Lzm7">Q1</span><div class="track" data-page-node-id="he999S5ASjR62MOJ46MCbG"><div class="fill" style="width:62%" data-page-node-id="1pTPCCxIzF2gZfT5LTWNyC"></div></div><span class="val" data-page-node-id="egSJMGCy0GFTV5PnbPIgEG">486</span></div>
+              <div class="bar-item" data-page-node-id="E7GF1HeO5iNSqTJuaUQNtf"><span data-page-node-id="AhiL5kCo7yvAwQJb3gXOfx">Q2</span><div class="track" data-page-node-id="B58fU1EFWC75YFBBl6SxpV"><div class="fill" style="width:74%" data-page-node-id="zBDTlQxyKdC83R2HiuCGf3"></div></div><span class="val" data-page-node-id="0V3lCqFjKr7aHw5NSjAaAV">572</span></div>
+              <div class="bar-item" data-page-node-id="z9QLymg2aCU2Q3U8Jq2CNN"><span data-page-node-id="TJ5n1UYnWPNXzG6gWQHwL8">Q3</span><div class="track" data-page-node-id="qYgy9IZ9iEuqyUTj097VgZ"><div class="fill" style="width:88%" data-page-node-id="L2Fle59HDHNcUv3DPPoLNA"></div></div><span class="val" data-page-node-id="DTPgUFn1IP05Rh7Jcho7bx">689</span></div>
+              <div class="bar-item" data-page-node-id="U3GHtBpIThvvZG5ky8ziaz"><span data-page-node-id="oCgVFa6pnHz4o67X5HnnUa">Q4（预测）</span><div class="track" data-page-node-id="gsSwM70NVkTrf4YFI4pk2o"><div class="fill" style="width:95%" data-page-node-id="bd3JZ4fYs9hFIHCj4KPd1v"></div></div><span class="val" data-page-node-id="nC3EFrTaaZNjjJWAgWXFdf">739</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 系统设置 -->
+      <section class="view" id="view-settings" data-page-node-id="TtD34xNyBcmXHRuoagGGiH">
+        <div class="page-head" data-page-node-id="Fad0VTRhnnObNSePMDmuDB"><div data-page-node-id="xNriBSCLOotkAzbHSPie0k"><div class="page-title" data-page-node-id="vuE8ujG26NAFUVzBPjM2IW">系统设置</div><div class="page-sub" data-page-node-id="x9BX62Ha7KocqACuGHp1p5">企业信息与业务偏好配置</div></div></div>
+        <div class="panel-row two" data-page-node-id="N7RNO6ssVr0PREaHayRy8v">
+          <div class="panel" data-page-node-id="MGbT4xLG9LcswGeLrcDe1Q">
+            <div class="panel-head" data-page-node-id="alnM4Q3NneynZTgdvTA7l5"><h3 data-page-node-id="tHY6S4JXk9v4Arl0QtbSqT">企业信息</h3></div>
+            <div class="form-grid" data-page-node-id="QkgWYfarhhavAHqgqIQ5an">
+              <div class="field" data-page-node-id="RbJSBSMl1rntR752gUKRrE"><label data-page-node-id="vxs1Q3OihVmVzRxvRiaUPx">企业全称</label><input value="深圳市恒泰进国际货运代理有限公司" data-page-node-id="8Jb3hFC6vlae6tHcu52FKH"></div>
+              <div class="field" data-page-node-id="1wcxj8eDAmrEid5V9lwhsw"><label data-page-node-id="kDiGYoZ8lNSONJBLg04ZaP">企业简称</label><input value="恒泰进国际货运" data-page-node-id="qCu58kWsurj80G9kcnADI9"></div>
+              <div class="field" data-page-node-id="B5evOk4DtNQAtNF8oY6Urb"><label data-page-node-id="Hc2wtHYqji5DxQD4kAlWn6">统一社会信用代码</label><input value="91440300XXXXXXXXXX" data-page-node-id="HVz5GijGwV4KuFWnBP0sWs"></div>
+              <div class="field" data-page-node-id="b8raZOrl3gBWVyyEOgLH2u"><label data-page-node-id="49aXlVZDe9SmfUDVs7GQjs">联系电话</label><input value="0755-8888 6666" data-page-node-id="GmzgidfntFqUKAzoLn6yU2"></div>
+              <div class="field" style="grid-column:1/-1" data-page-node-id="1B4QLNpoc6S1pKCwxgTuch"><label data-page-node-id="B9bxiWtQJERaESHwh0l2Xw">办公地址</label><input value="深圳市福田区福华三路XX号" data-page-node-id="HACCw8iYAZmuPnfvKhDfns"></div>
+              <div class="form-actions" data-page-node-id="UH19qldu9qHIHFWxxBDIob"><button class="btn btn-primary" data-page-node-id="13McNuXEwyxAuMtEn9UKkt">保存修改</button><button class="btn btn-ghost" data-page-node-id="kkBnYvh6RIUvHOkKzHO7vF">重置</button></div>
+            </div>
+          </div>
+          <div class="panel" data-page-node-id="298bXTGOrDEEFjPYhvuUAC">
+            <div class="panel-head" data-page-node-id="fdiFoXvWiYu7l6tmj99jwy"><h3 data-page-node-id="8m2mvhA9AVaGjyXGJl51V2">业务偏好</h3></div>
+            <div class="switch" data-page-node-id="RAGgmlBjBa7etxYPhrZW0g"><div data-page-node-id="APRODIwpSDrkv1EdnTN4WN"><div class="t" data-page-node-id="KZI5kmykCv9XBN3TMqItQO">异常订单自动提醒</div><div class="s" data-page-node-id="Fj35aCJkys0xF3RFJKmbkI">清关异常 / 截关超时实时推送</div></div><button class="toggle on" onclick="this.classList.toggle('on')" data-page-node-id="yfo5BrgnQ46plwWFunZ8Rl"></button></div>
+            <div class="switch" data-page-node-id="xDmnoTazRjoJSF6wVGZ8JB"><div data-page-node-id="26MQ6A5I4GEyhVaAIDx9pz"><div class="t" data-page-node-id="47UX5YP4XjgdMZXL7EnsYk">客户账期到期提醒</div><div class="s" data-page-node-id="FZnSLQMFq3Tzml7sbINYOD">提前 3 天提醒财务对账</div></div><button class="toggle on" onclick="this.classList.toggle('on')" data-page-node-id="r3WkR0o4qvdlRSHeorZNAM"></button></div>
+            <div class="switch" data-page-node-id="6nhcx3hojM0R5uHsEjZnt1"><div data-page-node-id="iEzWwZgtQdnK7jZ6L2UqRk"><div class="t" data-page-node-id="4pctTLHll3ZkiFLO78kF6I">每日订单日报</div><div class="s" data-page-node-id="y8UMdsGNtvcN2hFb0GvKsJ">每天 18:00 汇总当日订单推送</div></div><button class="toggle" onclick="this.classList.toggle('on')" data-page-node-id="VrTDKzyNWeU8DDCfSooPpu"></button></div>
+            <div class="switch" data-page-node-id="v5V9LiBPUczL5mGO4Z9QvC"><div data-page-node-id="o65nnuRbqYplzbwqdh4aKJ"><div class="t" data-page-node-id="wyzYGemQxrKjqDcmmYiK3S">航班动态跟踪</div><div class="s" data-page-node-id="nmnLcvsBDfBN7ZhCCLkt5T">自动同步航班起降动态</div></div><button class="toggle on" onclick="this.classList.toggle('on')" data-page-node-id="iBnljm30rYwDGCLMypGYTo"></button></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+const ORDERS = [
+  {id:'HAWB-2609031', shipper:'AAA CHINA LIMITED', consignee:'Pacific Trade Inc.', from:'深圳', to:'洛杉矶', flight:'CX884', pieces:12, weight:486.5, status:'已签收', amount:'48,200', date:'09-02'},
+  {id:'HAWB-2609032', shipper:'广州联达贸易', consignee:'Hamburg Handel GmbH', from:'上海', to:'汉堡', flight:'LH729', pieces:8, weight:312.0, status:'运输中', amount:'31,600', date:'09-02'},
+  {id:'HAWB-2609033', shipper:'东莞凯盛电子', consignee:'SG Electronics Pte', from:'深圳', to:'新加坡', flight:'SQ831', pieces:6, weight:205.8, status:'清关中', amount:'18,900', date:'09-02'},
+  {id:'HAWB-2609034', shipper:'BBB CHINA LIMITED', consignee:'Rotterdam Import BV', from:'宁波', to:'鹿特丹', flight:'EK976', pieces:15, weight:598.2, status:'异常', amount:'56,700', date:'09-02'},
+  {id:'HAWB-2609035', shipper:'深圳华宇科技', consignee:'Tokyo Trading Co.', from:'深圳', to:'东京', flight:'NH860', pieces:5, weight:168.4, status:'已签收', amount:'27,400', date:'09-01'},
+  {id:'HAWB-2609036', shipper:'杭州瑞恒进出口', consignee:'Dubai General Trd', from:'杭州', to:'迪拜', flight:'EK303', pieces:10, weight:420.0, status:'运输中', amount:'41,200', date:'09-01'},
+  {id:'HAWB-2609037', shipper:'AAA CHINA LIMITED', consignee:'London Retail Ltd', from:'深圳', to:'伦敦', flight:'BA168', pieces:7, weight:245.6, status:'待订舱', amount:'23,800', date:'09-01'},
+  {id:'HAWB-2609038', shipper:'苏州恒信精密', consignee:'LA Machinery Inc.', from:'上海', to:'洛杉矶', flight:'CA983', pieces:9, weight:356.7, status:'已订舱', amount:'35,900', date:'08-31'},
+  {id:'HAWB-2609039', shipper:'青岛海汇贸易', consignee:'HH Nord GmbH', from:'青岛', to:'汉堡', flight:'CK205', pieces:11, weight:438.0, status:'运输中', amount:'29,800', date:'08-31'},
+  {id:'HAWB-2609040', shipper:'BBB CHINA LIMITED', consignee:'SG Distribution', from:'深圳', to:'新加坡', flight:'TR451', pieces:4, weight:132.5, status:'清关中', amount:'20,600', date:'08-30'},
+  {id:'HAWB-2609041', shipper:'宁波奥莱电子', consignee:'RD Logistics BV', from:'宁波', to:'鹿特丹', flight:'MU771', pieces:13, weight:520.0, status:'已签收', amount:'52,300', date:'08-30'},
+  {id:'HAWB-2609042', shipper:'佛山森宇家居', consignee:'LA Home Goods', from:'广州', to:'洛杉矶', flight:'OZ815', pieces:16, weight:680.5, status:'异常', amount:'44,700', date:'08-29'},
+  {id:'HAWB-2609043', shipper:'广州联达贸易', consignee:'Tokyo Home Co.', from:'广州', to:'东京', flight:'JL731', pieces:6, weight:198.0, status:'已订舱', amount:'31,200', date:'08-29'},
+  {id:'HAWB-2609044', shipper:'厦门泰丰箱包', consignee:'Dubai Fashion LLC', from:'厦门', to:'迪拜', flight:'EK363', pieces:8, weight:286.3, status:'运输中', amount:'33,500', date:'08-28'}
+];
+const CUSTOMERS = [
+  {name:'AAA CHINA LIMITED', contact:'陈经理', phone:'+852 9XXX 1234', route:'深圳 → 洛杉矶', m:18, total:'¥2,860,000', term:'月结 30 天'},
+  {name:'BBB CHINA LIMITED', contact:'李女士', phone:'+86 138XXXX 5678', route:'宁波 → 鹿特丹', m:15, total:'¥2,150,000', term:'月结 60 天'},
+  {name:'广州联达贸易', contact:'王先生', phone:'020-XXXX 8899', route:'广州 → 东京', m:12, total:'¥1,480,000', term:'月结 30 天'},
+  {name:'东莞凯盛电子', contact:'刘主管', phone:'0769-XXXX 3321', route:'深圳 → 新加坡', m:9, total:'¥960,000', term:'现结'},
+  {name:'深圳华宇科技', contact:'赵经理', phone:'0755-XXXX 7788', route:'深圳 → 东京', m:8, total:'¥820,000', term:'月结 30 天'},
+  {name:'青岛海汇贸易', contact:'孙女士', phone:'0532-XXXX 4567', route:'青岛 → 汉堡', m:7, total:'¥710,000', term:'月结 30 天'}
+];
+const STATUS_CLASS = {已签收:'ok',运输中:'info',清关中:'warn',异常:'danger',待订舱:'pending',已订舱:'booked'};
+const PAGE_SIZE = 8;
+let orderFilter = '全部', orderQuery = '', orderPage = 1;
+function statusBadge(s){ return '<span class="status '+STATUS_CLASS[s]+'">'+s+'</span>'; }
+function orderMatches(o){
+  if(orderFilter !== '全部' && o.status !== orderFilter) return false;
+  const q = orderQuery.trim().toLowerCase();
+  if(q && !(o.id.toLowerCase().includes(q) || o.shipper.toLowerCase().includes(q) || o.consignee.toLowerCase().includes(q) || o.from.includes(q) || o.to.includes(q))) return false;
+  return true;
+}
+function renderOrders(){
+  const list = ORDERS.filter(orderMatches);
+  const total = list.length;
+  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  if(orderPage > pages) orderPage = pages;
+  const page = list.slice((orderPage-1)*PAGE_SIZE, (orderPage-1)*PAGE_SIZE + PAGE_SIZE);
+  const body = document.getElementById('order-body');
+  if(page.length === 0){ body.innerHTML = '<tr><td colspan="10"><div class="empty"><div class="ico">📭</div>未找到匹配的订单</div></td></tr>'; }
+  else{ body.innerHTML = page.map(o=>'<tr><td><b style="font-weight:500">'+o.id+'</b><div class="cell-sub">'+o.date+'</div></td><td>'+o.shipper+'<div class="cell-sub">'+o.consignee+'</div></td><td>'+o.from+'</td><td>'+o.to+'</td><td>'+o.flight+'</td><td class="num">'+o.pieces+'</td><td class="num">'+o.weight+'</td><td>'+statusBadge(o.status)+'</td><td class="num" style="font-weight:500">¥'+o.amount+'</td><td><button class="btn-text">详情</button></td></tr>').join(''); }
+  document.getElementById('order-hint').textContent = '共 '+total+' 条';
+  let pager = '<span class="info">第 '+orderPage+' / '+pages+' 页</span>';
+  pager += '<button class="page-btn" '+(orderPage<=1?'disabled':'')+' onclick="goPage('+(orderPage-1)+')">‹</button>';
+  for(let i=1;i<=pages;i++) pager += '<button class="page-btn '+(i===orderPage?'active':'')+'" onclick="goPage('+i+')">'+i+'</button>';
+  pager += '<button class="page-btn" '+(orderPage>=pages?'disabled':'')+' onclick="goPage('+(orderPage+1)+')">›</button>';
+  document.getElementById('order-pager').innerHTML = pager;
+}
+function goPage(p){ orderPage = p; renderOrders(); }
+function renderRecent(){
+  document.getElementById('recent-orders').innerHTML = ORDERS.slice(0,5).map(o=>'<tr><td style="font-weight:500">'+o.id+'</td><td>'+o.shipper+'</td><td>'+o.from+' → '+o.to+'</td><td>'+statusBadge(o.status)+'</td><td class="num" style="font-weight:500">¥'+o.amount+'</td></tr>').join('');
+}
+function renderWaybill(){
+  const q = (document.getElementById('waybill-search').value || '').trim().toLowerCase();
+  const list = ORDERS.filter(o=> !q || o.id.toLowerCase().includes(q) || o.flight.toLowerCase().includes(q) || o.shipper.toLowerCase().includes(q));
+  document.getElementById('waybill-hint').textContent = '共 '+list.length+' 票';
+  document.getElementById('waybill-body').innerHTML = list.map(o=>{
+    const mawb = '160-'+o.id.replace('HAWB-','')+'0';
+    return '<tr><td style="font-weight:500">'+o.id+'</td><td>'+mawb+'</td><td>'+o.shipper+'</td><td>'+o.flight+'</td><td class="num">'+o.pieces+'</td><td class="num">'+o.weight+'</td><td>'+statusBadge(o.status)+'</td><td><button class="btn-text">签发</button><button class="btn-text">跟踪</button></td></tr>';
+  }).join('');
+}
+function renderCustomers(){
+  const q = (document.getElementById('customer-search').value || '').trim().toLowerCase();
+  const list = CUSTOMERS.filter(c=> !q || c.name.toLowerCase().includes(q) || c.contact.includes(q));
+  document.getElementById('customer-hint').textContent = '共 '+list.length+' 家';
+  document.getElementById('customer-body').innerHTML = list.map(c=>'<tr><td style="font-weight:500">'+c.name+'</td><td>'+c.contact+'</td><td>'+c.phone+'</td><td>'+c.route+'</td><td class="num">'+c.m+' 单</td><td class="num" style="font-weight:500">'+c.total+'</td><td>'+c.term+'</td><td><button class="btn-text">查看</button></td></tr>').join('');
+}
+const VIEW_TITLES = {overview:'概览',orders:'订单管理',waybill:'运单管理',customers:'客户管理',finance:'财务报表',settings:'系统设置'};
+function go(view){
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active', n.dataset.view===view));
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+view).classList.add('active');
+  document.getElementById('crumb-title').textContent = VIEW_TITLES[view];
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+document.querySelectorAll('.nav-item').forEach(n=>n.addEventListener('click',()=>go(n.dataset.view)));
+document.querySelectorAll('#order-tabs .tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('#order-tabs .tab').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active'); orderFilter = t.dataset.f; orderPage = 1; renderOrders();
+}));
+document.getElementById('order-search').addEventListener('input',e=>{ orderQuery=e.target.value; orderPage=1; renderOrders(); });
+document.getElementById('waybill-search').addEventListener('input',renderWaybill);
+document.getElementById('customer-search').addEventListener('input',renderCustomers);
+document.getElementById('hamburger').addEventListener('click',()=>{ document.getElementById('sidebar').classList.add('open'); document.getElementById('overlay').classList.add('show'); });
+document.getElementById('overlay').addEventListener('click',()=>{ document.getElementById('sidebar').classList.remove('open'); document.getElementById('overlay').classList.remove('show'); });
+/* ============ 主题（深/浅色切换） ============ */
+const THEME_KEY = 'htj-theme';
+function setTheme(t, persist){
+  document.documentElement.setAttribute('data-theme', t);
+  document.getElementById('theme-toggle').querySelector('.ico-moon').style.display = (t==='dark') ? 'none' : 'block';
+  document.getElementById('theme-toggle').querySelector('.ico-sun').style.display = (t==='dark') ? 'block' : 'none';
+  if(persist !== false) localStorage.setItem(THEME_KEY, t);
+}
+(function initTheme(){
+  const saved = localStorage.getItem(THEME_KEY);
+  const sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  setTheme(saved || (sysDark ? 'dark' : 'light'), false);
+})();
+document.getElementById('theme-toggle').addEventListener('click', function(){
+  const cur = document.documentElement.getAttribute('data-theme');
+  setTheme(cur === 'dark' ? 'light' : 'dark');
+});
+
+renderRecent(); renderOrders(); renderWaybill(); renderCustomers();
+</script>
+</body>
+</html>

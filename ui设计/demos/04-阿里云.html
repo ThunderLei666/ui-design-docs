@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>阿里云风格 · 货代订单管理后台 Demo</title>
+<style>
+  :root{
+    --primary:#FF6A00;
+    --bg:#F5F6F8;
+    --surface:#FFFFFF;
+    --text-1:#1F2329;
+    --text-2:#5E6673;
+    --text-3:#A0A6B0;
+    --border:#E8EAEE;
+    --radius:8px;
+    --success:#00B42A;
+    --danger:#F53F3F;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text-1);font-size:14px;-webkit-font-smoothing:antialiased}
+
+  /* 顶部导航：白底 + 橙强调 */
+  .topnav{background:#fff;border-bottom:1px solid var(--border)}
+  .topnav-inner{max-width:1200px;margin:0 auto;height:52px;display:flex;align-items:center;padding:0 24px;gap:24px}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+  .logo .dot{width:24px;height:24px;border-radius:6px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}
+  .topnav .menu{display:flex;gap:20px;color:var(--text-2);font-size:14px}
+  .topnav .menu span{cursor:pointer;padding:4px 2px}
+  .topnav .menu span.active{color:var(--primary);border-bottom:2px solid var(--primary);font-weight:500}
+  .topnav .spacer{flex:1}
+  .topnav .user{color:var(--text-2);font-size:13.5px}
+  .topnav .avatar{width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;margin-left:6px;vertical-align:middle}
+
+  .wrap{max-width:1200px;margin:0 auto;padding:20px 24px 48px}
+
+  /* 资源概览卡：高密度 */
+  .res-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+  .res-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;position:relative}
+  .res-card .r-head{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2)}
+  .res-card .r-ico{width:8px;height:8px;border-radius:2px;background:var(--primary)}
+  .res-card .r-value{font-size:28px;font-weight:700;margin-top:10px;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+  .res-card .r-sub{font-size:12px;color:var(--text-3);margin-top:4px}
+  .res-card .r-badge{position:absolute;top:14px;right:14px;font-size:11px;color:var(--primary);background:#FFF3E8;padding:2px 8px;border-radius:4px}
+
+  .panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:16px}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border)}
+  .panel-head h3{font-size:15px;font-weight:600}
+  .panel-head .action{font-size:13px;color:var(--primary);cursor:pointer}
+
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;font-size:12.5px;color:var(--text-3);font-weight:500;padding:12px 20px;background:#FAFAFB}
+  td{padding:13px 20px;font-size:13.5px;border-top:1px solid #F2F3F5}
+  td.amount{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+  .status{display:inline-block;font-size:12px;padding:2px 10px;border-radius:4px;font-weight:500}
+  .status.ok{background:#E8FFEA;color:#00A223}
+  .status.info{background:#EAF4FF;color:#0066CC}
+  .status.warn{background:#FFF3E8;color:#E87400}
+  .status.danger{background:#FFECEC;color:#E02B2B}
+
+  @media(max-width:960px){.res-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="topnav">
+  <div class="topnav-inner">
+    <div class="logo"><span class="dot">恒</span>恒泰进货运</div>
+    <div class="menu">
+      <span class="active">控制台</span><span>订单管理</span><span>客户</span><span>航线</span><span>账单</span>
+    </div>
+    <div class="spacer"></div>
+    <div class="user">於雷<span class="avatar">Y</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div style="font-size:20px;font-weight:700;margin-bottom:16px">控制台</div>
+
+  <div class="res-grid">
+    <div class="res-card"><div class="r-head"><span class="r-ico"></span>今日订单</div><div class="r-value">128</div><div class="r-sub">较昨日 +12%</div></div>
+    <div class="res-card"><div class="r-head"><span class="r-ico"></span>本月营收</div><div class="r-value">¥284.6万</div><div class="r-sub">环比 +8.4%</div><span class="r-badge">↑</span></div>
+    <div class="res-card"><div class="r-head"><span class="r-ico"></span>在途货物</div><div class="r-value">46</div><div class="r-sub">3 票异常</div></div>
+    <div class="res-card"><div class="r-head"><span class="r-ico"></span>准时交付率</div><div class="r-value">97.2%</div><div class="r-sub">环比 +0.6%</div></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h3>最近订单</h3><span class="action">查看全部 ›</span></div>
+    <table>
+      <thead><tr><th>运单号</th><th>客户</th><th>航线</th><th>状态</th><th>创建时间</th><th style="text-align:right">金额</th></tr></thead>
+      <tbody>
+        <tr><td>HAWB-2609021</td><td>AAA CHINA LIMITED</td><td>深圳 → 洛杉矶</td><td><span class="status ok">已签收</span></td><td>09-02 14:20</td><td class="amount">¥48,200</td></tr>
+        <tr><td>HAWB-2609022</td><td>广州联达贸易</td><td>上海 → 汉堡</td><td><span class="status info">运输中</span></td><td>09-02 11:05</td><td class="amount">¥31,600</td></tr>
+        <tr><td>HAWB-2609023</td><td>东莞凯盛电子</td><td>深圳 → 新加坡</td><td><span class="status warn">清关中</span></td><td>09-02 09:48</td><td class="amount">¥18,900</td></tr>
+        <tr><td>HAWB-2609024</td><td>BBB CHINA LIMITED</td><td>宁波 → 鹿特丹</td><td><span class="status danger">异常</span></td><td>09-01 18:32</td><td class="amount">¥56,700</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<script>
+  document.querySelectorAll('.menu span').forEach(el=>{
+    el.addEventListener('click',()=>{
+      document.querySelectorAll('.menu span').forEach(n=>n.classList.remove('active'));
+      el.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="F55uQEMxKg3SbHJVXr3kWe">
+<head data-page-node-id="CPdkHBRg4n5CAmeV7yhM1V">
+<meta charset="UTF-8" data-page-node-id="a0xgBDOhJzRGicBSbYhUBX">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="8JX4z1gOR6MtBg3UWHssMz">
+<title>钉钉风格 · 货代订单管理后台 Demo</title>
+<style>
+  :root{
+    --primary:#0089FF;
+    --bg:#F5F6F8;
+    --surface:#FFFFFF;
+    --text-1:#0A1F33;
+    --text-2:#5A6672;
+    --text-3:#9AA5B1;
+    --border:#E8EAEE;
+    --radius:16px;
+    --success:#00B42A;
+    --warning:#FF7D00;
+    --danger:#F53F3F;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text-1);font-size:14px;-webkit-font-smoothing:antialiased}
+
+  /* 顶部导航 */
+  .topbar{height:56px;background:var(--surface);display:flex;align-items:center;padding:0 28px;gap:28px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px}
+  .logo .dot{width:26px;height:26px;border-radius:8px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+  .tabs{display:flex;gap:24px;height:100%;align-items:center}
+  .tab{height:100%;display:flex;align-items:center;color:var(--text-2);cursor:pointer;font-size:14px;border-bottom:2px solid transparent}
+  .tab.active{color:var(--primary);border-bottom-color:var(--primary);font-weight:500}
+  .topbar .spacer{flex:1}
+  .topbar .user{display:flex;align-items:center;gap:8px;color:var(--text-2)}
+  .topbar .avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#36A3FF,#0089FF);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+
+  .wrap{max-width:1160px;margin:0 auto;padding:28px 24px 48px}
+  .page-title{font-size:22px;font-weight:700;margin-bottom:6px}
+  .page-sub{font-size:13px;color:var(--text-3);margin-bottom:24px}
+
+  /* Bento 便当盒网格 */
+  .bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .cell{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;transition:transform .18s,box-shadow .18s}
+  .cell:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.08)}
+  .cell .k-label{font-size:13px;color:var(--text-2)}
+  .cell .k-value{font-size:30px;font-weight:700;margin-top:8px;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+  .cell .k-tag{font-size:12px;margin-top:8px}
+  .cell .k-tag.up{color:var(--success)}
+  .cell .k-tag.down{color:var(--danger)}
+  .cell.accent{background:var(--primary);border-color:var(--primary);color:#fff}
+  .cell.accent .k-label{color:rgba(255,255,255,.8)}
+  .cell.accent .k-value{color:#fff}
+
+  .cell.span2{grid-column:span 2}
+  .cell.span4{grid-column:span 4}
+
+  /* 功能模块卡 */
+  .module{display:flex;align-items:center;gap:14px}
+  .module .m-icon{width:44px;height:44px;border-radius:12px;background:#EAF4FF;color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+  .module .m-title{font-weight:600;font-size:14.5px}
+  .module .m-desc{font-size:12.5px;color:var(--text-3);margin-top:2px}
+
+  .cell h3{font-size:15px;font-weight:600;margin-bottom:16px}
+
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;font-size:12.5px;color:var(--text-3);font-weight:500;padding-bottom:10px}
+  td{padding:12px 0;font-size:13.5px;border-top:1px solid #F2F3F5}
+  td.amount{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+  .status{display:inline-block;font-size:12px;padding:3px 10px;border-radius:8px;font-weight:500}
+  .status.ok{background:#E8FFEA;color:#00A223}
+  .status.info{background:#EAF4FF;color:var(--primary)}
+  .status.warn{background:#FFF3E8;color:#E87400}
+  .status.danger{background:#FFECEC;color:#E02B2B}
+
+  @media(max-width:960px){
+    .bento{grid-template-columns:repeat(2,1fr)}
+    .cell.span2,.cell.span4{grid-column:span 2}
+  }
+</style>
+</head>
+<body data-page-node-id="wXs9AOmggl8BA5j9zTWP2T">
+<div class="topbar" data-page-node-id="DuBEGvp6Bqf3qI2Jkg2uVS">
+  <div class="logo" data-page-node-id="429HnLcEkA23lANLjp5ECn"><span class="dot" data-page-node-id="wJgSCo38HV3VF6JaSzF9zk">恒</span>恒泰进货运</div>
+  <div class="tabs" data-page-node-id="7jDlhj8PGXd0UozHwRntu0">
+    <div class="tab active" data-page-node-id="p9tzXSJnP3K6FgdDbyCwCj">工作台</div>
+    <div class="tab" data-page-node-id="NK0Ur6ICBf7VkJYzQBICr2">订单管理</div>
+    <div class="tab" data-page-node-id="QtiybBHetVwIftAB85F7ZS">客户</div>
+    <div class="tab" data-page-node-id="6fOOugel8Y7CtlkG7IhFRP">航线</div>
+    <div class="tab" data-page-node-id="HAzsGZo5YQ0II17hueIsX4">报表</div>
+  </div>
+  <div class="spacer" data-page-node-id="darfxXAziXi1X35YNpqIoG"></div>
+  <div class="user" data-page-node-id="Tym36vYI1ngQQeSHes2f9l"><span data-page-node-id="noMOD5uzwQB6vfjc0hjCCi">於雷</span><span class="avatar" data-page-node-id="dm292jAsacz08yItxAVZDk">Y</span></div>
+</div>
+
+<div class="wrap" data-page-node-id="kpMTpMRKsllZq5k987V8d9">
+  <div class="page-title" data-page-node-id="DxcyBpCHtGr5iXPys65DSj">工作台</div>
+  <div class="page-sub" data-page-node-id="aBXCm9Z7oK9areaXY5gKLG">恒泰进国际货运 · 订单运营总览 · 2026-09-03</div>
+
+  <div class="bento" data-page-node-id="81cjLzVCyuCymY0U1ibfuh">
+    <div class="cell" data-page-node-id="ZAqBSDFsnS5euFuphO2gNa">
+      <div class="k-label" data-page-node-id="zEQEHLBAw1k1DWnNqBAoFR">今日订单</div>
+      <div class="k-value" data-page-node-id="VmaxmP05PVaRLzRHv53ibx">128</div>
+      <div class="k-tag up" data-page-node-id="x6zKXC1Q0sV4metPbfqDll">▲ 12% 较昨日</div>
+    </div>
+    <div class="cell" data-page-node-id="YZYhgvSBqOqDmND1UTDlKH">
+      <div class="k-label" data-page-node-id="Q7NUGk72vwYBX4RA1VPyuI">本月营收</div>
+      <div class="k-value" data-page-node-id="R1sIzwb6v9i5wSCzsOKqtB">¥284.6万</div>
+      <div class="k-tag up" data-page-node-id="VvBjtfkzy0o3T9MP1GXLIT">▲ 8.4% 环比</div>
+    </div>
+    <div class="cell" data-page-node-id="MwxTfFk8kVAlFBQ4JUDR55">
+      <div class="k-label" data-page-node-id="xFXEMjT1COnq2FPzfqoI0A">在途货物</div>
+      <div class="k-value" data-page-node-id="EezyFAqJNGY2uYEJ1cyhND">46</div>
+      <div class="k-tag" data-page-node-id="tBTMNB4hFFgXwsIJcDnMTY">票 · 3 票异常</div>
+    </div>
+    <div class="cell accent" data-page-node-id="0ddztUcbtHYDWAwN0cBDqi">
+      <div class="k-label" data-page-node-id="UOfzoXSb3ZvSYyEBEjtKDM">准时交付率</div>
+      <div class="k-value" data-page-node-id="eocshpFME7DeiEq0qpuuBd">97.2%</div>
+      <div class="k-tag" data-page-node-id="Sc9XFoYWVtmhsf9QWKOA1n">▲ 0.6% 环比</div>
+    </div>
+
+    <div class="cell span2" data-page-node-id="PZZQJxJVYK1G2DjZFjTVou">
+      <h3 data-page-node-id="hcqdhpc3a3UpHaCpGbvjbR">最近订单</h3>
+      <table data-page-node-id="adoTSrBJfHkVdmR6bCZS66">
+        <thead data-page-node-id="Z5OtgZAJUChEKr4z7nhJEp"><tr data-page-node-id="1ECIEUnTOFBcVG3PDV9G9i"><th data-page-node-id="x4QJTmZ2BiMSqDdSR1gNUZ">运单号</th><th data-page-node-id="5UC7wdM3PL2OQEGBp3ktHX">客户</th><th data-page-node-id="Hr0ekXsrISJoM2R90kFH4o">航线</th><th data-page-node-id="vIcBTtjIrk9GslQjvYXrbM">状态</th><th class="amount" data-page-node-id="tIA9CBL2FEfLeEd3gYy3GI">金额</th></tr></thead>
+        <tbody data-page-node-id="bC8X0PD0JhbMkEd2ugukyr">
+          <tr data-page-node-id="CZ3fOSzCPmEqUPVg2qUCtk"><td data-page-node-id="rFJ6JsLG36NJb4eixlJByB">HAWB-2609021</td><td data-page-node-id="3UUBmsKGM1hjSi1u1KKZtt">AAA CHINA LIMITED</td><td data-page-node-id="TNu5Gu6N9uzqI7hlyciRhB">深圳 → 洛杉矶</td><td data-page-node-id="IBxiJhgSmT9QB8mthvwwbU"><span class="status ok" data-page-node-id="DNoCUL1HRtXAUZ9A6FfWbz">已签收</span></td><td class="amount" data-page-node-id="4ft7YNCy6jrFMlLtV2Kg29">¥48,200</td></tr>
+          <tr data-page-node-id="sLumsKtGnyiAxlvLBHEjNa"><td data-page-node-id="qG4Gaqt3nBT2XZ1tnH4bJZ">HAWB-2609022</td><td data-page-node-id="hQ7T8zAiPqrFs3eHnNojAK">广州联达贸易</td><td data-page-node-id="vJMoPATiDEb1i2fvlg5mB6">上海 → 汉堡</td><td data-page-node-id="dqYFYF4V5Ws7ef1V93d7ir"><span class="status info" data-page-node-id="JC7DIY9wZKntD88zijDorn">运输中</span></td><td class="amount" data-page-node-id="PGTNBriPT9bgIVeMY68AS6">¥31,600</td></tr>
+          <tr data-page-node-id="PzfYGQPXZcHo2N83IW0Box"><td data-page-node-id="CdYRtFBgZb7hUlhCamBAeJ">HAWB-2609023</td><td data-page-node-id="J6MRdFRoRuxMixhhqlHzyN">东莞凯盛电子</td><td data-page-node-id="rO81Bfdf9EEYF4kRzOcADa">深圳 → 新加坡</td><td data-page-node-id="vktMGvhhU3xrVvOxDFRHBc"><span class="status warn" data-page-node-id="QxUkXm52ruRh1npwG5AxBa">清关中</span></td><td class="amount" data-page-node-id="R4x3itJlk69pWdxRFH0zv8">¥18,900</td></tr>
+          <tr data-page-node-id="bAWWxybf9lino9tosSiLGz"><td data-page-node-id="SPOk2k01Eeyd0OoQ2mn9SW">HAWB-2609024</td><td data-page-node-id="q9uWWkZAQBmtvf3sNQzOJI">BBB CHINA LIMITED</td><td data-page-node-id="mXSPsV6JQaogKxgJsF2Vga">宁波 → 鹿特丹</td><td data-page-node-id="yTNuufHhA426LoYBs9HvPO"><span class="status danger" data-page-node-id="kNeae44wFkJQL2fVw0uvi0">异常</span></td><td class="amount" data-page-node-id="2Z7DctZY8hCQ4Iedzc6SZz">¥56,700</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cell span2" data-page-node-id="ANW097NonFPhY3Pgp73ghu">
+      <h3 data-page-node-id="bZ31FzKbbEDaNTzoOVabov">常用功能</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px" data-page-node-id="PwUYrA8KVxkgebnnDFHluc">
+        <div class="module" data-page-node-id="Hq5bxWGwZVe9xetfEHe8bC"><div class="m-icon" data-page-node-id="AaN8FkpUpZudbHdjnrdanU">📦</div><div data-page-node-id="6iVmInvmHhjwr3gvpgr2BC"><div class="m-title" data-page-node-id="Epk0h5J6GACLPNoa7Y0s3k">新建运单</div><div class="m-desc" data-page-node-id="DxHFNZpMQVdxK681V3SKCr">快速创建空运单</div></div></div>
+        <div class="module" data-page-node-id="hIndFkcMfCmH7E6gFYX4Re"><div class="m-icon" data-page-node-id="2huJDaOs1vNhaLjHq6eata">🛃</div><div data-page-node-id="LtYrieWvPvasm02AZtbEuW"><div class="m-title" data-page-node-id="pzSsHAtDldx3S5qDrnMx6N">清关管理</div><div class="m-desc" data-page-node-id="6RRd8rpbc7kX2qHWFdWTNb">待处理清关事项</div></div></div>
+        <div class="module" data-page-node-id="Kmmtn6BP8ZPiHDO07zDHXg"><div class="m-icon" data-page-node-id="O71KXAnTIcji5daVZiJc6A">💰</div><div data-page-node-id="9wCWlLfuRID5G3SG1nu6DB"><div class="m-title" data-page-node-id="7CZfVuAlZmEsPiSgpHF0uk">客户对账</div><div class="m-desc" data-page-node-id="OaeipNDOzNmY3hdFSGxjYk">月度账单核对</div></div></div>
+        <div class="module" data-page-node-id="iHPo6piejjyyRuE9gy9sb8"><div class="m-icon" data-page-node-id="mbjatQtEQlvHilDEgq0BN2">🗺️</div><div data-page-node-id="4fwhrDNuFiMFhDTqR7qxZc"><div class="m-title" data-page-node-id="FUSZceP77fcCf9TSgW2uIk">航线排期</div><div class="m-desc" data-page-node-id="JeRBr2MTi6KLttuXW7k9bb">班期与舱位查询</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.tab').forEach(el=>{
+    el.addEventListener('click',()=>{
+      document.querySelectorAll('.tab').forEach(n=>n.classList.remove('active'));
+      el.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="WsmFw7Blh3SGWEPPBlGDVo">
+<head data-page-node-id="MNFQ5KiqxvDdFmPCegcsg6">
+<meta charset="UTF-8" data-page-node-id="w1g0OtvrEwMk7Qo15AEgxK">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="6mRnNIykH7sEiEZsaOLsP6">
+<title>Stripe 风格 · 货代订单管理后台 Demo</title>
+<style>
+  :root{
+    --primary:#635BFF;
+    --bg:#F7F8F9;
+    --surface:#FFFFFF;
+    --text-1:#1A1F36;
+    --text-2:#3C4257;
+    --text-3:#697386;
+    --border:#E3E8EE;
+    --radius:8px;
+    --success:#00B289;
+    --danger:#F04438;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text-1);font-size:14px;-webkit-font-smoothing:antialiased}
+  .app{display:flex;min-height:100vh}
+
+  .sidebar{width:230px;background:#fff;border-right:1px solid var(--border);display:flex;flex-direction:column;flex:none}
+  .logo{height:60px;display:flex;align-items:center;padding:0 22px;gap:8px;font-weight:700;font-size:15px}
+  .logo .dot{width:26px;height:26px;border-radius:7px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+  .nav{padding:6px 12px;display:flex;flex-direction:column;gap:2px}
+  .nav-item{display:flex;align-items:center;gap:11px;height:40px;padding:0 12px;border-radius:6px;color:var(--text-2);cursor:pointer;font-size:14px;transition:background .15s}
+  .nav-item:hover{background:#F6F8FA}
+  .nav-item.active{background:#F0F1FF;color:var(--primary);font-weight:500}
+  .nav-item .ico{width:16px;height:16px;flex:none}
+
+  .main{flex:1;display:flex;flex-direction:column;min-width:0}
+  .topbar{height:60px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 28px;gap:16px}
+  .topbar .title{font-size:17px;font-weight:600}
+  .topbar .spacer{flex:1}
+  .btn{height:36px;padding:0 16px;border-radius:6px;font-size:14px;cursor:pointer;border:none;font-weight:500}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:#5349E8}
+  .topbar .avatar{width:32px;height:32px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+
+  .content{padding:28px;overflow:auto;flex:1;max-width:1200px}
+  .page-title{font-size:20px;font-weight:600;margin-bottom:20px}
+
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px}
+  .kpi .label{font-size:13px;color:var(--text-3);margin-bottom:8px}
+  .kpi .value{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+  .kpi .delta{font-size:12.5px;margin-top:6px}
+  .kpi .delta.up{color:var(--success)}
+  .kpi .delta.down{color:var(--danger)}
+
+  .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+  .card-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border)}
+  .card-head h3{font-size:15px;font-weight:600}
+  .card-head .filter{font-size:13px;color:var(--text-3);cursor:pointer}
+
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;font-size:12.5px;color:var(--text-3);font-weight:500;padding:12px 22px;border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.3px}
+  th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+  td{padding:14px 22px;font-size:14px;border-bottom:1px solid #F2F4F7}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:#FAFBFD}
+  td.amount{font-variant-numeric:tabular-nums;text-align:right;font-weight:500}
+  .status{display:inline-flex;align-items:center;gap:5px;font-size:13px}
+  .status .dot{width:7px;height:7px;border-radius:50%}
+  .status.ok .dot{background:var(--success)}
+  .status.info .dot{background:var(--primary)}
+  .status.warn .dot{background:#F5A623}
+  .status.danger .dot{background:var(--danger)}
+
+  @media(max-width:960px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body data-page-node-id="qcma6RGEajQ1d6rCQ0ln4h">
+<div class="app" data-page-node-id="SZWsXsdXIbFBf97SOEdyzB">
+  <aside class="sidebar" data-page-node-id="oIS7DsMBdgBPiCs1DDpTmv">
+    <div class="logo" data-page-node-id="yUobp8hx7a3eJ7w1D93c8L"><span class="dot" data-page-node-id="5u8b1UGuJTibvB2Ce7t2kl">恒</span>恒泰进货运</div>
+    <nav class="nav" data-page-node-id="QPHQuU4jH24DE7DUofjE4y">
+      <div class="nav-item active" data-page-node-id="W15U9llv0ptTLeMghdObBL"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-page-node-id="NphbDxQaPr9cBMF4PbDNp3"><rect x="3" y="3" width="7" height="7" data-page-node-id="VDoRHGLMMvC8ks670PDPMp"/><rect x="14" y="3" width="7" height="7" data-page-node-id="MNhtiEu3SaMekgcBl8N8V8"/><rect x="3" y="14" width="7" height="7" data-page-node-id="CfKdC0vEGtZFQAyw7DxOXg"/><rect x="14" y="14" width="7" height="7" data-page-node-id="71SsqMO9ENr9SpURbnoQsl"/></svg>概览</div>
+      <div class="nav-item" data-page-node-id="yNVVGo08CSqx6hasP1ARYZ"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-page-node-id="AKb1ul8webFHKx9mryuU30"><path d="M4 6h16M4 12h16M4 18h10" data-page-node-id="tEwRiB8CIdeD0LBxV514ow"/></svg>订单</div>
+      <div class="nav-item" data-page-node-id="jpNqVrAjBBqp1Cpy7yWaDi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-page-node-id="vIaYdVRigBtZNtPNeZfxvs"><circle cx="12" cy="8" r="4" data-page-node-id="CrHQ2emeYl9zu948Kdpayn"/><path d="M4 20c0-3 3.6-5 8-5s8 2 8 5" data-page-node-id="tbRYrA4axCPGdUep6qnkFr"/></svg>客户</div>
+      <div class="nav-item" data-page-node-id="kdgVaBhJ4KdTn51svCIoYa"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-page-node-id="k5oEExj5YejGQ1p3LTU6BB"><path d="M3 17l5-5 4 4 5-5 4 4" data-page-node-id="Z7wGi3DPqtH1dTeC6Giuzo"/></svg>报表</div>
+      <div class="nav-item" data-page-node-id="t15Aa07BisAuWFqpXcQa1G"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-page-node-id="h1jrORjpqUwej9UZvCGJgQ"><circle cx="12" cy="12" r="3" data-page-node-id="yQNCGwr4GtQfOnCu6vni9r"/><path d="M19 12a7 7 0 1 1-2-5" data-page-node-id="R542lGHWIMZVkO1kuF9ZGc"/></svg>设置</div>
+    </nav>
+  </aside>
+
+  <div class="main" data-page-node-id="CfCGxDZOPyhMfuSAfycFAB">
+    <div class="topbar" data-page-node-id="i5IwyNsFu1HLEsMM1cKh9W">
+      <div class="title" data-page-node-id="CHgicgWXX18BpaChqCETmN">概览</div>
+      <div class="spacer" data-page-node-id="JaYBdmhpg9yxn2RCCmfnSL"></div>
+      <button class="btn btn-primary" data-page-node-id="D4UKatHaZA6QGYhoQCXhA3">+ 新建运单</button>
+      <div class="avatar" data-page-node-id="ViC5wnB4LxyVDnHDcSH8N9">Y</div>
+    </div>
+
+    <div class="content" data-page-node-id="prGwtu3EpvKPO8cENrE7Ty">
+      <div class="page-title" data-page-node-id="iQPaVi77K0INtdCDusz8eM">收入与订单</div>
+
+      <div class="kpi-grid" data-page-node-id="LCytAljYDjMVAlOLNNtz9v">
+        <div class="kpi" data-page-node-id="63Ix5wvOM011ASympxgsC7"><div class="label" data-page-node-id="1qY7kCanZnhf3rJcbk6iYq">今日订单</div><div class="value" data-page-node-id="QnNztd6PHrFUGk54NQAsEE">128</div><div class="delta up" data-page-node-id="xlRt0wb0LvIVMDHufbSdnd">▲ 12% 较昨日</div></div>
+        <div class="kpi" data-page-node-id="zRiO9nHcBYkY7lMt8StvTf"><div class="label" data-page-node-id="HgY1GI0QQc3EJjUBI4oWl4">本月营收</div><div class="value" data-page-node-id="nUTPAm8WjuCXFyRnmcN4ll">¥2,846,300</div><div class="delta up" data-page-node-id="xG3ur9lsLMsNgjZFWaBYWh">▲ 8.4% 环比</div></div>
+        <div class="kpi" data-page-node-id="aXDZbyz8ONKwyeaL8aRQLA"><div class="label" data-page-node-id="ubfrKRsiM41iErLf217dpt">在途货物</div><div class="value" data-page-node-id="N32cI50NpNEYKJjrkXtyIs">46</div><div class="delta down" data-page-node-id="cbxnfN6BiOGQRBiD1ArJh3">▼ 3 票异常</div></div>
+        <div class="kpi" data-page-node-id="AavvHnZY0v9cenpGzp9alM"><div class="label" data-page-node-id="EoAtBCCFsWqLLHVmdprIDJ">准时交付率</div><div class="value" data-page-node-id="P2Q2eTdQed1SbPfLkDNSiU">97.2%</div><div class="delta up" data-page-node-id="tpZiRAE5D6kkFGwXoGNvQ0">▲ 0.6% 环比</div></div>
+      </div>
+
+      <div class="card" data-page-node-id="a6iB9iopVEG9vWXN5rrffP">
+        <div class="card-head" data-page-node-id="qRvLBV8SnPNYJL5hgL7lgN"><h3 data-page-node-id="OxozwN2RJbbGTsc1NT1YPr">最近订单</h3><span class="filter" data-page-node-id="oXF8Y2S12mJtgR3OBELgow">查看全部 →</span></div>
+        <table data-page-node-id="DeBVFsWYt82scHyvZRHlRX">
+          <thead data-page-node-id="DyEqKJGbuE1BIaidvKQ7hO"><tr data-page-node-id="sf3NF4xt7pGlYREerBQKZI"><th data-page-node-id="sQ5ol05wTVpYC2k6y36cDP">运单号</th><th data-page-node-id="xDapJTDhezFrfE2jGbnzwr">客户</th><th data-page-node-id="1NqTLHol917RWvZZublim8">航线</th><th data-page-node-id="th73QMVa2ITS74j26AcetV">状态</th><th class="num" data-page-node-id="rgfxVlcLddPJTBqpu7J8aE">金额</th></tr></thead>
+          <tbody data-page-node-id="cgSbwuxhwezs2VdD4VwEvc">
+            <tr data-page-node-id="DAHkgYPBX3k0n1QNYqOtHm"><td data-page-node-id="5yOPqW7bsJFnUiGuD3aw3I">HAWB-2609021</td><td data-page-node-id="GzXYW0qEuFnvFGC3twy0Zd">AAA CHINA LIMITED</td><td data-page-node-id="x4dMUdYNOrYopv28Zugmwr">深圳 → 洛杉矶</td><td data-page-node-id="hNRQ1oBvSaIluqO3E8Zmky"><span class="status ok" data-page-node-id="jiumPepSlmU1VOa5LZlsxg"><span class="dot" data-page-node-id="l3N3cNeGh1XvrG7FOC3WKE"></span>已签收</span></td><td class="amount" data-page-node-id="YkuWjp3fFI49BNyvrI9XKi">¥48,200.00</td></tr>
+            <tr data-page-node-id="IONEVyjjOnP2ck2spyGDSc"><td data-page-node-id="YMMAok5E5VJ5SwOG5GfRUE">HAWB-2609022</td><td data-page-node-id="QoBZjm0Cq21KV7k0mGX4Bq">广州联达贸易</td><td data-page-node-id="JwYL4PeSZOnhHjipDO8mEX">上海 → 汉堡</td><td data-page-node-id="YXHs2Tk6AxHgmoEDeymrLw"><span class="status info" data-page-node-id="HQopczDW8jOwrwO2UYImhk"><span class="dot" data-page-node-id="8NFvWYPWSIxmjFb8KWnhsG"></span>运输中</span></td><td class="amount" data-page-node-id="StFhnHhjPAMhPPwbUlNuyB">¥31,600.00</td></tr>
+            <tr data-page-node-id="i8QF6XwAMGreHE5uvl5JU3"><td data-page-node-id="xgELyUuvWIJ6Rg5Zx80RfW">HAWB-2609023</td><td data-page-node-id="Fs1J7S3qZ0LiqiueHFmxoq">东莞凯盛电子</td><td data-page-node-id="HJqK5QoempCvkHLlIjJUKQ">深圳 → 新加坡</td><td data-page-node-id="GM6FN9YOoTVAGCqCZYBN0e"><span class="status warn" data-page-node-id="0IeQZ0QxpJ2xgaqMX533CW"><span class="dot" data-page-node-id="z81NJnMBPaiPHjjp3MjZtM"></span>清关中</span></td><td class="amount" data-page-node-id="BrPAT6Av2alo74hG6ZYosu">¥18,900.00</td></tr>
+            <tr data-page-node-id="ADt8QD1RoXpLdeFqQMCJY4"><td data-page-node-id="yNs7EoPTM0mB1V6unXYYb0">HAWB-2609024</td><td data-page-node-id="1PqNO1PC0fdY3uQThRqrOj">BBB CHINA LIMITED</td><td data-page-node-id="YSw0NpYWHos3utHpJw8RLs">宁波 → 鹿特丹</td><td data-page-node-id="oHkuYZFAXHIllGN1bSj7e6"><span class="status danger" data-page-node-id="CpRNDV4VtHzboYa4f0tx9L"><span class="dot" data-page-node-id="mgKMyCRHpFmqOFMeP41IdQ"></span>异常</span></td><td class="amount" data-page-node-id="TFe3Z9VR4Lig8mSF04vqwL">¥56,700.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  document.querySelectorAll('.nav-item').forEach(el=>{
+    el.addEventListener('click',()=>{
+      document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+      el.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

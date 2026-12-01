@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="lOlrx6I3AOJzrpeZAvkwsy">
+<head data-page-node-id="Plg0jzoLToJ55sp7cVXVRv">
+<meta charset="UTF-8" data-page-node-id="HUubvNfBeLmTN0eWWkKH1T">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="TciRjBEWGHobmnLjRkjvxH">
+<title>企业后台 UI 风格参考手册</title>
+<style>
+  :root{
+    --primary:#2563EB;
+    --primary-deep:#1D4ED8;
+    --primary-soft:#EFF4FF;
+    --bg:#F6F8FB;
+    --surface:#FFFFFF;
+    --text-1:#1F2937;
+    --text-2:#6B7280;
+    --text-3:#9CA3AF;
+    --border:#E5E7EB;
+    --sidebar:#0F1B2D;
+    --green:#16A34A;
+    --orange:#D97706;
+    --red:#DC2626;
+    --radius:12px;
+    --radius-sm:8px;
+    --shadow:0 1px 3px rgba(15,23,42,.06);
+    --shadow-md:0 6px 20px rgba(15,23,42,.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text-1);-webkit-font-smoothing:antialiased;line-height:1.6}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  .hero{background:linear-gradient(120deg,#0F1B2D 0%,#1D4ED8 70%,#2563EB 100%);color:#fff;padding:56px 0 64px}
+  .hero .wrap{display:flex;flex-direction:column;gap:10px}
+  .hero .kicker{font-size:13px;letter-spacing:.5px;color:#BFD8FF;font-weight:500}
+  .hero h1{font-size:32px;font-weight:700;line-height:1.3;letter-spacing:-.5px}
+  .hero p{font-size:15px;color:#E0EAFF;max-width:640px}
+
+  section{padding:44px 0 12px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:22px}
+  .sec-head h2{font-size:22px;font-weight:700;letter-spacing:-.3px}
+  .sec-head .en{font-size:13px;color:var(--text-3);font-weight:500}
+  .sec-head .badge{font-size:12px;color:var(--primary);background:var(--primary-soft);padding:3px 10px;border-radius:999px;font-weight:500}
+
+  .spectrum-note{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px 26px;margin-bottom:8px;box-shadow:var(--shadow)}
+  .spectrum-note .row{display:flex;gap:24px;flex-wrap:wrap}
+  .spectrum-note .col{flex:1;min-width:260px}
+  .spectrum-note h3{font-size:15px;font-weight:600;margin-bottom:6px}
+  .spectrum-note h3.dom{color:var(--primary)}
+  .spectrum-note h3.ovs{color:#5E6AD2}
+  .spectrum-note p{font-size:13.5px;color:var(--text-2)}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease;display:flex;flex-direction:column;gap:12px}
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .card-top .name{font-size:16px;font-weight:600}
+  .card-top .cate{font-size:12px;color:var(--text-3)}
+  .swatch{display:flex;align-items:center;gap:6px;flex:none}
+  .swatch .dot{width:20px;height:20px;border-radius:6px;border:1px solid rgba(0,0,0,.06)}
+  .swatch .hex{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--text-2)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:11.5px;padding:3px 9px;border-radius:999px;background:#F3F4F6;color:var(--text-2);font-weight:500}
+  .tag.blue{background:var(--primary-soft);color:var(--primary)}
+  .card .lbl{font-size:11.5px;color:var(--text-3);font-weight:600;letter-spacing:.3px}
+  .card .txt{font-size:13px;color:var(--text-2)}
+  .card .txt b{color:var(--text-1);font-weight:600}
+  .card a.link{font-size:12.5px;color:var(--primary);text-decoration:none;font-weight:500;margin-top:auto}
+  .card a.link:hover{text-decoration:underline}
+
+  .trend{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:640px){.trend{grid-template-columns:1fr}}
+  .t-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;box-shadow:var(--shadow);display:flex;gap:14px}
+  .t-item .num{font-size:15px;font-weight:700;color:var(--primary);width:26px;flex:none;text-align:center;background:var(--primary-soft);border-radius:8px;height:26px;line-height:26px}
+  .t-item h4{font-size:14px;font-weight:600;margin-bottom:4px}
+  .t-item p{font-size:13px;color:var(--text-2)}
+
+  .advice{background:var(--sidebar);color:#E5E7EB;border-radius:var(--radius);padding:26px 28px;margin-top:8px}
+  .advice h3{font-size:16px;font-weight:600;color:#fff;margin-bottom:14px}
+  .advice ol{list-style:none;counter-reset:li;display:flex;flex-direction:column;gap:10px}
+  .advice li{counter-increment:li;font-size:13.5px;color:#CBD5E1;display:flex;gap:12px;line-height:1.7}
+  .advice li::before{content:counter(li);flex:none;width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,.12);color:#BFD8FF;text-align:center;line-height:22px;font-size:12px;font-weight:600}
+  .advice li b{color:#fff}
+
+  footer{padding:40px 0 56px;text-align:center;font-size:12.5px;color:var(--text-3)}
+</style>
+</head>
+<body data-page-node-id="EinA8EODqLOjVa4JlFfCWg">
+
+<div class="hero" data-page-node-id="VuG6TxXfXkWbeoFmPRR1bD">
+  <div class="wrap" data-page-node-id="BudMpZXOhxtyi7jk2c8Ec5">
+    <span class="kicker" data-page-node-id="CF8oK49buLQaKIuo6OHyHV">UI DESIGN · 竞品风格调研</span>
+    <h1 data-page-node-id="pQFGrGOTFpqAyEQr3Vw9AZ">企业后台 UI 风格参考手册</h1>
+    <p data-page-node-id="z8GMNDmkbRYuUMXmNvAl3q">精选国内外 12 家设计标杆，拆解各自的定位、主色、布局与"最值得借鉴的一点"，附官方入口，可直接对照调研。</p>
+  </div>
+</div>
+
+<div class="wrap" data-page-node-id="mQmAkSyRsOd3BHzUwvQwN2">
+
+  <section data-page-node-id="RAQSPJmRVj7MRtZA9S7G2g">
+    <div class="sec-head" data-page-node-id="n3PUWw3dMp0PFtkffWpVCG">
+      <h2 data-page-node-id="rm4z6J3ShSpGfpC9rJPaW0">两套视觉语言</h2>
+      <span class="en" data-page-node-id="4fHa4LdmzhsNN6VTHHwzU2">Two visual languages</span>
+    </div>
+    <div class="spectrum-note" data-page-node-id="ZFkpFzckFaYQ2NpHGp20xG">
+      <div class="row" data-page-node-id="ttAIdQbKDnbOihwYA3jygz">
+        <div class="col" data-page-node-id="f7ss3xkf4BFVoL68WGUQFn">
+          <h3 class="dom" data-page-node-id="YBBYbmsDsPH6WHq3dQiodc">国内 · 灰白风（强引导）</h3>
+          <p data-page-node-id="QfF7pdnuhFeejGqBqzmKgf">以飞书、钉钉、企业微信为代表。整体<b style="color:var(--text-1)" data-page-node-id="Ln8otx4TNnHivdeHRHZVh6">灰白分区、弱化导航、聚焦内容</b>，用灰度区分主次信息而非分割线；交互上"流程驱动、强引导"，表单默认必填、操作路径唯一，让用户按最优流程完成工作。</p>
+        </div>
+        <div class="col" data-page-node-id="87i6ivsMshq5oHQEJciWTb">
+          <h3 class="ovs" data-page-node-id="NDrBRICUIHEokU4ecj3KBi">海外 · 深色极简（个体灵活）</h3>
+          <p data-page-node-id="RGVgQd25j82ham4LDOC3MR">以 Linear、Stripe、Notion 为代表。整体<b style="color:var(--text-1)" data-page-node-id="SSmep6W0CkmeXkEAu0Mldt">深色优先、极简克制、层次靠字重与间距</b>；交互上"个体驱动、灵活配置"，表单默认选填、导航可自定义，颜色只用于表达状态，绝不装饰。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-page-node-id="3OCVKxfW30Jrjmr93SDJ9d">
+    <div class="sec-head" data-page-node-id="4qkXzoTOKYMwGecClZYnfl">
+      <h2 data-page-node-id="z4WCES7tF2LiMMEcqBABaJ">国内标杆</h2>
+      <span class="en" data-page-node-id="wueSVLMGaF12MTVZ5MFilv">Domestic benchmarks</span>
+      <span class="badge" data-page-node-id="mXWUxzuXAz2r3CybrEAKtb">6 家</span>
+    </div>
+    <div class="grid" data-page-node-id="GG1Y9mwj3CxXhNQMytMTst">
+
+      <div class="card" data-page-node-id="z5ujmQyRwCX7npjHCcA5Oz">
+        <div class="card-top" data-page-node-id="NxDx6oEPzEJRyxyqAr9cDM">
+          <div data-page-node-id="yV4O97300Dp6ciztFJIfXU"><div class="name" data-page-node-id="0y4Bw6PnuXXiISlYX49Pw8">飞书管理后台</div><div class="cate" data-page-node-id="wxJ6lkWfn5jTjQvqmvAmw0">字节跳动 · 协作套件</div></div>
+          <div class="swatch" data-page-node-id="jfVuUnDY1G19hhkCXXurcW"><span class="dot" style="background:#3370FF" data-page-node-id="uNdiHwnN9c8cOwHEHdQDB9"></span><span class="hex" data-page-node-id="8wtWzv0UEheiAMuIyVNiXp">#3370FF</span></div>
+        </div>
+        <div class="tags" data-page-node-id="yjlrdJFHGk9ooFIrxoaDkd"><span class="tag blue" data-page-node-id="SQdH4bdtHn8xZr3p7DrWmK">灰白风</span><span class="tag" data-page-node-id="ACT9dmd72NmFMDop28SY2C">内容聚焦</span><span class="tag" data-page-node-id="bJd4No3TF2NqrvtOI8avBE">无分割线</span></div>
+        <div data-page-node-id="czsXnhBjT8dMg4Hi2jHB7O"><div class="lbl" data-page-node-id="qI5GSCCwWAMOp5kw95vrVs">布局特征</div><div class="txt" data-page-node-id="w5JwalP2zTswwlNFSIQ1GF">侧边导航整体灰化、内容区白色突出，2022 年由"沉稳侧黑风"迭代为灰白风，2023 年叠加顶部导航业务维度。</div></div>
+        <div data-page-node-id="KB8SIwD2aAPO0PuQ1adTtw"><div class="lbl" data-page-node-id="fR9ndAmuoSOymdQBvJUhpC">最值得抄的一点</div><div class="txt" data-page-node-id="3gDbhfm38OtzYafPsqvHCm">用<b data-page-node-id="WeZ1wVOrzdInxLGO0UR6uP">灰白分区替代分割线</b>，导航弱化、内容聚焦，让平台型产品更易嵌入钉钉/企微/飞书三大平台。</div></div>
+        <a class="link" href="https://www.feishu.cn" target="_blank" data-page-node-id="4EHEABCIK3KdJ0eflIwm3i">访问官网 →</a>
+      </div>
+
+      <div class="card" data-page-node-id="bdJncZ680dmdtDSpoKMNdL">
+        <div class="card-top" data-page-node-id="uNYWt2BgtC3Or9F8JeubhC">
+          <div data-page-node-id="cPlsrKs8D2qq3jkh618GGI"><div class="name" data-page-node-id="JzSaStLbp0QLvPUmxCcl70">钉钉管理后台（宜搭）</div><div class="cate" data-page-node-id="NG05u4GeCrIENEcOukTwOY">阿里 · 低代码/管理后台</div></div>
+          <div class="swatch" data-page-node-id="5nqJxsyIY3w0mao2Yq4Kz4"><span class="dot" style="background:#0089FF" data-page-node-id="c6WfYlrXsJVGfMoqUQy58m"></span><span class="hex" data-page-node-id="GNNHW4oLr0Y0RvKRg4hbzv">#0089FF</span></div>
+        </div>
+        <div class="tags" data-page-node-id="xFo0FF1oiq4hZOo0DMA24o"><span class="tag blue" data-page-node-id="6sHfngC2UcMqv8Y8Bj7Cz5">Bento 便当盒</span><span class="tag" data-page-node-id="yTqcCzRdHyVMdIzKfJxrwS">圆角卡片化</span><span class="tag" data-page-node-id="Bof3JzvcjteXYpDOoZIQao">无障碍</span></div>
+        <div data-page-node-id="HoYRGPZt0FwiWWYYw5VfD2"><div class="lbl" data-page-node-id="5IhRoq2Q3AwkRJZJKEdRDC">布局特征</div><div class="txt" data-page-node-id="rkixFG32uW56rCxIznlTcz">基于网格系统的 Bento 便当盒式布局，信息按格子分块、层次分明，模块化清晰。</div></div>
+        <div data-page-node-id="l1QD8wDhveMgY4fCRaQCkW"><div class="lbl" data-page-node-id="IS154uUqdyq0Ey4FYukxjr">最值得抄的一点</div><div class="txt" data-page-node-id="0zAcyJgoxN8yFyNsQk0CZM"><b data-page-node-id="qQ2T7Wju1x9jyp1osXG0Qq">Bento 网格 + 柔和圆角</b>，把复杂后台操作变得井井有条；配套多语言与色盲友好设计。</div></div>
+        <a class="link" href="https://www.dingtalk.com" target="_blank" data-page-node-id="iY7CHq8TQvfMlqE2aAvUqV">访问官网 →</a>
+      </div>
+
+      <div class="card" data-page-node-id="pRasKy25Dv9T1HoBffLRRo">
+        <div class="card-top" data-page-node-id="a0g5biedolsyCepvrmN4qm">
+          <div data-page-node-id="gHC6xNDHZ7zZb5BWlsFmrW"><div class="name" data-page-node-id="q0FO2uMQgt1YAW1BnXpOOG">企业微信后台</div><div class="cate" data-page-node-id="91fo0qY3XwFa3lsXkZQhJn">腾讯 · 企业协作</div></div>
+          <div class="swatch" data-page-node-id="OT05v8Tfhl6jPQAkmylpxn"><span class="dot" style="background:#07C160" data-page-node-id="rYwGyUK0HlafMN2fOfajhF"></span><span class="hex" data-page-node-id="1HGBZrj7948AI6xL31HmZ6">#07C160</span></div>
+        </div>
+        <div class="tags" data-page-node-id="b7kETro3p9rHwyKWKqXykJ"><span class="tag blue" data-page-node-id="J0SLV2FZ5VMu2ETqmSCGzx">灰白风</span><span class="tag" data-page-node-id="7R3ZvRdzTeNaNlDclhjvWg">平台嵌入</span><span class="tag" data-page-node-id="MXwelEPSYER0JQw0nVMiHb">轻量</span></div>
+        <div data-page-node-id="TvvG8bqXy4qz5XTC2UAMLn"><div class="lbl" data-page-node-id="6X8Efk5b8rJjdBZ8rOGoz0">布局特征</div><div class="txt" data-page-node-id="eIAC358967BRRz3ToHKM2R">左侧导航 + 灰白分区，整体轻量克制，与微信生态无缝衔接。</div></div>
+        <div data-page-node-id="Fv5dnZ7Z6yvB9ST3kVat38"><div class="lbl" data-page-node-id="PV2Non8MjTwEzHGw0Q2HVQ">最值得抄的一点</div><div class="txt" data-page-node-id="9c8MVZXvsFGegrLoxXnEKR"><b data-page-node-id="rprsHZAH4P2EUe8pwoscDJ">轻量克制</b>：功能再多也不堆砌，靠灰度分级而非花哨配色维持专业感。</div></div>
+        <a class="link" href="https://work.weixin.qq.com" target="_blank" data-page-node-id="e62ZFUmUn4U8yPalsqeCEn">访问官网 →</a>
+      </div>
+
+      <div class="card" data-page-node-id="ZH6EHc5VNbQMxfGNbrtHVD">
+        <div class="card-top" data-page-node-id="H5T5VFFl6ALbYzFq8yrKec">
+          <div data-page-node-id="uOUZQjuliYDSLkmXmomeZE"><div class="name" data-page-node-id="G3DVjECDEIOOdvGKrTD3OB">阿里云控制台</div><div class="cate" data-page-node-id="XLwmyquePmee8FMjKgxRMZ">阿里云 · 云计算</div></div>
+          <div class="swatch" data-page-node-id="jUrmL2ArSGmjJKif23l95G"><span class="dot" style="background:#FF6A00" data-page-node-id="gtP0fPQGcuowfr2Wuez63X"></span><span class="hex" data-page-node-id="VgPgcVklYDBF1Nme9HHc4v">#FF6A00</span></div>
+        </div>
+        <div class="tags" data-page-node-id="jgQsZLDnvu8LPaaGEs9khH"><span class="tag blue" data-page-node-id="vlBvHTpRsBcXoY3dnIqMpF">主 + 辅结构</span><span class="tag" data-page-node-id="yn8rfJtb5KYf470fXjaj6E">高信息密度</span></div>
+        <div data-page-node-id="irjDuqiMtSDxc2705LMyDf"><div class="lbl" data-page-node-id="iXrVtHL6iA7vPJ7LHcyUH4">布局特征</div><div class="txt" data-page-node-id="VfenCzdfGN2UtSvChCcFOm">"主 + 辅"结构：左侧导航 + 中央内容区 + 右侧辅助信息（通知/待办/帮助），顶部导航承载多产品入口。</div></div>
+        <div data-page-node-id="kMIziwCfBJVP5M1D4QIMyH"><div class="lbl" data-page-node-id="zJ7CF4zIai1gkPmb9Ysy5b">最值得抄的一点</div><div class="txt" data-page-node-id="Arp3f8TXIZo3N39ZSThDJU"><b data-page-node-id="GTknGftYAIOGSu9jFtDEhK">核心信息前置</b>，先解决最重要的事，辅助信息用卡片折叠呈现。</div></div>
+        <a class="link" href="https://www.aliyun.com" target="_blank" data-page-node-id="PLtFHV1gx9Cuy9FXjbxbFf">访问官网 →</a>
+      </div>
+
+      <div class="card" data-page-node-id="3wK8hAAUx4qoAAmo0qfDYK">
+        <div class="card-top" data-page-node-id="3BzrMH8Gx4fGIGXXqGaZt7">
+          <div data-page-node-id="rLihEYG5bYNS2mdBAPC5Ek"><div class="name" data-page-node-id="NH97dE0pPBZ8TA8qrFPgJs">腾讯云控制台</div><div class="cate" data-page-node-id="H0NWhYX2DD3SziS6E83uNZ">腾讯云 · 云计算</div></div>
+          <div class="swatch" data-page-node-id="E6g1PtAleoP5FIOzGpcVbF"><span class="dot" style="background:#006EFF" data-page-node-id="CCxfiPoDCVo0BLAiHvIAc5"></span><span class="hex" data-page-node-id="nQcm4i3xgcASMFLf74iyhq">#006EFF</span></div>
+        </div>
+        <div class="tags" data-page-node-id="hwMJjR7TLHAEuvutkkXgFr"><span class="tag blue" data-page-node-id="WAAF5eB0JEecIEmBCm68Ar">企业级</span><span class="tag" data-page-node-id="jujjHAptGx1sNf5GcdKvrE">TDesign 体系</span></div>
+        <div data-page-node-id="4Qej16UfkFDT4jcdgMHfvW"><div class="lbl" data-page-node-id="aYnUUpNeqSJNpniEHlyYU0">布局特征</div><div class="txt" data-page-node-id="4ZxO6F9h2FEynQhVkzA0Ut">基于腾讯 TDesign 设计体系的侧边导航 + 卡片工作台，组件规范统一。</div></div>
+        <div data-page-node-id="CX9zLomruSSkugG7kWiliU"><div class="lbl" data-page-node-id="U7zQhVvbb9mkMWtK6iVtNo">最值得抄的一点</div><div class="txt" data-page-node-id="ZDBkTJckSjrQC4pX5fVpCK">靠<b data-page-node-id="Scwktxhm6KTpmrGQsaIINd">完整设计体系（TDesign）</b>保证多产品矩阵的一致性，组件复用降低设计债。</div></div>
+        <a class="link" href="https://cloud.tencent.com" target="_blank" data-page-node-id="hwFWSyZWZjCH4jQyrkD4oP">访问官网 →</a>
+      </div>
+
+      <div class="card" data-page-node-id="yvLX2Gf5mHQ7aBHMPOAbda">
+        <div class="card-top" data-page-node-id="fSaHfR3lUbVVpdunU3ntEh">
+          <div data-page-node-id="PVZMXrBAG7pAy6hEfnn5QI"><div class="name" data-page-node-id="Oo1KgcIFKDrSjWUZ8AMbQ4">Ant Design（蚂蚁）</div><div class="cate" data-page-node-id="QzXnNI2vpfCuSm4EnXAff7">企业级设计语言 · 规范体系</div></div>
+          <div class="swatch" data-page-node-id="FP8WxcB0QdSSIHEWPaPbSY"><span class="dot" style="background:#1677FF" data-page-node-id="2iO3LiEFlyEq0MZgTyt2rr"></span><span class="hex" data-page-node-id="6nN5SQo3FhpiBj5Q8z6w7S">#1677FF</span></div>
+        </div>
+        <div class="tags" data-page-node-id="CB3Afmr8oCiAJNztJLzUCi"><span class="tag blue" data-page-node-id="DzlfwGEfTa9pCOkizrAOJm">设计语言</span><span class="tag" data-page-node-id="T3BIeB8u3l05YJOsQyQ4n4">确定性</span><span class="tag" data-page-node-id="EoOkCdAI93fzZcge4k8JxT">中后台标准</span></div>
+        <div data-page-node-id="THR4pqB3TKUNvoaNzlEyoa"><div class="lbl" data-page-node-id="kUDvgUooa1NA4Q6uN0oQPK">布局特征</div><div class="txt" data-page-node-id="LwAVD9PjGQGgp0BnRNVtPp">"一级左导航 + 二级顶导航"结构，按业务流程排序；表单标签统一左对齐、输入框统一 320px。</div></div>
+        <div data-page-node-id="TvMEgJfH9s3WO6kC7ESdF2"><div class="lbl" data-page-node-id="yK18O47Pkyjav9slPbTB15">最值得抄的一点</div><div class="txt" data-page-node-id="TkN4X5qPLt8MHMbDIncVQ3"><b data-page-node-id="9mK2tXZancIDfWzN9ilHuO">确定性</b>：按钮大小/颜色/状态全站统一，表单默认必填（选填灰字标注），降低团队操作标准差异。</div></div>
+        <a class="link" href="https://ant.design" target="_blank" data-page-node-id="Rq5Q8yLANK2F2G7ag37Pej">访问官网 →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section data-page-node-id="gOIXb1UvaXy4HzszfVXpVO">
+    <div class="sec-head" data-page-node-id="1puuEV9CHPvEpp4pTA5v1A">
+      <h2 data-page-node-id="hbJGGLJL4wYDcWaY44iYsY">海外标杆</h2>
+      <span class="en" data-page-node-id="kfQIud98egVcssjJvMXY4c">Overseas benchmarks</span>
+      <span class="badge" data-page-node-id="jSflWj4kujdbn0q5AcDhzI">6 家</span>
+    </div>
+    <div class="grid" data-page-node-id="ehzvoLEGyIRt8DH2HC5awS">
+
+      <div class="card" data-page-node-id="f0jYQCLlCn7FwZ6s3q4d87">
+        <div class="card-top" data-page-node-id="pE6LuzY305DisyoZb5tEsd">
+          <div data-page-node-id="HxE3FPgGGBHpzmU6HFBQ8o"><div class="name" data-page-node-id="DKw24G0gE84D7kYjcLMYEk">Linear</div><div class="cate" data-page-node-id="DdLJ5QEvWP9wHsZHdeKZL9">项目管理 · 深色优先标杆</div></div>
+          <div class="swatch" data-page-node-id="ujqfyFxFVvTb6bI64hRVzC"><span class="dot" style="background:#5E6AD2" data-page-node-id="L2E6ZWDxemOAhNGnQeFtNT"></span><span class="hex" data-page-node-id="TKpbcaBMvAd9GF39ExNNYL">#5E6AD2</span></div>
+        </div>
+        <div class="tags" data-page-node-id="CIGsB60xFHXmZwLp5xuLgT"><span class="tag blue" data-page-node-id="VaykSVIBCxoH6UiybgZgm4">深色优先</span><span class="tag" data-page-node-id="Jh4MK8lAKpwYcgfy8AuKV9">极简克制</span><span class="tag" data-page-node-id="i1qLDyelpGRKLOtigUxft2">键盘优先</span></div>
+        <div data-page-node-id="fF8zbfUtgdONUEoidLW54D"><div class="lbl" data-page-node-id="YMXQRAqmq6zw57TRGVA5vg">布局特征</div><div class="txt" data-page-node-id="8VriA2FLKS5fP8zcOZw6Hh">极窄侧边栏 + 近单色表面，低对比边框、锐利排版，36px 行高、几乎零装饰。</div></div>
+        <div data-page-node-id="o3Db8g4lIWyZlOEBo4fWY9"><div class="lbl" data-page-node-id="ATzY12Zd2dV0QbdUKZl5J1">最值得抄的一点</div><div class="txt" data-page-node-id="0vEIgv8K82EwJMGF9zriMD"><b data-page-node-id="XFTyXCC1WABgExi852fFna">激进克制</b>：一个强调色 + 信息密度靠"砍掉一切非必要"实现，键盘优先于鼠标。</div></div>
+        <a class="link" href="https://linear.app" target="_blank" data-page-node-id="7C5qIryqkKPcvkhx4Nexiv">访问官网 →</a>
+      </div>
+
+      <div class="card" data-page-node-id="LAPhkIuvjgJNVB5PyDA3mB">
+        <div class="card-top" data-page-node-id="DbpKXqFpzea02TW2x7XbGO">
+          <div data-page-node-id="ze0g4tRqDBrOGCE9vLe6xy"><div class="name" data-page-node-id="gw3WUh35JvDCEE3PLj8H3Q">Stripe Dashboard</div><div class="cate" data-page-node-id="nINDvYI59ww6TRqEsDSRAz">支付金融 · 数据表格标杆</div></div>
+          <div class="swatch" data-page-node-id="UL7lRJ24qYjaAFrAwk8ztl"><span class="dot" style="background:#635BFF" data-page-node-id="MLIhaNo3gkLx4VJjECU5u5"></span><span class="hex" data-page-node-id="g2Tk3aqkMCMFqZ7XOgfZLz">#635BFF</span></div>
+        </div>
+        <div class="tags" data-page-node-id="Zs3gGYjjZtfRxUQmLJfUo8"><span class="tag blue" data-page-node-id="qwOO2JXAu2BrTRAMjZmQ6k">表格为主</span><span class="tag" data-page-node-id="EIQHiYUqfRe80hcGqEO2y8">金融克制</span><span class="tag" data-page-node-id="YaUnVoKiq8KTTvcJkT24qC">右对齐数字</span></div>
+        <div data-page-node-id="4A7ZA86iiSZRaHPbLSV7FF"><div class="lbl" data-page-node-id="TAFGC3ztvGcRXYClcZlaEc">布局特征</div><div class="txt" data-page-node-id="8GWKaHix1P7v74WR7jyoEL">首屏 4 张 KPI 卡 + 收益图 + 最近动态；下方表格是真正主界面，列对齐精确、内联迷你图、钻取不迷路。</div></div>
+        <div data-page-node-id="9ZCW9P5JTp6nzzBtrvTPts"><div class="lbl" data-page-node-id="I1JaFOKZzKuhD5lIQo9NJn">最值得抄的一点</div><div class="txt" data-page-node-id="Cal2GbZ6ysMcDTalyVB956"><b data-page-node-id="d6ndFRPYyCSPTPA3lkjemI">数字右对齐 + 等宽字体</b>，图表只做摘要、表格才是真相；克制图表，只可视化一个核心指标。</div></div>
+        <a class="link" href="https://dashboard.stripe.com" target="_blank" data-page-node-id="TFTzctJAydVP8ijZGYIWK8">访问官网 →</a>
+      </div>
+
+      <div class="card" data-page-node-id="PzYqQ6wP0GgFAchS7qlQb6">
+        <div class="card-top" data-page-node-id="G7NyPR5hR8FrsPJLKPz9zC">
+          <div data-page-node-id="0VBDY0BIXlMgaKFhp7cUPI"><div class="name" data-page-node-id="UN1qbcYTIEvvUX1GhBCFhG">Notion</div><div class="cate" data-page-node-id="hsLRddMmCmAT8aGJbASUuL">协作知识库 · 留白标杆</div></div>
+          <div class="swatch" data-page-node-id="kihEY8FPVuGXIoSGO3AUXX"><span class="dot" style="background:#000000" data-page-node-id="4G55aKZ5qegescqMBpkvMY"></span><span class="hex" data-page-node-id="Eo5mnwHXGRp7yLWsK3GdGF">#000000</span></div>
+        </div>
+        <div class="tags" data-page-node-id="nK2ai48USrwci2RVNHiB3C"><span class="tag blue" data-page-node-id="vPMjHIyL2z2ekhES0hftyf">留白</span><span class="tag" data-page-node-id="uT2V2izHL41mtrhRlc15oM">渐进披露</span><span class="tag" data-page-node-id="V02eDon5KQW0R9A8DGqh7N">斜杠菜单</span></div>
+        <div data-page-node-id="HiWterYyCVeDBeDOuzzfQH"><div class="lbl" data-page-node-id="05w5gdmIFR6hQDCawvRAjg">布局特征</div><div class="txt" data-page-node-id="ley4P8Y25hmu9DflPDAE7R">无框留白，文档/数据库/维基自由搭建，斜杠菜单把庞大功能藏进可发现的入口。</div></div>
+        <div data-page-node-id="3ecF6D3yjdRCBld8JaMcGU"><div class="lbl" data-page-node-id="AU0hQgOVaV2Ujs5zBisVEQ">最值得抄的一点</div><div class="txt" data-page-node-id="4KUxAAkosCaFxBsDavpBpH"><b data-page-node-id="uFTbslmD7QS7OpiVOcySe3">渐进披露</b>：任何时刻只暴露用户需要的东西，功能再多也不压垮人。</div></div>
+        <a class="link" href="https://www.notion.so" target="_blank" data-page-node-id="A1XGUxq8aMPh0nn2yL45p9">访问官网 →</a>
+      </div>
+
+      <div class="card" data-page-node-id="71LEoZ4jcZe6RDS3B6XB0e">
+        <div class="card-top" data-page-node-id="GeOHzFVCGiQtIYwfM7Z2Mz">
+          <div data-page-node-id="xXxtKUF8OEtyWb90dpESgc"><div class="name" data-page-node-id="IbARFvPOUi9tsz8hZ8PQND">Vercel</div><div class="cate" data-page-node-id="nURx4jeVCaD7D9Mn1UKNc1">开发者平台 · 单色标杆</div></div>
+          <div class="swatch" data-page-node-id="B3tDZkfxRondAZjbxgq4GO"><span class="dot" style="background:#000000" data-page-node-id="UTvf9hO1WGVM3EBdqGMBQA"></span><span class="hex" data-page-node-id="qkhflOackRqFWC5ixJv8IG">#000000</span></div>
+        </div>
+        <div class="tags" data-page-node-id="TiymlBXXZR2As97U3x6YJj"><span class="tag blue" data-page-node-id="mCAHnZooYkDnFMHDpz4XRO">单色系统</span><span class="tag" data-page-node-id="FGiRvM7tAuEXaDxGuM74Yo">层次靠字重</span></div>
+        <div data-page-node-id="Uel3qZ5FFHhaESarqphLHS"><div class="lbl" data-page-node-id="PGEVDYAW1zNTACpjidmLcB">布局特征</div><div class="txt" data-page-node-id="Pi6eiKm4qv02T1DFwXIM1r">黑白单色设计系统，层次完全来自间距与字重，部署/可观测性看板平静不噪。</div></div>
+        <div data-page-node-id="JMSmUhtZlEy8AggAu91AzW"><div class="lbl" data-page-node-id="Xuj2Yeqcrxq3Gm3tsojc8R">最值得抄的一点</div><div class="txt" data-page-node-id="L3HJEpgDxwFxa6tYR34hmc"><b data-page-node-id="ipuuLVWjUgxKf5B9p29fj0">单色系统</b>：颜色 = 含义，中性灰阶 + 字重间距完成全部层级表达。</div></div>
+        <a class="link" href="https://vercel.com" target="_blank" data-page-node-id="A7kDpIO9EETa2IumsxNEo7">访问官网 →</a>
+      </div>
+
+      <div class="card" data-page-node-id="hTf0amJjuRWT9FF9OukVNS">
+        <div class="card-top" data-page-node-id="gokz96cM1MPhYz9GTsT1gR">
+          <div data-page-node-id="NKZ3jHTcExh2qehLNDMTKM"><div class="name" data-page-node-id="G7k359I5RTn3g1a8nBGeHw">Supabase</div><div class="cate" data-page-node-id="GDqgLlwzAqYQrAlVrPYbog">后端平台 · 控制台标杆</div></div>
+          <div class="swatch" data-page-node-id="NRvomhyzAJfv8y3e6mY95Z"><span class="dot" style="background:#3ECF8E" data-page-node-id="ndnLZEnNFZj0rrssI44rQ1"></span><span class="hex" data-page-node-id="41R905AImNCYfDxiP5IoPm">#3ECF8E</span></div>
+        </div>
+        <div class="tags" data-page-node-id="ba5gmbe6En91yL4BpaoRy1"><span class="tag blue" data-page-node-id="n8Aaol7KSnY0a5UWtYEhWl">开发者控制台</span><span class="tag" data-page-node-id="i3Sh4LeDfATl9aI2n0WGWt">深色模式</span><span class="tag" data-page-node-id="F87Kd9p8WwcsR1Z7CAILIP">清晰寻路</span></div>
+        <div data-page-node-id="B54a5tlKYKwJWz1cXvK7NW"><div class="lbl" data-page-node-id="Am6yxmM0Yt6oIJNzEhHzM0">布局特征</div><div class="txt" data-page-node-id="zcoFt3mRfteb4DIAb5TFNm">侧边导航 + 单页模板承载多工具，深色模式下单一强调绿 + 严格对比度。</div></div>
+        <div data-page-node-id="Q4AIfNpW0Xr0GSEmScLyeV"><div class="lbl" data-page-node-id="2S1wsPmL8R0bYHb6jOfxNX">最值得抄的一点</div><div class="txt" data-page-node-id="ydIsSwiSMbEHKZxeqCgBCc"><b data-page-node-id="lhBSetL0fZAZSW9nZy8tbJ">复杂控制台的清晰寻路</b>：一个页面模板装下几十个工具，仍能快速找到入口。</div></div>
+        <a class="link" href="https://supabase.com" target="_blank" data-page-node-id="W2Bs4HEVxZlHtD71C1qA2E">访问官网 →</a>
+      </div>
+
+      <div class="card" data-page-node-id="pAO3aksDzW8A9lQzNNpweW">
+        <div class="card-top" data-page-node-id="elJsDbVhGane4O7GkJQJGm">
+          <div data-page-node-id="9lYXGwigTLU0PlDtTjE3qu"><div class="name" data-page-node-id="DA2XdELZ7iY6fPbuejCOMm">Figma</div><div class="cate" data-page-node-id="K5sojrk7bvENBEkyVNsh6l">设计协作 · 面板组织标杆</div></div>
+          <div class="swatch" data-page-node-id="bFLWx9zGt3FeKKPvMPeOi0"><span class="dot" style="background:#A259FF" data-page-node-id="izmh4NnXywTGxfyq5qsOt4"></span><span class="hex" data-page-node-id="amLt7MK6gvuOkEXppIx4Ue">#A259FF</span></div>
+        </div>
+        <div class="tags" data-page-node-id="YvGiaTy3jexJUMGVUIZAXh"><span class="tag blue" data-page-node-id="zvgGgqx63Y7OfnwOscPi8f">协作画布</span><span class="tag" data-page-node-id="rtZVcLFBquS7fka2yXRwcD">面板组织</span></div>
+        <div data-page-node-id="gAiRIxzNZglQe2G0OT8zDN"><div class="lbl" data-page-node-id="8XSfPldcS0qqL20p0kAsWy">布局特征</div><div class="txt" data-page-node-id="Z7BlI0h1k5dPBDVYy3h2Gm">浏览器内跑专业设计工具，多人在线光标、高性能画布、左右面板组织清晰。</div></div>
+        <div data-page-node-id="TuFOYCqhx3NEysl8G7VlKk"><div class="lbl" data-page-node-id="Gkb6C12Go9EcJWZNYDtCPA">最值得抄的一点</div><div class="txt" data-page-node-id="wdbALY2N2fSdof2Dd3MOU1"><b data-page-node-id="tiK8SsOUSzJ9XhdsbHJvBe">面板组织</b>：高密度工具经得起高强度日活，靠一致的设计系统与克制层级。</div></div>
+        <a class="link" href="https://www.figma.com" target="_blank" data-page-node-id="h7oK92V7p7nmKxikhSdV65">访问官网 →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section data-page-node-id="GK6ydWuKd5iGXwse7PRWLb">
+    <div class="sec-head" data-page-node-id="tpjNA6ygIeMlrUZL5Ryk0Z">
+      <h2 data-page-node-id="yPA5Kl0oqXQ4w6ssH3r9tf">2026 设计趋势</h2>
+      <span class="en" data-page-node-id="QfDoqKHQh6e8gcsVOUcGYq">Design trends</span>
+    </div>
+    <div class="trend" data-page-node-id="CsbtqSP3n8io3nxPrjjFLh">
+      <div class="t-item" data-page-node-id="kxazx8UVRAxl8L5mGiABW1"><span class="num" data-page-node-id="8dtQa4QqCCLPPmejJzA2dh">1</span><div data-page-node-id="BgVFkWKLHneeukk3MO9lZu"><h4 data-page-node-id="FkDhv24OylfoIDiIIYbO83">深色优先</h4><p data-page-node-id="p6r5qSwbmFE4aRtyrzovWm">开发者 / 监控 / AI 类产品默认深色，单一强调色 + 严格对比度取代花哨主题切换。</p></div></div>
+      <div class="t-item" data-page-node-id="zfnfHxXXiI2sCPfm184PAm"><span class="num" data-page-node-id="IlQ5szwA4VTqozRnZFkq1n">2</span><div data-page-node-id="qzGHd0cmbwvHgF6x3NFEJF"><h4 data-page-node-id="5zuB4VcehzwIJPF4xhNKpj">表格重新夺回主导</h4><p data-page-node-id="fVhKYMPMbYYi5pvmHrEiwK">图表退居其次，结构化表格成为主界面（Stripe / Linear 式），图表只在趋势需要形状时出现。</p></div></div>
+      <div class="t-item" data-page-node-id="04oVtXLaH6bwtk99yZiXrh"><span class="num" data-page-node-id="MJNqDXG0n4MVIoKGc05UEF">3</span><div data-page-node-id="a21f4BABIqJeNFzXIXj6HI"><h4 data-page-node-id="boZLNj0r8RzYE4RdvqlVRk">渐进披露</h4><p data-page-node-id="5LXgcnu6gpFDbBeRA1YZJb">先给一个"是否正常"的核心指标，细节按需展开，而非首屏铺满图表。</p></div></div>
+      <div class="t-item" data-page-node-id="uswFyJiW0gGsBIuiiQzma3"><span class="num" data-page-node-id="sZoF9Fxm6lGErNayjxjLcD">4</span><div data-page-node-id="wA0kJ2ne5yJVAUIyL4Texb"><h4 data-page-node-id="MwYlxKo45vlbLyd29WR8Qy">AI 原生界面</h4><p data-page-node-id="ckCDrlRvSkdS2OanzJOlKH">AI 摘要、建议动作成为一等界面组件，而非悬浮聊天窗（Attio / Hex 式）。</p></div></div>
+      <div class="t-item" data-page-node-id="CvqptGPngL8tiq4Wts8BCt"><span class="num" data-page-node-id="8gssHAoftYdrFnafKy1CmT">5</span><div data-page-node-id="6QBGY41gFDyNZCSjacH4O8"><h4 data-page-node-id="DXxSceIEa9G24vGdImBi7w">国内灰白风</h4><p data-page-node-id="NgOjldMNHC0kHCPadXC4XB">弱化导航、聚焦内容，用灰白分区替代分割线（飞书 / 企微）。</p></div></div>
+      <div class="t-item" data-page-node-id="IKWfAkfIecpf0eCXpJTguq"><span class="num" data-page-node-id="pLFq4BbiYN7nZNzIDbLC48">6</span><div data-page-node-id="tTjnmcUghDXhVxxw85t8SM"><h4 data-page-node-id="DDpVX9UpivQqPCr0MshbRM">Bento + 圆角卡片</h4><p data-page-node-id="u5uICFCHqrH6kGD55I9FwB">便当盒式网格 + 柔和圆角，信息层次分明、秩序感强（钉钉 / 飞书）。</p></div></div>
+      <div class="t-item" data-page-node-id="9MdtWXcsFpplXgkKir6eyC"><span class="num" data-page-node-id="biEafILyDIHF9mo22DEbPd">7</span><div data-page-node-id="xxFhfhtEfgZQuYdmT2aOy7"><h4 data-page-node-id="0jgh5A6Jpz7GIXdVGhHTQp">语义化配色</h4><p data-page-node-id="dDPwAl1eCb60DBqtvXooWo">颜色只表达状态（成功 / 警告 / 错误），不作为装饰；红色 = 异常，而非"看这里"。</p></div></div>
+      <div class="t-item" data-page-node-id="7mf7Q82rneIdau5LzEEmsw"><span class="num" data-page-node-id="rxm7kqZIREesJXqvnHmcOy">8</span><div data-page-node-id="6kRJoN7yO0Coi6bHSXC9W7"><h4 data-page-node-id="1nIAWmwlw7HdciN9V0YzMI">静默 Chrome · 高密度</h4><p data-page-node-id="6gAbOA5vjGV3p06iyYqorf">边框、阴影、装饰持续收缩，信息密度上升，层级靠字重与间距，颜色留给状态。</p></div></div>
+    </div>
+  </section>
+
+  <section data-page-node-id="wpvUGVmjCQCJYPSQFqyi6V">
+    <div class="sec-head" data-page-node-id="sQ8KEApzQEOGorMxnoIr79">
+      <h2 data-page-node-id="79xLBhYtrCcjaDWWguk7TO">落地建议</h2>
+      <span class="en" data-page-node-id="ytp7zYLzDvsQR6qBhTsQmB">How to apply</span>
+    </div>
+    <div class="advice" data-page-node-id="PD8fXdC7g2cu3mojAGqE02">
+      <h3 data-page-node-id="oVgyc6P3oN1K68kT8j9Iy0">结合你已定的商务蓝后台，可以这样对齐</h3>
+      <ol data-page-node-id="cgfTVNckfMyIYAn4TV2yI5">
+        <li data-page-node-id="6xSz5ot5NTl7DZUWkx0uar"><b data-page-node-id="0rgXFn20HR2DmFvo1HkBFf">主色已是加分项</b>：商务蓝 #2563EB 天然贴近 Ant Design 企业级蓝，适合中后台标准，无需大改。</li>
+        <li data-page-node-id="8emFIOKTU5Kc6dHoVcIjlN"><b data-page-node-id="XJ5ctnRHF6Q96nI5GD6VkQ">若对标国内灰白风（飞书）</b>：把侧边栏从深蓝黑改为浅灰白、导航灰化、内容区白色突出，用灰度分区替代分割线。</li>
+        <li data-page-node-id="fiDfoQYDgpMlzk8kwvACsd"><b data-page-node-id="e1ANqlHH0MdwdwAIVNwC1L">若对标海外深色极简（Linear）</b>：保留深色侧边栏，但砍掉渐变与装饰，保留单一强调色，层次靠字重与间距。</li>
+        <li data-page-node-id="xaoDMcrBTMcEs1UgRMvv8R"><b data-page-node-id="rRC1Aj6cnqjVueLNFx7tcz">数据呈现表格化</b>：KPI 卡控制在 4–6 张，数字右对齐、等宽字体，图表只做摘要（Stripe 范式）。</li>
+        <li data-page-node-id="g92bWYPo6ktRBa2HnlgWZJ"><b data-page-node-id="vHjooYnO9c9s6g3qycjsXp">渐进披露</b>：首屏先答"一切是否正常"，细节放进 Tab / 钻取 / "查看全部"，别铺满图表。</li>
+        <li data-page-node-id="DNgKT0C4U0hxL0cBwS1VMt"><b data-page-node-id="Emp2ZzrcyHYxySvF3pHYAj">语义色只做状态</b>：绿 = 成功、橙 = 警告、红 = 异常，绝不用颜色做纯装饰。</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer data-page-node-id="RCPJ7LZE3D66WBTKxNOvWw">
+    UI Designer · 企业后台 UI 风格参考手册 · 调研时间 2026-09-02 · 数据来源：公开竞品官网与行业设计趋势盘点
+  </footer>
+</div>
+
+</body>
+</html>
